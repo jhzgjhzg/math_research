@@ -1,8 +1,8 @@
 # Math Research
 
-Version: **0.6.1**
+Version: **0.7.0**
 
-Use these instructions with Codex to run mathematical research rounds, review alternative routes, or prepare a paper from accumulated results.
+Use these instructions with Codex to run mathematical research rounds, summarize progress, review alternative routes, or prepare a paper.
 You can also register ideas, proof drafts, and unpublished manuscripts for use in these tasks.
 
 | Language | Required project entry | Required research skill | Optional project rules template |
@@ -19,7 +19,7 @@ You can also register ideas, proof drafts, and unpublished manuscripts for use i
 5. To create a project model file, copy the shared JSON template beside `AGENTS.md`. [SUBAGENT_MODELS.json](SUBAGENT_MODELS.json)
 
 When you update the skill, update the project entry in each project that uses it.
-The controller checks both files before each research round, recovery, paper task, route review, or material update.
+The controller checks both files before each research round, recovery, progress summary, paper task, route review, or material update.
 If the check fails, use the reported paths to replace the affected files with copies from the same release.
 Start the task again to repeat the check. Editing version numbers alone does not update the instructions.
 
@@ -49,6 +49,16 @@ Put ideas for later rounds in the first section. Put observations on that task's
 A redo starts from the fixed graph, handoff, and rules that the original round actually used.
 The independent result has its own evidence scope. The project keeps its full graph and records any new proof as separate support.
 The next ordinary round follows the latest handoff and uses the full current graph.
+
+## Ask for a progress summary
+
+Ask, “How far have we come on the main conjecture?” or “What did `R008` contribute?”
+The controller answers in the conversation. It identifies the target, admitted results, main obstacle, and next useful check.
+You can ask for the chance that each existing route will prove a specific lemma within a stated budget.
+By default, the controller estimates each route's chances with two rounds at the project's current limits, including its necessary subtasks.
+
+To keep the answer, ask to save it. The first default file is `progress_summaries/PROGRESS001.md`. You can specify a directory or file.
+For topics that could form a paper, ask for a paper inventory. For new proof or refutation routes, request a route review.
 
 ## Request a route review
 
@@ -80,5 +90,5 @@ Include exceptions and source references where applicable. The following example
 - **Proof restriction.** For target T, exclude the published proof of theorem A and arguments that depend on that proof. A new proof of A from the project hypotheses is permitted. Use it after mathematical admission.
 
 For an exception limited to one task, give the exception in that task's request.
-Ordinary new rounds, paper tasks, route reviews, and material updates use the current project rules.
+Ordinary new rounds, progress summaries, paper tasks, route reviews, and material updates use the current project rules.
 An interrupted round resumes with its recorded rules by default.

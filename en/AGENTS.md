@@ -1,9 +1,9 @@
 # Mathematical research rules
 
-Version: 0.6.1
+Version: 0.7.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
-They also apply to paper integration, route reviews, and updates to the register of contributed material.
+They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
 Before work starts, read this file and the active research `SKILL.md` to confirm that their full versions match.
 If you cannot confirm the match, stop. Report the paths, available versions, and reason to the user.
 
@@ -21,6 +21,9 @@ Treat requests to edit these instructions as document work.
 | verifier | Examine only the fixed submission from the assigned worker. Admit supported claims through `DERIVED`. Return defects and new deductions to the worker. |
 
 Use only these two admission channels. Each pair has one fixed worker and one fixed verifier.
+
+For a progress summary, the controller works alone under section 15 of the skill.
+Read the research records and reply in the conversation. Save the summary only on an explicit request.
 
 During a route review, researchers propose routes and report literature leads. The controller compares their proposals and writes the summary.
 Make no `LITERATURE` or `DERIVED` admissions during a route review.

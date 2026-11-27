@@ -1,8 +1,8 @@
 ---
 name: math-research
-description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Integrate results into a paper or review other ways to prove or disprove the original claim. Update the register of contributed material. Use the project AGENTS.md from the same release.
+description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Integrate results into a paper or review other ways to prove or disprove the original claim. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
 ---
 
 # Mathematical research procedure
@@ -10,7 +10,7 @@ metadata:
 ## 1. Entry and project layout
 
 Before each task, read this skill and the research project's root `AGENTS.md`.
-This applies to new rounds, same-round recovery, paper tasks, route reviews, and material updates.
+This applies to new rounds, same-round recovery, progress summaries, paper tasks, route reviews, and material updates.
 Editing these files does not start a research task.
 
 ### Compare the release numbers
@@ -32,24 +32,31 @@ Use the actual files as evidence. Memory, skill listings, and the latest online 
 After a match, apply the other entry conditions for the requested task.
 Use section 2 for an ordinary new round or an explicit request to redo a completed research round.
 Use section 9 to resume an interrupted round.
-Use section 10 for paper integration or section 13 for a route review.
-On a request to repeat a paper task or route review, start a new task under its usual rules.
 Use section 14 for a request to update the register of contributed material.
 
-If the user requests an update and a subsequent research round, review, or paper, complete the separate update first.
+| What the user wants | Procedure |
+| --- | --- |
+| Progress, important results, or the next check on an existing route | Give a progress summary under section 15. This is the default for a general request to analyze research results. |
+| A result inventory or topic proposals for a paper | Use section 10. Prepare a manuscript when the user requests one. |
+| Other ways to prove or disprove the claim beyond earlier routes | Start an independent route review under section 13. |
+
+If the user requests a progress summary followed by a route review, complete both in that order.
+For a request to repeat a paper task or route review, start a new task under its usual rules.
+
+If the user requests a material update followed by another task, complete the separate update first.
 Then apply the entry checks for the requested task. An update alone ends with its change summary.
 
 ### When the user requests contributed material
 
 The project register for ideas, proof drafts, and unpublished manuscripts is `human/STATUS.md`.
-In rounds, route reviews, and papers, take items from `human/` as new input only on an explicit user request.
+In rounds, progress summaries, route reviews, and papers, use new input from `human/` only on an explicit user request.
 Section 10 also requires a source check for papers that use results from contributed material.
 
 If the user requests `human/` or an item from it for one of these tasks, first look for `human/STATUS.md`.
 For a new task, do this before you create task records, assign pairs, or start subagents.
 If the register is missing, stop the entire task. Report the actual missing path and tell the user to request a separate material update.
 
-If this happens during an active task, also send stop requests to its active subagents.
+If the task that stops has active subagents, also send them stop requests.
 Keep completed work, fixed versions, and the budget already used.
 For a research round, record `PAUSE` under section 9.
 For a paper or review, mark the delivery or summary incomplete in its task record.
@@ -59,11 +66,11 @@ For a named item, title, or manuscript, read only the corresponding register sec
 Read the fixed manuscript if you need its meaning, conditions, or proof details.
 Without a specified version, use the latest fully registered version of that item.
 Complete a separate update before you use a requested version with incomplete or missing registration.
-Routine research, reviews, and paper tasks do not scan the manuscripts in `human/`.
+During routine research, progress summaries, reviews, and paper tasks, skip the manuscripts in `human/`.
 
 ### Apply project rules
 
-For an ordinary new round, paper task, route review, or material update, first obtain any required confirmation.
+For an ordinary new round, progress summary, paper task, route review, or material update, first obtain any required confirmation.
 Then look for `PROJECT_RULES.md` in the research project root.
 
 If the file exists, read it before task setup.
@@ -119,7 +126,7 @@ Use the project rules and this procedure for mathematical definitions and restri
 
 ### Human notes for a round, route review, or paper
 
-When the task ends normally, create `human.md` in its directory. Keep any existing file intact.
+When a round, route review, or paper task ends normally, create `human.md` in its directory. Keep any existing file intact.
 For a new file, write only these two headings. Delivery can proceed with both sections empty.
 
 ```markdown
@@ -148,7 +155,7 @@ If an old file is absent or the default section is empty, record that no such no
 Proceed with the requested task. If a specific requested note is unavailable, report the omission and its effect on scope.
 Do not supply a missing note yourself.
 
-For each note you use, record its path and section in the existing route, review, or paper record.
+In rounds, route reviews, and papers, cite each note's path and section in the existing route, review, or paper record.
 Include the exact text or a fixed reference, the checks, and the outcome.
 Continue with the recorded note after an edit unless the user explicitly changes the task.
 Use the usual admission procedure before using a human judgment as a mathematical premise.
@@ -181,6 +188,8 @@ project/
     supports/S0017/r1.json
     graphs/G0008.json
   additional_papers/
+  progress_summaries/              # Only when the user asks to save a summary here
+    PROGRESS001.md
   human/                           # Optional contributed material
     notes.md                       # Contributor chooses the filename
     STATUS.md
@@ -296,6 +305,8 @@ For ordinary startup, skip previous pair directories, submissions, verifier revi
 After a redo, use section 8 to select the next ordinary round's target and frontier.
 For a redo, select historical inputs as specified below before you assign work.
 
+If the user cites a progress summary, use only content permitted for this round under section 15.
+
 Use section 9 to record a previous pause or resume an interrupted round.
 A pause entry alone does not make execution recovery necessary.
 Before new-round setup, complete any necessary confirmation from section 9.
@@ -387,7 +398,7 @@ Exclude attempt results that the original or later tasks added to `human/STATUS.
 
 At startup, skip the original round's own handoff, route outcomes, submissions, reviews, and paper.
 Exclude facts, proofs, and deductions that the original round or subsequent rounds and paper tasks added.
-Later handoffs, papers, and use records can disclose the same material. Keep it out of independent assignments.
+Later handoffs, papers, progress summaries, and use records can disclose the same material. Keep it out of independent assignments.
 
 Start each independent researcher, worker, and verifier with `fork_turns: "none"` or its equivalent.
 Specify each role's reading limits in the task records. Supply only permitted historical inputs, applicable rules, and permitted human notes.
@@ -970,7 +981,9 @@ Do not start a new round without the user's instruction or an existing agreement
 ## 9. Pause and recover — controller
 
 This section applies only to research rounds. Paper integration has no execution-recovery procedure.
+For a progress request about an interrupted round, use section 15.
 For a request to resume research, first complete the entry check in section 1.
+
 `PAUSE` is the only `run_status` value. Omit `run_status` during ordinary work and completion without interruption.
 Keep established mathematical results when a pause occurs.
 
@@ -1069,8 +1082,8 @@ Recovery alone does not make another independent reviewer or new proofs of liter
 
 ## 10. Integrate a paper — controller and fixed pairs
 
-When the user requests a paper from accumulated results, start with the entry check in section 1.
-If the user requests only an analysis of accumulated results, stop after the inventory and topic proposals.
+For a paper inventory, topic selection, or manuscript, start with the entry check in section 1.
+If the user requests only an inventory or topic proposals for a paper, stop after that work.
 Examine all results in scope before selecting a coherent paper topic and its contents.
 
 The original problem can remain open. Substantial partial results can support a separate paper.
@@ -1363,6 +1376,7 @@ Give both the same starting material. Specify what they may read for the first d
 - Include the original claim and its version, the definitions, the user's instructions, and the applicable project restrictions and exceptions.
 - Include the necessary admitted facts with their versions.
 - Exclude earlier routes, assessments of those routes, and other participants' views from the material you supply.
+  This includes routes and assessments in a preceding progress summary.
 
 Each researcher uses only this material to propose routes and save an independent draft in its own record.
 Wait until both save their drafts before sharing the designated historical material and participant records for comparison.
@@ -1500,3 +1514,157 @@ The assigned verifier examines it under `DERIVED`. Record who wrote the original
 
 Use admitted results under the fact graph rules. Permission for public use still applies.
 A change in use or closure leaves mathematical decisions intact. Send doubts about correctness through the existing review and graph procedures.
+
+## 15. Summarize research progress — controller
+
+Give a progress summary only when the user asks. Work alone and reply in the conversation.
+Apply the release check, project rules, material permissions, and writing preferences in section 1.
+Use research records as read-only sources. A summary uses no round number, pair slot, or formal submission.
+Do not start or resume a round, record a pause, or publish results for a progress summary.
+
+### Select the target and the evidence
+
+Use the claim and version the user names. Otherwise, select the target from the scope of the question.
+State the scope, target version, last round covered, and fixed graph version at the start of the reply.
+
+| Scope | Target and evidence |
+| --- | --- |
+| Project progress now | Use the main project target and version most recently specified by the user. Check the fixed problem text and recorded user requirements. Use the original conjecture if it is still the main target. |
+| Project progress at the end of `R008` | Use the main project target at that cutoff. Assess cumulative results from that round's fixed handoff and the graph in `FACTS.ref.yaml`. |
+| Work of `R008` | Use the fixed target version in its `ROUND.yaml`. For a completed round, report the ending status within the scope in `RESULT.yaml`. Use the round's admission records to identify its own contribution. |
+
+If the project has several main targets, report each separately. If the main target is unclear, identify what the user needs to clarify.
+For a project summary, identify any obligation for the main target that the subtarget settles at the cutoff.
+If the connection still needs proof, state the gap. A round may have proved its lemma while the main conjecture remains open.
+
+For an active or paused round, use its existing fixed records.
+Distinguish admitted results already published, admitted results awaiting publication, and work awaiting review.
+
+For current progress, read the three pointers in `CURRENT.yaml` separately.
+
+1. Follow `current_round` to the round's `ROUND.yaml` for its fixed target and existing records.
+2. Follow `latest_handoff` to the latest handoff. If it comes from a different round, report its status separately from current work.
+3. Follow `current_fact_head` to the current published graph. It can include results from paper tasks between rounds.
+   Find relevant changes through the graph index, `RESULT.yaml`, and `FRONTIER.md`.
+   Check exact facts, applicable support, fixed records of work in progress, and actual attempts in `ROUTES.md` as necessary.
+
+For a historical summary, assess progress from the fixed records available at the cutoff. Exclude later gains from that assessment.
+Normally, report known later corrections, withdrawals, or invalid support separately, using recorded states and formal corrections.
+State the earlier recorded judgment and what current valid support establishes.
+If the only proof loses its support, report the loss. Refutation requires separate evidence.
+
+If the user requests only information available then, use only that evidence. Attribute the judgment to the record at the time.
+
+For independent work in a redo, use the round's `result_scope` and the support it actually used.
+If the redo is `UNRESOLVED` while the project has a valid proof, report each result in its own scope.
+Use earlier reviews and human material only within the user's request and the existing reading limits.
+When comparing summaries, state both cutoffs and any change in target, restrictions, or estimation method.
+
+### Explain progress toward the proof
+
+In one sentence, state the exact target, the progress so far, and the main remaining obstacle.
+If applicable evidence settles the target, give the conclusion and its basis.
+Assess an additional request for a proof with method restrictions on its own terms.
+
+Select the results that most affect the target or the next route choice. Usually two or three suffice.
+For each, state the earlier gap, the admitted result at the cutoff, its conditions, and its fixed evidence.
+Count a statement once across different proofs. Include a failed attempt when it explains an obstacle or changes the route choice.
+
+You can also report one admitted result of independent interest. Explain its conditions and use, with a fixed proof or source.
+Count it toward the main target only to the extent that fixed evidence shows which obligation it settles.
+
+Before saying that only a lemma remains, compare the proof obligations before and after the reduction.
+
+1. Check the direction under the original hypotheses. With admitted `L ⇒ T`, a proof of L suffices for T.
+   With only `T ⇒ L`, L is necessary. The deduction from L to T still needs proof.
+   Claim equivalence only with evidence for both directions. State extra hypotheses and any restriction on parameters.
+2. Identify which objects, parameters, or boundary cases the earlier proof had to cover.
+   State what existing proofs cover and which representative cases now suffice.
+   Identify new conditions, uniform estimates, or constructions that still need proof.
+3. Name the hardest remaining step. Explain whether the new form makes an existing method applicable to that step.
+   For example, a reduction to two endpoints can remove all interior parameter checks.
+   Each endpoint may still need a bound uniform in dimension. Writing that the same family has finite supremum leaves this obligation open.
+
+Distinguish case coverage from your estimate of overall proof completion.
+For coverage, name the unit and denominator. Three proved cases out of four exhaustive cases give 75% case coverage.
+State which proof obligations remain in the fourth case.
+
+For overall completion, identify a recorded route to the exact target. Distinguish supported steps, missing deductions, and the hardest gap.
+If the remaining difficulty can be assessed, give a rough range. Label it as your judgment.
+Explain the evidence for the upper estimate and the obstacle behind the lower estimate.
+Identify the route behind this range and whether alternatives avoid the same obstacle.
+
+If the route to the target or the remaining difficulty is unclear, say that you cannot yet estimate overall completion.
+Report the results, the gap, and the first useful check.
+Round counts, lemma counts, and route probabilities cannot measure overall completion.
+
+For example, suppose a reduction leaves one boundary term. A bound already holds for nearby parameters.
+You might estimate overall completion at 50%–70%. The upper estimate assumes that the bound extends to the boundary.
+The lower estimate allows for the need to find a new construction.
+
+### Estimate the chance of success for each route
+
+1. Define success. A request to prove a claim needs an admitted proof. A request to settle it also permits an admitted refutation.
+   For routes to a lemma, use that lemma as the common target. Relate any intermediate target to the original claim.
+2. Use the user's round limits, pair allowances, and restrictions for the estimate.
+   For the estimate alone, assume two rounds per route at current project limits unless the user specifies otherwise.
+   Include necessary subtasks in each route's budget. Compare routes with the same starting evidence, success conditions, and budget.
+   List estimates under different conditions separately. Before ranking those routes, estimate each one under common conditions.
+3. For each route, identify its strongest support, likely point of failure, and a check that could change your judgment.
+   Use admitted lemmas, proved special cases, or obstacles from recorded attempts.
+   When evidence permits, give a rough probability range as your judgment.
+   If you cannot estimate the probability yet, identify the missing evidence and report that the chance is unknown.
+4. Recommend a route and its first check. Explain what outcome would change your choice.
+   A quick test can rule out a family of constructions even on a route with little chance of success.
+
+For example, compare two ways to prove the same boundary lemma within two rounds.
+
+| Route | Estimated chance | Evidence and first check |
+| --- | --- | --- |
+| Extend a known bound | 30%–50% | The bound holds away from the boundary. Test whether its constant increases without bound as the parameter approaches the boundary. |
+| Use an auxiliary construction | Unknown | The boundary value is still unknown in the simplest case. Check the proposed construction in that case. |
+
+Routes can succeed together or depend on the same lemma. Their probabilities need not add up to 100%.
+Use admission records for mathematical conclusions. Keep new deductions open until admission. Estimates cannot establish a mathematical claim.
+
+Present the important results, overall progress, and route estimates in that order. End with the next useful check.
+
+### Check an earlier forecast
+
+Use the earlier reply or saved summary to identify the route, target version, success conditions, and assumed budget.
+If the forecast or its conditions are unavailable, state what is missing. You can still report progress from fixed records.
+Do not reconstruct a past probability, target, or budget from your present judgment.
+
+Check route, task, and pair records for the resources the route and its necessary subtasks actually received.
+Identify the assigned pairs, formal submission allowances, tests, and results. If the records are incomplete, state what you can confirm.
+Elapsed project rounds alone cannot establish that the route received the assumed resources.
+
+For example, suppose route A had an estimated 30%–50% chance of proving L in two rounds.
+If both rounds went to B, report A as untested. If A received only part of its budget, state that allocation.
+Use fixed records to report early success or a target still open when the budget ran out.
+Budget exhaustion alone cannot establish impossibility. One outcome cannot establish the reliability of probability ranges.
+
+Evidence from another route can change the forecast for A even if A was untested.
+For example, cite B's verified result if it shows that a bound required by A fails at the boundary.
+Explain what evidence changes your probability range. For a change in target, restrictions, or budget, give a separate forecast.
+
+### Save or cite a progress summary
+
+Save a Markdown file only when the user explicitly requests it. Use the project root for relative paths.
+
+| Save request | Destination |
+| --- | --- |
+| No location specified | Use `progress_summaries/` in the project root. The first file is `progress_summaries/PROGRESS001.md`. |
+| Specified directory | Use the next automatic filename in that directory. |
+| Specified file | Use the requested path. Replace an existing file only on an explicit request to update or replace it. If the intent is unclear, ask before replacement. |
+
+For automatic names, start at `PROGRESS001.md` or add one to the highest existing `PROGRESS` number in the destination directory.
+Create directories only when saving. If the requested path conflicts with a handoff, graph record, or fixed evidence, choose another file.
+Report the path actually used.
+
+On a request to save an earlier reply, preserve that reply's cutoff, evidence, and estimates.
+If the original reply is missing or incomplete, report what is missing. Do not substitute a new estimate for the original.
+
+A later task can cite the summary to locate the fixed admission evidence. Give each role only content its task permits.
+Keep earlier routes and assessments out of independent route review drafts.
+For independent work in a redo, exclude any results or comparisons outside that round's permitted inputs.
