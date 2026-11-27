@@ -1,6 +1,6 @@
 # Math Research
 
-Version: **0.7.0**
+Version: **0.7.1**
 
 Use these instructions with Codex to run mathematical research rounds, summarize progress, review alternative routes, or prepare a paper.
 You can also register ideas, proof drafts, and unpublished manuscripts for use in these tasks.

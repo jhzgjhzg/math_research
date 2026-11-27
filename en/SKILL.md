@@ -2,7 +2,7 @@
 name: math-research
 description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Integrate results into a paper or review other ways to prove or disprove the original claim. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Mathematical research procedure
@@ -1631,6 +1631,7 @@ Present the important results, overall progress, and route estimates in that ord
 
 ### Check an earlier forecast
 
+Follow these steps only when the user asks to review an earlier forecast.
 Use the earlier reply or saved summary to identify the route, target version, success conditions, and assumed budget.
 If the forecast or its conditions are unavailable, state what is missing. You can still report progress from fixed records.
 Do not reconstruct a past probability, target, or budget from your present judgment.
