@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 0.7.1
+Version: 0.7.2
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
@@ -9,7 +9,7 @@ If you cannot confirm the match, stop. Report the paths, available versions, and
 
 Use the entry procedure in the skill for the optional `PROJECT_RULES.md` in the project root.
 For a redo, use the original round's fixed inputs and project rules as specified in section 2 of the skill.
-Treat requests to edit these instructions as document work.
+Treat requests to review or edit these instructions as document work.
 
 ## Roles and mathematical admission
 
@@ -38,7 +38,7 @@ If the parent conversation contains excluded material, start the role in a fresh
 Use `fork_turns: "none"` or its equivalent. Give a replacement only the permitted records it needs.
 
 Use fresh contexts for independent drafts in route reviews and for independent research and review in a redo.
-Assign a check of an old proof step to a fixed pair in the new round.
+During a redo, assign a check of an old proof step to a fixed pair in the new round.
 If capacity limits parallel work, run the roles in sequence.
 If a required role cannot run, report the limitation and keep its duties with that role.
 

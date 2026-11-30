@@ -1,8 +1,8 @@
 ---
 name: math-research
-description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Integrate results into a paper or review other ways to prove or disprove the original claim. Update the register of contributed material. Use the project AGENTS.md from the same release.
+description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "0.7.1"
+  version: "0.7.2"
 ---
 
 # Mathematical research procedure
@@ -11,7 +11,7 @@ metadata:
 
 Before each task, read this skill and the research project's root `AGENTS.md`.
 This applies to new rounds, same-round recovery, progress summaries, paper tasks, route reviews, and material updates.
-Editing these files does not start a research task.
+Treat a review or edit of these instructions as document work.
 
 ### Compare the release numbers
 
@@ -34,13 +34,27 @@ Use section 2 for an ordinary new round or an explicit request to redo a complet
 Use section 9 to resume an interrupted round.
 Use section 14 for a request to update the register of contributed material.
 
-| What the user wants | Procedure |
-| --- | --- |
-| Progress, important results, or the next check on an existing route | Give a progress summary under section 15. This is the default for a general request to analyze research results. |
-| A result inventory or topic proposals for a paper | Use section 10. Prepare a manuscript when the user requests one. |
-| Other ways to prove or disprove the claim beyond earlier routes | Start an independent route review under section 13. |
+Select the procedure by the task the user requests and the subject of that task.
+If the user does not name a task, use the result the user wants.
 
-If the user requests a progress summary followed by a route review, complete both in that order.
+| User request | Procedure |
+| --- | --- |
+| A review of the project, research rounds, or the overall research approach | Start a route review under section 13. If the user wants other ways to prove or disprove the original claim, use the same procedure. |
+| Progress, important results, remaining obstacles, or the next check on an existing route | Give a progress summary under section 15. Use this default if the user asks only for a general analysis of results. |
+| A check of a specific proof or proof step | Assign the check to a fixed worker and verifier under section 5. |
+| A review of a complete manuscript | Assign the manuscript to a fixed worker and verifier under section 7. |
+| A check of an earlier forecast | Use the forecast procedure in section 15. |
+| A result inventory or topic proposals for a paper | Use section 10. Prepare a manuscript when the user requests one. |
+
+Apply the requested round range and focus within the selected task.
+For example, “Review the rounds from `R039` to the latest round” requests a route review.
+A question about repeated work on specific examples sets the focus of that review.
+For a check of a specific proof, the round number can identify the source of the proof.
+
+If the user asks about progress so far and wants other routes to try, complete both procedures.
+Follow the requested order. If the user gives no order, give the progress summary before the route review.
+If the user asks only for a route review, compare earlier routes within that review.
+
 For a request to repeat a paper task or route review, start a new task under its usual rules.
 
 If the user requests a material update followed by another task, complete the separate update first.
@@ -1346,7 +1360,8 @@ The verifier need not establish that humans would choose this route or that ever
 
 ## 13. Review possible research routes — controller and researchers
 
-When the user requests alternative ways to prove or disprove the original claim, start a separate route review.
+If the user asks to review the project, research rounds, or the overall research approach, start a separate route review.
+If the user wants other ways to prove or disprove the original claim, also use this procedure.
 Use the entry check and the current project rules in section 1.
 Propose routes only. Leave proofs, counterexample verification, and mathematical admission to formal research.
 A route review uses no research round number, pair slot, or formal submission.
@@ -1373,10 +1388,12 @@ Assign two researchers by default. Use at most three.
 Start the first two in fresh contexts with `fork_turns: "none"`. Neither researcher inherits your conversation.
 Give both the same starting material. Specify what they may read for the first draft.
 
-- Include the original claim and its version, the definitions, the user's instructions, and the applicable project restrictions and exceptions.
+- Include the original claim and its version, the definitions, and the user's requirements for independent work.
+  Include the applicable project restrictions and exceptions.
 - Include the necessary admitted facts with their versions.
 - Exclude earlier routes, assessments of those routes, and other participants' views from the material you supply.
   This includes routes and assessments in a preceding progress summary.
+  Share the user's concerns about earlier routes only during comparison.
 
 Each researcher uses only this material to propose routes and save an independent draft in its own record.
 Wait until both save their drafts before sharing the designated historical material and participant records for comparison.
@@ -1419,6 +1436,11 @@ Briefly describe earlier methods and their main obstacles.
 Compare proposals with the relevant rounds' `ROUTES.md`, `final/FRONTIER.md`, and admitted facts.
 Use the core method and key obstacle to identify overlap.
 
+During comparison, treat the user's concerns about earlier routes as questions to check.
+Use fixed records from the specified rounds to answer them.
+For example, the user may ask whether earlier work focused too much on specific examples.
+Report what those examples established, which general proof obligations they settled, and which gaps remain.
+
 Give each candidate route a stable number within the summary and a short title. For each route, include the following information.
 
 - State what the route could prove or disprove. Give the proposed method and the reason to try it.
@@ -1428,7 +1450,8 @@ Give each candidate route a stable number within the summary and a short title. 
 - Identify the open step and the first useful check. If researchers disagree, give the reasons for each view.
   When available, describe a check that could distinguish those views.
 
-If a comparison requires an unadmitted equivalence, implication, or impossibility claim, leave that judgment open.
+If a comparison needs a new deduction or an unadmitted claim, leave the judgment open for verification.
+This includes any claim of equivalence, implication, or impossibility that still needs admission.
 Do not prove or decide a new claim to combine routes or settle a disagreement.
 If all proposals repeat earlier routes, report the overlap and the remaining obstacle.
 
@@ -1517,7 +1540,10 @@ A change in use or closure leaves mathematical decisions intact. Send doubts abo
 
 ## 15. Summarize research progress — controller
 
-Give a progress summary only when the user asks. Work alone and reply in the conversation.
+Give a progress summary only for requests about results, progress, obstacles, or the next check on an existing route.
+If the user asks to check an earlier forecast, use the forecast procedure below.
+Reply in the conversation without subagents.
+
 Apply the release check, project rules, material permissions, and writing preferences in section 1.
 Use research records as read-only sources. A summary uses no round number, pair slot, or formal submission.
 Do not start or resume a round, record a pause, or publish results for a progress summary.

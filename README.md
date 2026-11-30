@@ -1,6 +1,6 @@
 # Math Research
 
-Version: **0.7.1**
+Version: **0.7.2**
 
 Use these instructions with Codex to run mathematical research rounds, summarize progress, review alternative routes, or prepare a paper.
 You can also register ideas, proof drafts, and unpublished manuscripts for use in these tasks.
@@ -62,7 +62,7 @@ For topics that could form a paper, ask for a paper inventory. For new proof or 
 
 ## Request a route review
 
-Ask for alternative ways to prove or disprove the original claim. Two researchers first develop independent proposals.
+Ask, “Review the rounds from `R039` to the latest round.” Two researchers first propose other ways to prove or disprove the original claim.
 The controller can assign a third researcher to search the literature or explore another approach.
 Each review has its own directory. For example, `route_reviews/REVIEW001/REVIEW001.md` contains the summary and links to the researchers' records.
 To use a proposal in a new round, cite the review and, if applicable, its route number.
