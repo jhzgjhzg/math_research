@@ -2,7 +2,7 @@
 name: math-research
 description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "0.7.2"
+  version: "1.0.0"
 ---
 
 # Mathematical research procedure
@@ -119,7 +119,8 @@ If an older round has no rules record, examine that round's recorded user requir
 Ask the user if a condition essential to the task remains unknown.
 
 If the user explicitly changes the rules for an active round or paper task, keep the previous references and exceptions.
-Record the change, its scope, and the work from which it applies.
+Record what changed and which work it affects.
+Name the first affected step or submission.
 
 Save new text in the next fixed copy, such as `PROJECT_RULES_r02.md`. Update `project_rules_ref` in the task record.
 If the user explicitly removes all project rules for the active task, set its new reference to `null`.
@@ -322,7 +323,7 @@ For a redo, select historical inputs as specified below before you assign work.
 If the user cites a progress summary, use only content permitted for this round under section 15.
 
 Use section 9 to record a previous pause or resume an interrupted round.
-A pause entry alone does not make execution recovery necessary.
+Recover execution records only when both conditions in section 9 hold.
 Before new-round setup, complete any necessary confirmation from section 9.
 
 1. Read the user's target, limits, changes, and interruption report.
@@ -514,7 +515,7 @@ Before using the theorem, check that the current objects meet its hypotheses.
 If a hypothesis fails, give any proposed generalization to a pair as a new claim.
 If a change requires proof of equivalence or another condition, give the original fact and proof obligation to a pair.
 
-If a literature result directly settles the target, give a clear target correspondence record.
+If an admitted literature result directly settles the exact target, record how its statement and hypotheses match that target.
 The controller can then report the result without a proof pair.
 Additional requests for a new proof or a stronger result stay separate tasks.
 Report an unsuccessful search only in its actual search scope.
@@ -684,8 +685,9 @@ For a fact or proof from contributed material, keep its origin in the fixed sour
 Include the item identifier, version, original author, and basis for its permitted uses.
 The evidence references in the graph support record must lead back to that source.
 
-Ordinary theorem use names the fact version.
-Use or claims of a particular proof, construction, or method also identify its support or fixed proof version.
+When you use a theorem, cite its fact version.
+If you use a particular proof, construction, or method, also cite its support version or fixed proof version.
+This also applies when you claim that proof, construction, or method as a contribution.
 
 A new proof of an existing fact needs new support admitted through `DERIVED`.
 Other valid support for the fact does not establish that proof.
@@ -1330,7 +1332,9 @@ Keep the file fixed with that version. For changes sent for another decision, us
 
 Explain how features of the problem suggest the chosen method.
 Usually use 1 to 3 paragraphs, with a simple example or special case if useful.
-Describe concrete clues, the reason for the route, the intended obstacle, and the least obvious construction or transformation.
+Explain which concrete clues suggest this route and why the method fits the problem.
+Describe the obstacle the method is meant to overcome.
+Explain the least obvious construction or transformation.
 Identify documented sources of ideas and what the proof retains or changes.
 If a source cannot be confirmed, say so.
 
@@ -1475,7 +1479,9 @@ Use the fact graph, `CURRENT.yaml`, and existing task directories as read-only s
 2. Assign a stable identifier such as `H007` to each idea or result that a task can cite separately.
    Keep the identifier across revisions, such as `H007@r2`.
 3. Cite a traceable fixed original if one exists. Otherwise, save a copy under `human/versions/` for that version.
-4. For each item, find use records after the last task and location examined.
+4. For each item, find the records that cite it.
+   For a repeat check, use the last task and position examined, as recorded in that item's use history.
+   Check later entries in that task first. Then check entries in later tasks.
    Read only route, review, or paper records that cite the item. Read their fixed evidence when necessary to verify an outcome.
 5. Create `human/STATUS.md` on the first update. Give each item a section under its identifier.
    Update only entries that have changed.

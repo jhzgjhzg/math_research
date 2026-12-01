@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 0.7.2
+Version: 1.0.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
@@ -40,7 +40,8 @@ Use `fork_turns: "none"` or its equivalent. Give a replacement only the permitte
 Use fresh contexts for independent drafts in route reviews and for independent research and review in a redo.
 During a redo, assign a check of an old proof step to a fixed pair in the new round.
 If capacity limits parallel work, run the roles in sequence.
-If a required role cannot run, report the limitation and keep its duties with that role.
+If a required role cannot run, the controller tells the user which role is unavailable.
+The controller must not do that role's work or assign it to a different role.
 
 Only one controller at a time may write shared project records.
 Assign identifiers, change shared control files, and publish graph versions in sequence.
@@ -66,7 +67,9 @@ For a single-launch exception in these tasks, record the role and the specific a
 
 For each task, pass the selected values as launch arguments. Apply a single-launch exception only to that launch.
 If explicit settings require a fresh context, use one (`fork_turns: "none"`).
-For rounds and paper tasks, record actual settings separately if the runtime reports them. Otherwise, leave the actual settings unknown.
+For research rounds and paper tasks, keep the requested settings separate from the actual settings.
+For each field, record the actual value only if the runtime reports it.
+Leave each unreported actual value unknown.
 
 Treat an unreadable file, invalid JSON, unknown keys, or invalid settings as a configuration error.
 If Codex cannot apply a setting or reports a different value for it, treat this as a configuration error.
