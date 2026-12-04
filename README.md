@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.0.0** · [简体中文](README_zh_cn.md)
+Version **1.1.0** · [简体中文](README_zh_cn.md)
 
 Math Research provides a workflow for studying mathematical conjectures with Codex.
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
@@ -87,12 +87,22 @@ You can also name a particular note or section in your request. Editing the file
 | Example request | What to expect |
 | --- | --- |
 | Start the next research round. | The round uses your requirements, `CURRENT.yaml`, the current fact graph, and the latest handoff. It starts with new pairs and budgets. The default limits are four pairs and four formal submissions per pair, including the first submission. |
+| Run three rounds on this conjecture. | The controller runs up to three rounds in sequence. Each handoff is complete before the next round starts. |
 | Resume interrupted round R008. | The controller confirms the interruption and continues the same round with its existing pairs and remaining budget. |
+| Resume R008. Count R008 as the first of three rounds. | The sequence includes R008, R009, and R010 if the conjecture remains open. |
+| Finish R008, then start three new rounds. | The three new rounds are R009, R010, and R011 if the conjecture remains open. |
 | Redo completed round R008. | The controller starts the next numbered round with the original target, fixed input graph, handoff, and project rules. The redo has its own pairs and budget. |
+| Redo R003, then run two more rounds. | If the latest round is R010, R011 is an independent redo of R003. If the conjecture remains open, R012 and R013 are ordinary rounds. Each uses the latest handoff and the current fact graph. |
 | Summarize progress through R008. How likely is each existing route to prove the lemma? | The controller works alone and replies in the conversation. It identifies accepted results, remaining obstacles, and the next check. It estimates a probability range when the evidence permits. The default budget for each estimate is two rounds at the current project limits. |
 | Review rounds R003 through R008. Look for routes beyond the examples tried so far. | Two researchers independently propose ways to prove or disprove the original claim. A third researcher can help if needed. The controller compares the proposals with earlier work. The proposals still need verification. |
 | List the results that could form a paper and suggest a topic. | A paper inventory identifies the results in scope and possible topics. The task ends after the requested inventory and topic proposals. |
 | Integrate the results into a paper. | A separate paper task selects a topic, checks originality, and reviews the complete manuscript. It can use substantial partial results while the original conjecture remains open. |
+
+A sequence ends at the round limit. It can end earlier when an admitted proof or refutation settles the original claim.
+Before it stops early, the controller checks any request for an independent redo or a specific proof method.
+You get one final report with the round limit and the number of completed rounds.
+It gives the result for the original claim and the reason for stopping.
+One line for each completed round gives the result or the obstacle.
 
 If a search finds no valid ending declaration, the controller can add a `PAUSE` record.
 If you did not request continuation of that round, it asks whether to resume or start a new round.

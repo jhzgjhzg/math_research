@@ -1,8 +1,8 @@
 ---
 name: math-research
-description: Start a mathematical research round, redo a completed round, or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
+description: Start a mathematical research round or run a sequence of rounds. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Mathematical research procedure
@@ -10,7 +10,7 @@ metadata:
 ## 1. Entry and project layout
 
 Before each task, read this skill and the research project's root `AGENTS.md`.
-This applies to new rounds, same-round recovery, progress summaries, paper tasks, route reviews, and material updates.
+This applies to new rounds, sequences of rounds, same-round recovery, progress summaries, paper tasks, route reviews, and material updates.
 Treat a review or edit of these instructions as document work.
 
 ### Compare the release numbers
@@ -31,6 +31,7 @@ Use the actual files as evidence. Memory, skill listings, and the latest online 
 
 After a match, apply the other entry conditions for the requested task.
 Use section 2 for an ordinary new round or an explicit request to redo a completed research round.
+For a sequence, use section 2 to set the limit and identify the first round to count before setup.
 Use section 9 to resume an interrupted round.
 Use section 14 for a request to update the register of contributed material.
 
@@ -41,6 +42,7 @@ If the user does not name a task, use the result the user wants.
 | --- | --- |
 | A review of the project, research rounds, or the overall research approach | Start a route review under section 13. If the user wants other ways to prove or disprove the original claim, use the same procedure. |
 | Progress, important results, remaining obstacles, or the next check on an existing route | Give a progress summary under section 15. Use this default if the user asks only for a general analysis of results. |
+| The chance that a route will succeed within three rounds | Give the estimate under section 15. Start research only if the user also requests it. |
 | A check of a specific proof or proof step | Assign the check to a fixed worker and verifier under section 5. |
 | A review of a complete manuscript | Assign the manuscript to a fixed worker and verifier under section 7. |
 | A check of an earlier forecast | Use the forecast procedure in section 15. |
@@ -373,6 +375,41 @@ Use a reference that still identifies the handoff after replacement, such as its
 Match this reference to the handoff or its archived copy in `audit/handoffs/HNNN/`.
 The round number or the current `final/` path alone cannot identify a handoff version.
 
+### Run a sequence of rounds
+
+Start a sequence only on the user's explicit request or agreement.
+Use the positive integer in the request or in an earlier agreement as the round limit.
+If you cannot identify a positive integer, ask the user for the limit before you start.
+Use the request and the problem statement to identify the original claim, its revision, and its hypotheses.
+Individual rounds can have different subtargets. Apply each method, material, and budget restriction within its stated scope.
+
+When a sequence starts with an ordinary new round, check the evidence before you create that round.
+Use only admitted evidence that remains available and meets the restrictions.
+If it settles the claim and the user asks only for that decision, report the basis and zero completed rounds.
+If the user explicitly requests an independent redo, do the redo with its permitted inputs.
+If the user specifies a proof method, check which method the admitted proof uses.
+
+By default, count from the next new round.
+If the request includes a resumed round, count that round after its handoff.
+If the user requests new rounds after recovery, count from the first new round.
+
+A redo uses a new round number, new pairs, and a new budget. Use the original round's fixed inputs.
+After the redo, use section 8 for the next ordinary round.
+If the first round to count is unclear, ask the user.
+Ask this question together with any confirmation that section 9 requires.
+
+In the first round you start or resume, record the user's exact request in `ROUND.yaml`.
+Include a fixed reference to the original claim and its revision.
+Record the first round to count, the limit, and any additional requirements.
+For a resumed round, append this agreement to the existing requirements.
+
+In each later round, refer to that agreement in `ROUND.yaml` as part of the user requirements.
+For the count, read only the formal ending records of the rounds in scope.
+Count each round once, after normal completion and a complete handoff.
+
+Complete the handoff under section 8 before you create the next round or assign its work.
+Pairs can work in parallel within one round. Each new round has its own pairs and budget.
+
 ### Redo a completed research round
 
 On an explicit request, assign the new round a number one greater than the highest project round number.
@@ -479,7 +516,7 @@ Literature work, route planning, fact reads, and administrative recovery use no 
 
 Use section 5 to count formal submissions. Preserve used counts across pauses and sessions of the same round.
 If a count is unknown, determine it from formal records before using the remaining budget.
-Get explicit user agreement before exceeding an adopted research limit or starting automatic successive rounds.
+Get the user's explicit agreement before you exceed an adopted research limit.
 
 ## 3. Literature research — researcher
 
@@ -934,6 +971,12 @@ For example, a redo can end as `UNRESOLVED` even if the original round ended as 
 Failure to reproduce the result leaves the original decision in force unless formal examination changes its basis.
 Report findings from checks of excluded evidence with their actual scope and dependencies. They cannot establish independent reproduction.
 
+For a sequence, also compare the admitted evidence with the fixed original claim before the round ends.
+Check the original hypotheses and all restrictions on the use of that evidence.
+A proof of the round's subtarget can leave the original claim open.
+If the connection needs a new deduction, assign it to a fixed pair within the remaining round budget.
+Record any open step in `final/FRONTIER.md`.
+
 ### Prepare the handoff
 
 Complete the round when you settle the target, finish the tasks, exhaust the budget, or reach an agreed boundary.
@@ -992,7 +1035,33 @@ Before future use of a historical fact, examine its current availability through
 Keep failed proofs, rejected submissions, reviews, graph versions, and drafts necessary for recovery.
 Preserve code necessary for review or computation.
 Do not delete user papers as temporary material.
-Do not start a new round without the user's instruction or an existing agreement.
+Start another round only if the user's instruction or an existing agreement permits it.
+
+### Continue the sequence or give the final report
+
+Complete the required reviews before the handoff.
+The handoff includes publication under section 6 and a normal `ROUND_END` in `final/RESULT.yaml`.
+Before you open the next round, update `latest_handoff` in `CURRENT.yaml`.
+
+Stop at the agreed round limit.
+Check the permitted evidence for the original claim against the `PROVED` and `DISPROVED` criteria above.
+If either criterion applies and the results meet every explicit additional requirement, stop after the handoff.
+For an independent redo, use its recorded evidence scope. For a specified method, check the actual proof.
+
+A round can end normally with no new facts, an obstacle on one route, or no budget left.
+If work remains and the limit permits another round, start it under section 2 without a new request.
+Select the next check from the latest handoff and the current fact graph.
+If you continue the same route, specify the open step or the new condition to check.
+
+During normal execution, give one report in the conversation at the end of the sequence.
+State the agreed limit and the number of completed rounds. Give the result for the original claim and the reason for stopping.
+
+Use `new_results_this_round` in each round's `final/RESULT.yaml` and the corresponding `final/FRONTIER.md`.
+Give one line per completed round in execution order.
+State the new result and its conditions, or identify the specific obstacle. Identify any result that the round reproduced.
+If a resumed round is outside the count, list it separately from the actual number of new rounds.
+
+If the user asks to save the report, use the file rules in section 15.
 
 ## 9. Pause and recover — controller
 
@@ -1095,6 +1164,26 @@ Do not add a new run-status value for recovery or completion without interruptio
 Do not reset unknown counts, invent missing decisions, or accept drafts during recovery.
 New mathematical judgments return to the responsible role.
 Recovery alone does not make another independent reviewer or new proofs of literature results necessary.
+
+### Resume a sequence of rounds
+
+If the active round pauses, stop the sequence. Record its `PAUSE` under the rules above.
+This includes a user stop request, a platform usage limit that interrupts work, or a subagent model configuration error.
+Count the paused round only after it ends normally and its handoff is complete.
+
+Report the number of completed rounds, the interrupted round, and the cause.
+If only the user can supply missing information or a decision that blocks further research, state what you need.
+Wait for the user's answer in that case.
+
+When the user requests the rest of the sequence, check the agreement in `ROUND.yaml` and the handoffs for that request.
+
+| Where work stopped | Action |
+| --- | --- |
+| During a round | Check both recovery conditions above. Resume the same round with its pairs and remaining budget. After the handoff, check the stopping conditions and the remaining round count. |
+| Between rounds | Check the completed handoff against its ending record. If `latest_handoff` still needs an update, use the formal records to complete it. Start the next round only if research remains and the limit permits it. |
+| After the final handoff, with only the report due | Give the final report from the completed handoffs. |
+
+If the user asks to finish only the current round, stop after its handoff.
 
 ## 10. Integrate a paper — controller and fixed pairs
 
