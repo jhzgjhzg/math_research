@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.1.0** · [简体中文](README_zh_cn.md)
+Version **1.1.1** · [简体中文](README_zh_cn.md)
 
 Math Research provides a workflow for studying mathematical conjectures with Codex.
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
@@ -98,11 +98,21 @@ You can also name a particular note or section in your request. Editing the file
 | List the results that could form a paper and suggest a topic. | A paper inventory identifies the results in scope and possible topics. The task ends after the requested inventory and topic proposals. |
 | Integrate the results into a paper. | A separate paper task selects a topic, checks originality, and reviews the complete manuscript. It can use substantial partial results while the original conjecture remains open. |
 
-A sequence ends at the round limit. It can end earlier when an admitted proof or refutation settles the original claim.
-Before it stops early, the controller checks any request for an independent redo or a specific proof method.
-You get one final report with the round limit and the number of completed rounds.
-It gives the result for the original claim and the reason for stopping.
-One line for each completed round gives the result or the obstacle.
+For example, you can request up to three rounds with at most six pairs in total.
+If the first two rounds use all six pairs, a seventh pair cannot start.
+Authorized literature research can continue within the other limits. If no specific task fits, the sequence ends.
+
+To shorten a sequence, you can say, "Finish only the current round."
+The controller records the new stopping point before it resumes. The change also applies after another interruption.
+A sequence can end early when admitted evidence settles the original claim and the results meet your additional requirements.
+A completed independent redo counts as one attempt even if the round ends as `UNRESOLVED`.
+If you request an independent proof or specify a proof method, the admitted proof must meet those restrictions.
+
+You get one final report with the latest round limit or stopping point and the number of completed rounds.
+It gives the reason for stopping, the original claim's result, and the status of each additional requirement.
+Each completed round has one line for its own target and result or obstacle.
+For example, a counterexample to an auxiliary lemma can leave the original claim open.
+If a cumulative limit applies, the report gives the amount used and any work it blocked.
 
 If a search finds no valid ending declaration, the controller can add a `PAUSE` record.
 If you did not request continuation of that round, it asks whether to resume or start a new round.

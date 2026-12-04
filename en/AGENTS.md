@@ -1,14 +1,14 @@
 # Mathematical research rules
 
-Version: 1.1.0
+Version: 1.1.1
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
 Before work starts, read this file and the active research `SKILL.md` to confirm that their full versions match.
 If you cannot confirm the match, stop. Report the paths, available versions, and reason to the user.
 
-For a sequence of research rounds, use section 2 of the skill for the round limit and order.
-Use section 8 for each handoff and the final report. After an interruption, use section 9.
+For a sequence of research rounds, follow section 2 of the skill for the round order, agreement changes, and limits.
+Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.
 
 Use the entry procedure in the skill for the optional `PROJECT_RULES.md` in the project root.
 For a redo, use the original round's fixed inputs and project rules as specified in section 2 of the skill.

@@ -2,7 +2,7 @@
 name: math-research
 description: Start a mathematical research round or run a sequence of rounds. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Mathematical research procedure
@@ -400,15 +400,22 @@ Ask this question together with any confirmation that section 9 requires.
 
 In the first round you start or resume, record the user's exact request in `ROUND.yaml`.
 Include a fixed reference to the original claim and its revision.
-Record the first round to count, the limit, and any additional requirements.
+Record the first round to count, the round limit, the stopping point, and any additional requirements.
+For each cumulative limit, record the resource, its limit, and the work it covers.
 For a resumed round, append this agreement to the existing requirements.
 
-In each later round, refer to that agreement in `ROUND.yaml` as part of the user requirements.
-For the count, read only the formal ending records of the rounds in scope.
+If the user changes the agreement, append the change to its original entry in `ROUND.yaml` before work continues.
+Changes can affect the round limit, which rounds count, the stopping point, or a restriction on the whole sequence.
+Keep the original entry and all changes. For each change, record the round or step where it takes effect.
+In each later or resumed round's `ROUND.yaml`, cite the exact entries for the agreement and its applicable changes.
+Use the latest applicable instruction for each item during work and recovery.
+
+For the completed round count, use only the formal ending records of the rounds in scope.
 Count each round once, after normal completion and a complete handoff.
 
 Complete the handoff under section 8 before you create the next round or assign its work.
 Pairs can work in parallel within one round. Each new round has its own pairs and budget.
+Carry the amount used under each cumulative limit forward to the next round.
 
 ### Redo a completed research round
 
@@ -514,9 +521,18 @@ Completed and failed pairs use their slots even when work runs in sequence.
 Same-pair repairs and same-round recovery keep the original slot.
 Literature work, route planning, fact reads, and administrative recovery use no slots.
 
-Use section 5 to count formal submissions. Preserve used counts across pauses and sessions of the same round.
+Use `started_pair_ids` to count started pairs. Use the delivery records under section 5 to count formal submissions.
+Preserve these counts across pauses and sessions of the same round.
 If a count is unknown, determine it from formal records before using the remaining budget.
 Get the user's explicit agreement before you exceed an adopted research limit.
+
+Before each assignment, pair start, or formal submission in a sequence, check the formal records in scope.
+For each resource, calculate the amount used and the amount left under each applicable limit.
+Check both the budget for the current round and any cumulative limit for that resource.
+Include usage from the active or paused round. Count each charge once.
+
+At the cumulative pair limit, start no more pairs. An active pair can finish authorized work within its other limits.
+Authorized literature work can also continue within its own limits.
 
 ## 3. Literature research — researcher
 
@@ -571,7 +587,7 @@ This route procedure applies to research rounds. For paper work, use the scopes 
 
 1. Compare candidate routes by their primary construction, reduction, and proof method.
 2. Before work starts on duplicate plans, remove those plans.
-3. Select tasks in the unused round slots.
+3. Select tasks that fit the unused round slots and any applicable cumulative limits in section 2.
 4. Create a `TASK.md` for each pair that will start.
 5. Give the worker its task and permitted fact versions.
 6. Bind a separate verifier to that worker.
@@ -592,7 +608,9 @@ Keep a record of material changes to the task.
 Within their permitted inputs, pairs can share admitted facts, source requests, candidate claims, method outlines, and administrative progress.
 Keep unaccepted proof text within its pair and the controller's administrative scope.
 A different pair can take a candidate claim as a target. It needs admission before use as a premise.
-Assign connecting arguments within the original scope and budget, or use an available pair.
+
+Assign connecting arguments to the original pair within its scope and budget or to another available pair.
+In a sequence, check the budgets under section 2 before either assignment.
 Changes to paper structure or language stay within the assigned paper task.
 
 ## 5. Submit and review — worker and verifier
@@ -939,16 +957,17 @@ Stop only the affected work. Keep unresolved target information explicit.
 
 ### Determine the mathematical result
 
+In `final/RESULT.yaml`, `result_status` applies only to the round's fixed target within its `result_scope`.
 For an ordinary round, assess cumulative progress for the exact target version by default.
 List this round's new results separately. Count a project deduction as a new statement only after admission and comparison under section 6.
 For claims of originality in a paper, use section 11.
 
 | Result | Required evidence |
 | --- | --- |
-| `PROVED` | An admitted proof or an exact literature result establishes the original target. |
-| `DISPROVED` | An admitted refutation applies. A counterexample must satisfy the original hypotheses and violate the conclusion. |
-| `PARTIALLY_RESOLVED` | The target remains open. At least one admitted project result satisfies the partial-result policy. |
-| `UNRESOLVED` | The target remains open. No admitted project result satisfies the partial-result policy. |
+| `PROVED` | An admitted proof or an exact literature result establishes the round's target. |
+| `DISPROVED` | An admitted refutation applies to the round's target. A counterexample must satisfy its hypotheses and violate its conclusion. |
+| `PARTIALLY_RESOLVED` | The round's target remains open. At least one admitted project result satisfies the partial-result policy. |
+| `UNRESOLVED` | The round's target remains open. No admitted project result satisfies the partial-result policy. |
 
 Partial results include a restricted result, a substantial lemma, a weaker conclusion, or a result for some parameter values.
 A rigorous reduction can also qualify. State any extra hypotheses.
@@ -971,15 +990,23 @@ For example, a redo can end as `UNRESOLVED` even if the original round ended as 
 Failure to reproduce the result leaves the original decision in force unless formal examination changes its basis.
 Report findings from checks of excluded evidence with their actual scope and dependencies. They cannot establish independent reproduction.
 
-For a sequence, also compare the admitted evidence with the fixed original claim before the round ends.
-Check the original hypotheses and all restrictions on the use of that evidence.
-A proof of the round's subtarget can leave the original claim open.
-If the connection needs a new deduction, assign it to a fixed pair within the remaining round budget.
+Before a round in a sequence ends, check the fixed version of the original claim and its hypotheses.
+Use only admitted evidence that remains available and meets the restrictions. Check each additional requirement separately.
+
+A subtarget can be `PROVED` or `DISPROVED`.
+This settles the original claim only if admitted evidence shows how the result proves or refutes that claim.
+If other evidence settles the original claim, keep the result for any subtarget that remains open.
+In `final/START_HERE.md`, record the round result, the original claim's result, and the status of each additional requirement separately.
+
+If the connection needs a new deduction, check the remaining round budget and the amount left under each cumulative limit.
+Assign it to a fixed pair only if the work fits both.
 Record any open step in `final/FRONTIER.md`.
 
 ### Prepare the handoff
 
-Complete the round when you settle the target, finish the tasks, exhaust the budget, or reach an agreed boundary.
+Complete the round when you settle the target, finish the tasks, or reach an agreed boundary.
+Also complete the round if its remaining budget cannot cover any remaining task.
+
 Pair or formal submission budget exhaustion is not an interruption.
 If an external platform usage limit interrupts execution, use section 9.
 Unresolved specifications or conflicts can also end the affected work with a clear explanation.
@@ -1043,22 +1070,34 @@ Complete the required reviews before the handoff.
 The handoff includes publication under section 6 and a normal `ROUND_END` in `final/RESULT.yaml`.
 Before you open the next round, update `latest_handoff` in `CURRENT.yaml`.
 
-Stop at the agreed round limit.
-Check the permitted evidence for the original claim against the `PROVED` and `DISPROVED` criteria above.
+Stop at the latest applicable round limit or stopping point.
+Apply the `PROVED` and `DISPROVED` criteria above with the original claim as the target. Use only the permitted evidence.
 If either criterion applies and the results meet every explicit additional requirement, stop after the handoff.
-For an independent redo, use its recorded evidence scope. For a specified method, check the actual proof.
+
+A normally completed independent redo fulfills a request for one attempt, even if its result is `UNRESOLVED`.
+If the user requires an independent proof or specifies a proof method, check the admitted proof itself.
+Mark that requirement complete only if the proof meets the stated restrictions.
 
 A round can end normally with no new facts, an obstacle on one route, or no budget left.
-If work remains and the limit permits another round, start it under section 2 without a new request.
-Select the next check from the latest handoff and the current fact graph.
+If work remains on the original claim or an additional requirement, select a specific next task.
+Use the latest handoff and the current fact graph to select it.
+Before you open another round, check that the latest agreement permits it and that a round remains.
+Check the task against the next round's budget and each remaining cumulative allowance under section 2.
+If the task fits, start the round without a new request.
 If you continue the same route, specify the open step or the new condition to check.
 
+If necessary work would exceed a cumulative limit, check for another specific task within the authorization and remaining allowances.
+If such a task exists, continue with it. Otherwise, end the sequence.
+
 During normal execution, give one report in the conversation at the end of the sequence.
-State the agreed limit and the number of completed rounds. Give the result for the original claim and the reason for stopping.
+Give the latest applicable round limit or stopping point and the number of completed rounds.
+Report the original claim's result and the status of each additional requirement separately from the individual round results.
+Give the reason for stopping. For each cumulative limit, report usage against the limit and any work it blocked.
 
 Use `new_results_this_round` in each round's `final/RESULT.yaml` and the corresponding `final/FRONTIER.md`.
 Give one line per completed round in execution order.
-State the new result and its conditions, or identify the specific obstacle. Identify any result that the round reproduced.
+Give the round's target and its result. State the new result and its conditions, or identify the specific obstacle.
+Identify any result that the round reproduced.
 If a resumed round is outside the count, list it separately from the actual number of new rounds.
 
 If the user asks to save the report, use the file rules in section 15.
@@ -1175,15 +1214,18 @@ Report the number of completed rounds, the interrupted round, and the cause.
 If only the user can supply missing information or a decision that blocks further research, state what you need.
 Wait for the user's answer in that case.
 
-When the user requests the rest of the sequence, check the agreement in `ROUND.yaml` and the handoffs for that request.
+On recovery, use `ROUND.yaml` to find the original agreement. Read that entry and all later changes.
+Apply the latest instruction in effect for each item, including the stopping point.
+Check the handoffs for that request. Use the formal records in section 2 to recover cumulative usage and remaining allowances.
 
 | Where work stopped | Action |
 | --- | --- |
-| During a round | Check both recovery conditions above. Resume the same round with its pairs and remaining budget. After the handoff, check the stopping conditions and the remaining round count. |
-| Between rounds | Check the completed handoff against its ending record. If `latest_handoff` still needs an update, use the formal records to complete it. Start the next round only if research remains and the limit permits it. |
-| After the final handoff, with only the report due | Give the final report from the completed handoffs. |
+| During a round | Check both recovery conditions above. Resume the same round with its pairs and remaining budget. After the handoff, apply the stopping conditions in section 8. |
+| Between rounds | Check the completed handoff against its ending record. If `latest_handoff` still needs an update, use the formal records to complete it. Start another round only if the next task meets the conditions in section 8. |
+| After the final handoff, with only the report due | Use the completed handoffs and the agreement in effect to give the final report. |
 
-If the user asks to finish only the current round, stop after its handoff.
+If the user asks to finish only the current round, record that stopping point under section 2 before you resume.
+Stop after that round's handoff. If work stops again before the handoff, use the recorded stopping point on recovery.
 
 ## 10. Integrate a paper — controller and fixed pairs
 
