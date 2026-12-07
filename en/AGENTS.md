@@ -1,11 +1,19 @@
 # Mathematical research rules
 
-Version: 1.1.1
+Version: 1.1.2
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
-Before work starts, read this file and the active research `SKILL.md` to confirm that their full versions match.
+Before you start one of these tasks, read this file and the active research `SKILL.md`.
+Check that their full version numbers match.
 If you cannot confirm the match, stop. Report the paths, available versions, and reason to the user.
+
+Answer ordinary project questions directly with the applicable project preferences.
+Before you prepare your first substantive reply, look for `TASTE.md` in the project root.
+If you write or assign text for readers first, look for the file before that work.
+If the file exists, read it.
+Before you reply or assign writing after each new user message, check whether `TASTE.md` is new, changed, or missing.
+Apply the current preferences under section 1 of the skill.
 
 For a sequence of research rounds, follow section 2 of the skill for the round order, agreement changes, and limits.
 Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.

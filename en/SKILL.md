@@ -2,7 +2,7 @@
 name: math-research
 description: Start a mathematical research round or run a sequence of rounds. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Mathematical research procedure
@@ -128,18 +128,58 @@ Save new text in the next fixed copy, such as `PROJECT_RULES_r02.md`. Update `pr
 If the user explicitly removes all project rules for the active task, set its new reference to `null`.
 The responsible roles examine only affected targets, support, and submissions again. Keep all pair identities and used counts.
 
-### Use project writing preferences
+### Use project preferences for replies and writing
 
-In each task, use the optional root `TASTE.md` before you first assign or start work on text for readers.
-Reuse the current preferences in the same context. If a context lacks them, read the file.
-Read it again if the user reports a change or you find that the file has changed.
-Give the applicable preferences to the roles that write or review the text.
+Before you prepare your first substantive reply, look for `TASTE.md` in the research project root.
+If you write or assign text for readers first, look for the file before that work.
+If the file exists, read it. If it is absent, use the user's instructions and the usual defaults.
+When you change projects, check the new project root.
+If a new or restored context lacks the current preferences, read the file if it exists.
 
-Apply the user's explicit writing instructions for this task before the project preferences.
-Use preferences for the intended audience, choice of content, and steps that need explanation.
-You can omit routine failed attempts from the text for readers.
-Keep mathematical conditions and gaps that affect the result explicit. Preserve required reviews, handoff records, and deliverables.
+With each new user message, check for changes before you reply, write, or assign text for readers.
+Also check if the user reports a change or you find a change during work.
+
+- If the file is new or its contents change, read the file.
+- If the file is unchanged, you can reuse its preferences across replies and rounds in the same project and context.
+- If the file no longer exists, stop using the preferences from that file.
+
+Use the current preferences for the next reply, draft, or writing assignment to which they apply.
+The user can give preferences in ordinary language for all text or for one type of text.
+The user's explicit instructions for this task take priority within their stated scope, even after a file preference ends.
+Use the applicable file preferences for the intended reader, choice of content, order, detail, and steps that need explanation.
+
+Use these preferences for ordinary replies, requests for clarification, progress updates, and pause reports.
+They also apply to progress summaries, final reports on a sequence of rounds, proof ideas, and papers.
+If the user asks where to find the last handoff, follow `latest_handoff` in `CURRENT.yaml`.
+If the user prefers the path first, start with that directory or the path to its `START_HERE.md`.
+
+For a progress summary, give the scope and evidence under section 15.
+For the final report on a sequence, use section 8.
+You can omit routine failed attempts from text for readers.
+State the mathematical conditions, evidence, and gaps that affect the result.
 Use the project rules and this procedure for mathematical definitions and restrictions on methods.
+Follow the rules for admission, review, handoff records, and delivery.
+
+#### Give preferences to writers and reviewers
+
+When you assign writing, give the applicable preferences to the writer and the reviewer.
+If a change affects text still in draft or under review, tell both roles.
+For assignments and changes, give each role its instructions separately, within its permitted inputs.
+If a preference cites an excluded route, omit the round number and the route details.
+Give only the writing instruction, such as “Identify the obstacle and explain why the transformation works.”
+
+If the file or a preference no longer exists, tell each affected role which earlier file preferences to stop using.
+Do the same when a change in scope removes a preference from an assignment.
+If your context lacks your earlier instructions, tell each active writer and reviewer which file preferences now apply.
+You can restate all current file preferences for that assignment.
+If you do, say that they replace the earlier file preferences for that work.
+If no file preferences apply, tell both roles.
+
+If the text is still a draft, the writer uses the new preferences as work continues.
+For a fixed version under review, the verifier uses the writing requirements in effect at formal delivery.
+The worker uses the new preferences at the next revision of that text.
+The worker submits the revision as a new version within the pair's remaining allowance.
+Count that formal delivery once under section 5. A change notice alone counts as zero submissions.
 
 ### Human notes for a round, route review, or paper
 
@@ -195,7 +235,7 @@ project/
   AGENTS.md
   PROJECT_RULES.md                 # Optional
   SUBAGENT_MODELS.json             # Optional
-  TASTE.md                         # Optional writing preferences
+  TASTE.md                         # Optional preferences for replies and writing
   README.md
   CURRENT.yaml
   fact_graph/
@@ -1681,7 +1721,8 @@ Give a progress summary only for requests about results, progress, obstacles, or
 If the user asks to check an earlier forecast, use the forecast procedure below.
 Reply in the conversation without subagents.
 
-Apply the release check, project rules, material permissions, and writing preferences in section 1.
+Follow section 1 for the release check, project rules, and material permissions.
+For this reply, use the applicable project preferences as specified in section 1.
 Use research records as read-only sources. A summary uses no round number, pair slot, or formal submission.
 Do not start or resume a round, record a pause, or publish results for a progress summary.
 

@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.1.1** · [简体中文](README_zh_cn.md)
+Version **1.1.2** · [简体中文](README_zh_cn.md)
 
 Math Research provides a workflow for studying mathematical conjectures with Codex.
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
@@ -39,7 +39,7 @@ Paths in this section start at the root of your research project. All these inpu
 | --- | --- | --- |
 | `PROJECT_RULES.md` | Definitions, notation, permitted results or methods, and delivery requirements. Give each rule a scope. | A redo or continuation normally uses the original round's fixed rules. Other tasks use the current rules. Put a one-task exception in your request. |
 | `SUBAGENT_MODELS.json` | Model settings for `researcher`, `worker`, and `verifier`. Copy the [shared template](SUBAGENT_MODELS.json) and keep the fields you want to set. | Set `model` to a model ID. Set `reasoning_effort` to a level that model supports. The main agent uses its session settings. |
-| `TASTE.md` | Writing preferences for papers and explanations. For example, ask the writer to explain why a substitution removes an obstacle. | The controller gives applicable preferences to the roles that write or review the text. |
+| `TASTE.md` | Preferences for project replies, progress summaries, explanations, and papers. | The controller uses the applicable preferences in its replies. It gives each writer and reviewer the preferences for their assignment. |
 | `additional_papers/` | Supplementary papers with their original filenames. | Name the material to consult. For example, ask the researcher to check Theorem 2 in `additional_papers/bounds.pdf`. Routine round startup and recovery skip this directory. |
 | `human/` | Your ideas, proof drafts, or unpublished manuscripts. Choose your own filenames. | Ask the controller to register new or revised material. Cite a registered item when you want a task to use it. |
 
@@ -54,6 +54,21 @@ A resumed round uses its recorded model settings unless you request a change.
 
 A configuration error pauses the affected round or stops the affected paper task or route review.
 To resume a round, ask the controller to continue it with the corrected settings. For a paper or route review, request a new task.
+
+### Set preferences for replies and writing
+
+If your project has a `TASTE.md` file, the controller reads it before it prepares its first substantive reply.
+If it writes or assigns text for readers first, it reads the file before that work.
+You can write preferences like these in ordinary language.
+
+- When I ask where to find a file, give me the path first.
+- In a progress summary, give the scope first. Explain how much of the original claim the evidence settles. Identify the main remaining gap.
+- In a paper, explain why a key substitution removes an obstacle in the proof.
+
+The controller checks the file with each new message from you.
+If you edit it between messages, the new preferences apply from the next relevant reply, draft, or writing assignment.
+For a fixed submission under review, the worker uses the new preferences at the next revision.
+Your explicit instructions for the task take priority.
 
 ### Register and cite your material
 
