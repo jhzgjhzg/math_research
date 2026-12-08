@@ -1,6 +1,6 @@
 # Math Research
 
-版本 **1.1.2** · [English](README.md)
+版本 **1.2.0** · [English](README.md)
 
 本项目提供一套用 Codex 研究数学猜想的工作流程。
 每轮开始时，controller 明确目标命题及其假设，再安排各组尝试证明命题或构造反例。
@@ -142,6 +142,10 @@ controller 会先记录新的停止位置，再续做。再次中断后，这项
 | 其他可能的路线 | 阅读审阅总结，例如 `route_reviews/REVIEW001/REVIEW001.md`。要在新轮尝试其中的路线，在请求中注明审阅编号和路线编号。 |
 | 已保存的阶段性总结 | 需要留档时，明确要求保存。首次默认保存为 `progress_summaries/PROGRESS001.md`。也可以指定其他文件或目录。 |
 | 整合完成的论文 | 打开 `out_papers/PAPER001/INVENTORY.md` 查看成果取舍。论文主源文件是该任务目录下的 `src/main.tex`。完成的 PDF 位于 `out/paper.pdf`。 |
+| 论文的数学依据 | 打开 `out_papers/PAPER001/fact_subgraph/MANIFEST.yaml`。它引用已审核的声明清单 `src/CLAIMS.yaml` 和该稿固定的事实图。 |
+
+例如，在声明清单中找到某个定理的第 (ii) 项。沿该分项的分支找到证明及其前提。
+从该分支可以查到定稿采用的支持、导出时选用的支持，以及影响本分项的缺口。
 
 controller 维护事实图和交接记录。
 目标有变时，向 controller 提供新的命题表述。controller 在轮次目录保存新版本。

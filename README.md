@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.1.2** · [简体中文](README_zh_cn.md)
+Version **1.2.0** · [简体中文](README_zh_cn.md)
 
 Math Research provides a workflow for studying mathematical conjectures with Codex.
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
@@ -142,6 +142,10 @@ Paper integration uses one request and permits internal revisions. After an inte
 | Alternative routes | Read the review summary, for example `route_reviews/REVIEW001/REVIEW001.md`. To try a route, cite the review and route number in a new round. |
 | A saved progress summary | Ask to save it. The first default path is `progress_summaries/PROGRESS001.md`. You can specify a different file or directory. |
 | An integrated paper | Open `out_papers/PAPER001/INVENTORY.md` for the selection of results. The main source is `src/main.tex` inside that paper directory. The completed PDF is `out/paper.pdf`. |
+| The evidence for a paper | Open `out_papers/PAPER001/fact_subgraph/MANIFEST.yaml`. It refers to the reviewed claim list in `src/CLAIMS.yaml` and the fixed graph for that manuscript. |
+
+For example, find part (ii) of a theorem in the claim list. Follow its branch to the proof and its premises.
+That branch shows which support the paper used, which support the export selected, and any gap that affects this part.
 
 The controller maintains the fact graph and the handoff records.
 If your target changes, give the controller the revised statement. It saves a new target version in the round directory.

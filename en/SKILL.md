@@ -2,7 +2,7 @@
 name: math-research
 description: Start a mathematical research round or run a sequence of rounds. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # Mathematical research procedure
@@ -303,6 +303,8 @@ project/
         main.tex
         references.bib
         CLAIMS.yaml
+      fact_subgraph/
+        MANIFEST.yaml
       out/
         paper.pdf
         BUILD.yaml
@@ -916,14 +918,37 @@ Resolve identity conflicts that affect historical reads before changing the entr
 Do not invent missing admissions or dependencies.
 Examine current completeness and historical reconstruction before switching to the project graph.
 
-For an independent package, include the selected manifest and all referenced facts and support.
-Include dependency records and necessary local evidence. A `FACTS.ref.yaml` alone is insufficient.
+An independent package includes its manifest, dependency records, and necessary local evidence.
+For a full graph, include every fact and support record in the graph manifest. A `FACTS.ref.yaml` alone is insufficient.
 
 Keep project-relative paths and exact external source versions and access limits.
-State whether the package covers one graph or the full history.
+State whether the package covers a paper subgraph, one full graph, or the full history.
 Full history includes all published graph versions and their referenced records.
 The index is optional and can be generated again.
 Exports do not create another editable source of authority.
+
+#### Export the subgraph for a paper
+
+Use the fixed output graph in `PAPER.md` as the source for the read-only paper subgraph.
+Publish results admitted during the paper task before you assemble the subgraph.
+Start at the targets in the reviewed claim list. Follow only the support and dependencies selected on each branch under section 10.
+For each selected record, keep its identifier, revision, source, and availability in that graph.
+
+Store each shared record once. Keep each branch's reference to it.
+The `fact_subgraph/` directory can use paths such as `facts/F0042/r1.json`, `supports/S0017/r1.json`, and `evidence/`.
+
+Include the subgraph manifest, the permitted records on those paths, and the necessary local evidence in an independent package.
+For external evidence, you can cite a fixed version that the recipient has permission to read.
+
+Identify the source graph, for example `G0008`. Its full manifest also lists results outside the paper.
+If you have permission to disclose the full source manifest, you may include or cite it.
+If permission covers only selected entries, supply an extract with its scope, graph identifier, and recorded states.
+Keep the original manifest in the project. Only the selected branches determine which records enter the package.
+
+State the base directory for each relative path. Replace author-specific paths, changeable drafts, and `HEAD` with fixed references.
+For contributed material, follow the terms for credit and use in section 14.
+Disclose identifiers, contents, and gap details only as permitted for this recipient.
+Use the fixed graph to reconstruct this delivery. For new use or delivery to another recipient, check current availability and permissions.
 
 ### Events
 
@@ -961,6 +986,20 @@ Use the default `amsart` form and mathematical language rules in that section fo
 2. Have that verifier check the definitions, notation, hypotheses, cross-references, links between arguments, and contribution claims throughout the manuscript.
    Complete the other checks that apply to this paper. Record the decision for this exact manuscript.
 3. After acceptance, build the final PDF from the reviewed fixed sources. Check that the PDF matches those sources.
+
+In a `PAPER` task, the main worker includes `src/CLAIMS.yaml` in the same fixed submission as the complete TeX sources.
+Include all source files, the bibliography, and the macros, notation, and conventions that affect meaning.
+For each part, record the hypotheses, selected facts and support, and the basis for the mapping.
+You can cite fixed records for these details.
+For branches in other files, include a fixed copy or version reference for their mathematical content.
+
+In this review, the main verifier checks each mapping against the manuscript and the admitted evidence.
+Check which conclusion, proof, or construction the evidence covers. Cite the fixed claim list in the review decision.
+The complete manuscript requires review even when the user selects only some targets for export.
+
+If an admitted result still needs a graph identifier, cite its fixed admission evidence in the submission.
+After publication, the controller checks the assigned identifier against that same evidence.
+Use section 10 for changes to reviewed mappings and for delivery of the subgraph.
 
 Within a research round, use a suitable existing pair or an available pair slot.
 Charge the manuscript and formal repairs to that pair's remaining submissions in its own task.
@@ -1304,7 +1343,8 @@ Get admission for omitted mathematical results before use as established facts.
 | `PAPER.md` | User request, scope, topic, fixed input and output graphs. Original target version and mathematical result. Record `project_rules_ref`, `subagent_models`, task exceptions, delivery progress, budget summary, and open items. |
 | `INVENTORY.md` | Result identifiers, sources, admission states, topic groups, inclusion decisions, and reasons. Contribution claims and references to originality decisions. |
 | `pairs/` | Tasks, drafts, fixed submissions with `PROOF_IDEA.md`, and fixed reviews. |
-| `src/` | `main.tex`, `references.bib`, and `CLAIMS.yaml`. Exact facts, proof locations, and support versions for proof or method claims. |
+| `src/` | `main.tex`, `references.bib`, and the reviewed `CLAIMS.yaml`. The claim list maps each target to its source location, proof branches, and exact evidence. |
+| `fact_subgraph/MANIFEST.yaml` | Entry point for the read-only subgraph. Cite the fixed sources, reviewed claim list, and permitted source graph records. List selected branches, evidence locations, and gaps. |
 | `out/` | `paper.pdf` and `BUILD.yaml`, with fixed sources, graph version, command, build time, and tools. |
 
 Use 6 pairs by default, with a cumulative maximum of 8 for the task.
@@ -1351,10 +1391,12 @@ The presentation pair reads admitted mathematics and its evidence. Send new dedu
 7. Record omitted results and their disposition.
 8. Incorporate admitted mathematical work.
 9. Complete language changes, references, and preliminary compilation.
-10. Send the fixed complete manuscript to the main verifier.
+10. Submit the fixed complete manuscript and its claim list to the main verifier under section 7.
 11. Build the delivery PDF from the reviewed fixed sources.
 12. Examine source and PDF consistency before delivery.
-13. Deliver the reviewed paper and its supporting records.
+13. Check the subgraph from the recipient's delivery directory or archive.
+14. Deliver the reviewed paper, its supporting records, and its subgraph.
+    In `PAPER.md`, cite the subgraph manifest and the corresponding complete manuscript review.
 
 Start originality work after topic and contribution selection, not after the whole manuscript is complete.
 Use the outcomes to revise content and contribution claims.
@@ -1364,6 +1406,14 @@ Acceptance of individual results does not establish acceptance of the whole manu
 
 After changes to reviewed content, request a new formal decision within the remaining budget.
 Compilation of unchanged fixed sources does not use another submission.
+
+A change to a part's mapping, hypothesis scope, selected support, or coverage by a cited theorem requires review.
+This rule also applies when the TeX stays the same.
+The main worker submits the revised claim list to its assigned verifier.
+The verifier checks the affected branches and their actual dependencies. Count the formal submission under section 5.
+
+The controller can repair a path, supply an omitted file, or add an identifier for the same fixed evidence.
+For these repairs, check the reference again without a new submission.
 
 Complete the task from one user request, with internal repairs as necessary.
 Do not end at a topic proposal or draft when the request is for a paper.
@@ -1394,6 +1444,157 @@ No research round is necessary for these results.
 
 Keep the original target's mathematical result separate from paper delivery completion.
 Use section 7 for complete manuscript review. When the task ends normally, create or preserve its `human.md` under section 1.
+
+### Map the claims in the final manuscript
+
+Use the final TeX to identify the targets for `src/CLAIMS.yaml`. The default scope is the whole manuscript.
+For a partial export, state the scope and significant exclusions at the start of the list.
+Include dependencies from other sections when the selected proof uses them.
+
+List theorems, propositions, lemmas, and corollaries in manuscript order.
+Include an unnumbered assertion if it states an independent claim, supplies a key proof step, or constitutes a contribution.
+Keep open claims marked as open.
+
+Give each target or part a unique reference within this manuscript version.
+Use a TeX label and part number, or an identifier with a fixed paragraph or equation location.
+Keep the exact statement or a reference to its fixed text.
+
+Identify its objects, parameters, quantifiers, definitions, and hypotheses. Give the scope of each convention and each local hypothesis.
+Preserve what the conclusion requires, including existence, uniqueness, naturality, or a specified construction.
+Shared definitions, conventions, and long proofs can each have one fixed location.
+If a symbol changes meaning, cite the definition at that use.
+
+For example, R050 uses a finite strongly connected directed graph $K$ with finite directed girth $h\ge 2$.
+Set $r=\lvert V(K)\rvert-h$. Part (i) assumes $h>2r$.
+For every shortest directed cycle $C$, at least $h-r$ vertices of $C$ lie on every directed cycle of $K$.
+
+Part (ii) assumes that the feedback vertex number satisfies $\tau(K)\ge 2$. Its conclusion is $\lvert V(K)\rvert\ge\lceil 3h/2\rceil$.
+If its proof assumes $h>2r$ for a contradiction, record where the proof introduces and discharges that assumption.
+The hypotheses of part (ii) are the common hypotheses and $\tau(K)\ge 2$.
+
+Link each target to its proof branches. Distinguish manuscript targets from facts used only as premises.
+Several targets can use one fact. One target can use several facts.
+You can use the target and dependency references for reverse lookups.
+
+Explain how a specialization, combined parts, a corollary, or an equivalent statement follows from the cited facts.
+Cite the applicable parts, parameter substitutions, or deductions.
+If the statements differ, keep both exact texts.
+If a target has no matching fact, keep its location, statement, available evidence, and open questions.
+For example, an objectwise isomorphism and a claim of naturality need separate coverage if the evidence establishes only the isomorphism.
+
+### Follow the support on each proof branch
+
+Start each supported branch at its exact fact and support versions.
+Follow the premises of that support recursively. Locate its target, its fixed proof or source, and the premises it actually uses.
+Keep alternative proofs on separate branches. Include their dependencies only where the selected proofs use them.
+If the paper claims two proofs or a particular construction as contributions, track the evidence for each contribution.
+
+If the paper cites a fact without specifying its proof, keep the exact fact version.
+For that use, you can select valid, permitted support for the export. Mark it `selected_by: export`.
+Use `selected_by: paper` only when the fixed manuscript, proof, or review identifies that support.
+An alternative proof can establish the statement.
+If the specified method or construction lacks confirmed support, record that obligation as open.
+
+| Premise or step | What to keep on this branch |
+| --- | --- |
+| Project fact | Exact fact revision and the selected valid support. Continue along that support's dependencies. |
+| Theorem from the literature | Source version, theorem number or equivalent location, conclusion used, and conditions. For a citation-only use, you may stop tracing the original proof at the cited theorem's statement. Follow the paper's proof of its conditions, parameter substitutions, and deductions from that theorem. |
+| Definition, convention, or explicit hypothesis | Exact content or a fixed location, mathematical role, and scope. |
+| Local deduction | A location in the fixed proof. Use a separate node when a step needs separate review, citation, tracing, or use in several targets. Keep routine calculations in the proof. |
+| Missing evidence or unchecked applicability | Conclusion needed, location of use, and missing evidence. Link the gap to each affected target, branch, or use. |
+
+If a result claimed as new is already in the literature, check the original statement, hypotheses, and parts it covers.
+Correct the attribution and contribution claim in the manuscript.
+For a theorem that the branch only cites, put `use_role: citation_only` on that entry in `uses`.
+If a part directly restates the theorem, mark the branch `root`, for example `{fact: F0060@r1, support: S0060@r1, use_role: citation_only}`.
+The support must identify the fixed source. The main pair checks the marked use and its coverage with the claim list.
+
+The marker applies only at that use. Trace any new proof or claimed construction on its own branch.
+If the source proves only a weaker result, mark only the use of that result.
+Keep the stronger claim and the paper's additional steps in scope.
+A citation is complete when the cited statement and the paper's application both have evidence.
+
+If the manuscript shortens an admitted proof, cite the short passage and the fixed detailed proof as needed.
+If the manuscript uses a different argument, identify the change and each step that still needs evidence.
+Use `LITERATURE` under section 3 for faithful source extracts. Send new deductions to a fixed pair for `DERIVED` admission under section 5.
+
+For an empty internal dependency list, state whether the check found no internal dependencies or the dependencies still need examination.
+The first case can include an external theorem or a direct proof in the text.
+Check for cycles. For joint induction, cite the complete admitted argument. For circular references alone, record the gap and its affected targets.
+
+### Read a part from the subgraph
+
+The following entries show two parts of one theorem. Each `statement` gives a source path, TeX label, and part.
+Here the paths start at the root of the fixed manuscript. Read the statement and its conditions at that location.
+In `src/CLAIMS.yaml`, each branch identifier refers to branch content fixed with the claim list.
+
+```yaml
+targets:
+  - id: comparison.i
+    statement: [src/results.tex, 'thm:comparison', i]
+    branches: [b1]
+  - id: comparison.ii
+    statement: [src/results.tex, 'thm:comparison', ii]
+    branches: [b2]
+```
+
+These entries in `fact_subgraph/MANIFEST.yaml` refer to the same branches.
+Here each `root` identifies the target fact and the support used in the manuscript.
+Each entry in `uses` names a premise of that support. The recipient may see both support identifiers for the shared lemma.
+In the complete package, each version reference leads to a fixed record or a permitted access notice.
+
+```yaml
+branches:
+  b1:
+    root: {fact: F0011@r1, support: S0011@r1}
+    uses:
+      - {fact: F0042@r1, support: S0017@r1, selected_by: paper}
+      - {fact: F0060@r1, support: S0060@r1, selected_by: paper, use_role: citation_only}
+  b2:
+    root: {fact: F0012@r1, support: S0012@r1}
+    uses:
+      - {fact: F0042@r1, support: S0018@r1, selected_by: export, gap: g1}
+gaps:
+  g1: {kind: evidence_access, detail: 'The paper may use the proof. The recipient cannot read its text.'}
+```
+
+For `comparison.ii`, follow `b2` to the shared lemma, the export selection `S0018@r1`, and its access gap `g1`.
+For `comparison.i`, follow `b1` to the manuscript selection `S0017@r1`. Both branches use one copy of `F0042@r1`.
+On `b1`, the citation marker identifies the external theorem `F0060@r1`.
+Read `S0060@r1` for the source, theorem location, and conditions. Read `S0011@r1` for the steps that establish those conditions here.
+
+### Check the subgraph before delivery
+
+Build `fact_subgraph/MANIFEST.yaml` from the reviewed sources and claim list. Use the fixed output graph in `PAPER.md` under section 6.
+Keep the correspondence between the sources, claim list, evidence, and review decision for each delivery.
+Use a fixed revision or snapshot. Add a content digest if necessary to check identity.
+
+The main pair decides mathematical meaning and proof coverage. The controller checks the package against that decision.
+
+| Check | What the controller must confirm |
+| --- | --- |
+| Versions | The manifest and `out/BUILD.yaml` identify the fixed sources used to build the final PDF. From the delivery location, open these sources, the reviewed list, and the permitted graph manifest or extract. Open each reference marked readable. |
+| Coverage | Each target in scope has a manuscript location and its branches or known gaps. A program must be able to export any one target by its identifier. Include its exact statement, conventions, selected support, dependencies, and gaps. Trace each internal fact back to at least one target. |
+| Meaning | The package preserves the reviewed definitions, quantifiers, hypothesis scopes, and conclusions for each part. Each change of mathematical form refers to the reviewed mapping and its justification. |
+| Evidence | Trace each selected support to its branch, dependencies, and fixed evidence or permitted access notice. For each citation marker, locate the part, cited theorem, and application steps. Check the recorded coverage of each specified proof or construction. |
+| Results | In the manifest, list targets with complete project evidence. Identify targets that use external results and those with gaps. These categories can overlap. For a gap affecting the main theorem, identify the part and dependency path. |
+
+If a readable file is missing or a path is wrong, supply the same fixed evidence or repair its path.
+Open the reference again from the delivery location before you report the evidence as accessible.
+
+If the paper may use a reviewed proof, check whether the recipient may read it.
+If access is restricted, mark that gap on the affected branch.
+You may deliver the other complete branches within the applicable permissions.
+If the paper cannot use the proof or a restricted premise publicly, revise the manuscript or use independent, permitted support.
+Submit the affected mathematical content to the main pair again.
+
+If the evidence covers only part of a claim that the manuscript calls proved, record the missing argument.
+You can deliver branches with their actual coverage. For a complete paper, supply the proof, narrow the claim, or mark it open.
+The main pair reviews the change within its remaining budget. Without the required decision, record incomplete paper delivery in `PAPER.md`.
+
+Record the paper delivery status in `PAPER.md` with the decision on the complete manuscript.
+The manifest reports coverage and gaps for this recipient. The downstream Lean project records its own verification results.
+It manages declaration names, mathlib matches, modules, work assignments, auxiliary lemmas, and build repairs.
 
 ### Paper form and language
 

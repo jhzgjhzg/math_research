@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 1.1.2
+Version: 1.2.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
@@ -32,6 +32,11 @@ Treat requests to review or edit these instructions as document work.
 | verifier | Examine only the fixed submission from the assigned worker. Admit supported claims through `DERIVED`. Return defects and new deductions to the worker. |
 
 Use only these two admission channels. Each pair has one fixed worker and one fixed verifier.
+
+For a `PAPER` task, the main worker submits the claim list with the fixed complete manuscript.
+The main verifier checks which claims, proofs, and constructions the evidence covers in that submission.
+The controller assembles the subgraph from the reviewed records and delivers it with the paper. Its entry point is `fact_subgraph/MANIFEST.yaml`.
+Follow section 6 for graph export, section 7 for manuscript review, and section 10 for subgraph delivery.
 
 For a progress summary, the controller works alone under section 15 of the skill.
 Read the research records and reply in the conversation. Save the summary only on an explicit request.
