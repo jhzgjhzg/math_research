@@ -1,21 +1,32 @@
 # Mathematical research rules
 
-Version: 1.2.0
+Version: 1.3.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
+A standalone check of a proof or proof step requires a new round with new pairs and a new budget.
+Use section 2 of the skill for that round and section 4 for access to the specified proof.
+
 Before you start one of these tasks, read this file and the active research `SKILL.md`.
 Check that their full version numbers match.
 If you cannot confirm the match, stop. Report the paths, available versions, and reason to the user.
 
 Answer ordinary project questions directly with the applicable project preferences.
-Before you prepare your first substantive reply, look for `TASTE.md` in the project root.
-If you write or assign text for readers first, look for the file before that work.
-If the file exists, read it.
-Before you reply or assign writing after each new user message, check whether `TASTE.md` is new, changed, or missing.
-Apply the current preferences under section 1 of the skill.
+
+Only the controller reads `TASTE.md` and checks for changes under section 1 of the skill.
+Before the controller prepares the first substantive reply, it checks the project root for this file.
+If the controller writes or assigns text for readers first, it checks before that work.
+If the file exists, the controller reads it.
+When the project changes, the controller checks the new project root.
+If a new or restored context lacks the current preferences, the controller reads the file if available.
+
+After each new user message, the controller checks for a new, changed, or missing file.
+This check precedes the next reply, draft, or assignment of text for readers.
+The controller gives each subagent only the writing instructions that its role and input limits permit.
+Subagents must not read `TASTE.md`.
 
 For a sequence of research rounds, follow section 2 of the skill for the round order, agreement changes, and limits.
+If pairs share a submission limit, the controller arranges one delivery at a time under sections 2 and 5.
 Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.
 
 Use the entry procedure in the skill for the optional `PROJECT_RULES.md` in the project root.
@@ -29,11 +40,11 @@ Treat requests to review or edit these instructions as document work.
 | controller | Read sources, plan routes, assign pairs, and manage budgets. Maintain shared records, publish admitted facts, and compile papers. Do not prove, repair, or judge mathematical claims. |
 | researcher | Find original sources. Admit faithful extracts through `LITERATURE` with their exact source locations and full conditions. Send new deductions to a pair. |
 | worker | Develop the assigned proof, counterexample, or report. Submit fixed versions and repairs to the assigned verifier. Never approve your own work. |
-| verifier | Examine only the fixed submission from the assigned worker. Admit supported claims through `DERIVED`. Return defects and new deductions to the worker. |
+| verifier | Give a decision only on the fixed submission from the assigned worker. Admit supported claims through `DERIVED`. Return defects and new deductions to the worker. |
 
 Use only these two admission channels. Each pair has one fixed worker and one fixed verifier.
 
-For a `PAPER` task, the main worker submits the claim list with the fixed complete manuscript.
+When a `PAPER` task requires a complete paper, the main worker submits the claim list and fixed complete manuscript together.
 The main verifier checks which claims, proofs, and constructions the evidence covers in that submission.
 The controller assembles the subgraph from the reviewed records and delivers it with the paper. Its entry point is `fact_subgraph/MANIFEST.yaml`.
 Follow section 6 for graph export, section 7 for manuscript review, and section 10 for subgraph delivery.
@@ -54,7 +65,8 @@ If the parent conversation contains excluded material, start the role in a fresh
 Use `fork_turns: "none"` or its equivalent. Give a replacement only the permitted records it needs.
 
 Use fresh contexts for independent drafts in route reviews and for independent research and review in a redo.
-During a redo, assign a check of an old proof step to a fixed pair in the new round.
+If a redo includes a targeted proof check, assign it to a fixed pair in that round.
+Keep the earlier text and the findings outside the inputs for independent work.
 If capacity limits parallel work, run the roles in sequence.
 If a required role cannot run, the controller tells the user which role is unavailable.
 The controller must not do that role's work or assign it to a different role.

@@ -1,8 +1,8 @@
 ---
 name: math-research
-description: Start a mathematical research round or run a sequence of rounds. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
+description: Start a mathematical research round or run a sequence of rounds. Start a new round for a standalone check of a proof or proof step. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Mathematical research procedure
@@ -30,7 +30,7 @@ Leave both files intact during this check. A change to a version label alone doe
 Use the actual files as evidence. Memory, skill listings, and the latest online release cannot establish a match.
 
 After a match, apply the other entry conditions for the requested task.
-Use section 2 for an ordinary new round or an explicit request to redo a completed research round.
+Use section 2 for an ordinary new round, a standalone proof check, or an explicit request for a redo.
 For a sequence, use section 2 to set the limit and identify the first round to count before setup.
 Use section 9 to resume an interrupted round.
 Use section 14 for a request to update the register of contributed material.
@@ -43,7 +43,8 @@ If the user does not name a task, use the result the user wants.
 | A review of the project, research rounds, or the overall research approach | Start a route review under section 13. If the user wants other ways to prove or disprove the original claim, use the same procedure. |
 | Progress, important results, remaining obstacles, or the next check on an existing route | Give a progress summary under section 15. Use this default if the user asks only for a general analysis of results. |
 | The chance that a route will succeed within three rounds | Give the estimate under section 15. Start research only if the user also requests it. |
-| A check of a specific proof or proof step | Assign the check to a fixed worker and verifier under section 5. |
+| A standalone check of a proof or proof step | Start one new research round under section 2. Assign new pairs and a new research budget. |
+| The decision from an earlier review of a proof | Read the recorded decision. Answer directly without a new round. |
 | A review of a complete manuscript | Assign the manuscript to a fixed worker and verifier under section 7. |
 | A check of an earlier forecast | Use the forecast procedure in section 15. |
 | A result inventory or topic proposals for a paper | Use section 10. Prepare a manuscript when the user requests one. |
@@ -51,7 +52,8 @@ If the user does not name a task, use the result the user wants.
 Apply the requested round range and focus within the selected task.
 For example, “Review the rounds from `R039` to the latest round” requests a route review.
 A question about repeated work on specific examples sets the focus of that review.
-For a check of a specific proof, the round number can identify the source of the proof.
+For a standalone check, the original round number identifies the source of the proof.
+If the current task includes the review or repair, keep that work in the task.
 
 If the user asks about progress so far and wants other routes to try, complete both procedures.
 Follow the requested order. If the user gives no order, give the progress summary before the route review.
@@ -86,8 +88,9 @@ During routine research, progress summaries, reviews, and paper tasks, skip the 
 
 ### Apply project rules
 
-For an ordinary new round, progress summary, paper task, route review, or material update, first obtain any required confirmation.
-Then look for `PROJECT_RULES.md` in the research project root.
+For an ordinary new round or a standalone proof check, get any necessary confirmation first.
+Then check the project root for `PROJECT_RULES.md`.
+Use the same steps for progress summaries, paper tasks, route reviews, and material updates.
 
 If the file exists, read it before task setup.
 If the file is absent, use the user's instructions and the usual defaults.
@@ -128,20 +131,24 @@ Save new text in the next fixed copy, such as `PROJECT_RULES_r02.md`. Update `pr
 If the user explicitly removes all project rules for the active task, set its new reference to `null`.
 The responsible roles examine only affected targets, support, and submissions again. Keep all pair identities and used counts.
 
-### Use project preferences for replies and writing
+### Project preferences for replies and writing
 
-Before you prepare your first substantive reply, look for `TASTE.md` in the research project root.
-If you write or assign text for readers first, look for the file before that work.
-If the file exists, read it. If it is absent, use the user's instructions and the usual defaults.
-When you change projects, check the new project root.
-If a new or restored context lacks the current preferences, read the file if it exists.
+Only the controller reads `TASTE.md` and checks it for changes.
+Subagents use the instructions that the controller gives them. They must not read the file.
+These limits also apply to inherited conversations, replacements, and changes to preferences.
 
-With each new user message, check for changes before you reply, write, or assign text for readers.
-Also check if the user reports a change or you find a change during work.
+Before the controller prepares the first substantive reply, it checks the project root for `TASTE.md`.
+If work on text for readers starts earlier, the controller checks before it writes or assigns that text.
+If the file exists, the controller reads it. Otherwise, the controller uses the user's instructions and the usual defaults.
+When the project changes, the controller checks the new project root.
+If a new or restored context lacks the current preferences, the controller reads the file if available.
 
-- If the file is new or its contents change, read the file.
-- If the file is unchanged, you can reuse its preferences across replies and rounds in the same project and context.
-- If the file no longer exists, stop using the preferences from that file.
+After each new user message, the controller checks for changes before it replies, writes, or assigns text for readers.
+The controller also checks if the user reports a change or the controller finds one during work.
+
+- If the file is new or its contents change, the controller reads it.
+- If the file is unchanged, the controller can reuse its preferences across replies and rounds in that project and context.
+- If the file no longer exists, the controller stops using its preferences.
 
 Use the current preferences for the next reply, draft, or writing assignment to which they apply.
 The user can give preferences in ordinary language for all text or for one type of text.
@@ -160,7 +167,7 @@ State the mathematical conditions, evidence, and gaps that affect the result.
 Use the project rules and this procedure for mathematical definitions and restrictions on methods.
 Follow the rules for admission, review, handoff records, and delivery.
 
-#### Give preferences to writers and reviewers
+#### Give preferences to writers and reviewers (controller)
 
 When you assign writing, give the applicable preferences to the writer and the reviewer.
 If a change affects text still in draft or under review, tell both roles.
@@ -221,7 +228,15 @@ Reading a task's notes alone does not require `human/STATUS.md`.
 
 ### Project layout
 
-Use the project root as the base for all persistent paths.
+In project management records, use paths relative to the project root.
+For example, cite `out_papers/PAPER001/research_papers/SOURCES.yaml` in the project records.
+In these instructions, a path within a task can omit the round or paper directory.
+The shared `fact_graph/` stays at the project root.
+
+For paths in a claim list, subgraph, or delivery package, use the base directory that each field specifies.
+For example, the `statement` paths in section 10 start at the root of the fixed manuscript.
+For an independent package, specify the base directory for each relative path under section 6.
+
 Use the user's time zone for dates.
 The project default is `Asia/Shanghai`.
 Number rounds consecutively across the project.
@@ -298,6 +313,13 @@ project/
       human.md
       PROJECT_RULES_r01.md          # Fixed copy if project rules exist
       INVENTORY.md
+      research_papers/
+        RESEARCH.md
+        SOURCES.yaml
+        pdf/
+      audit/
+        EVENTS.jsonl
+      code/PAPER001P02/runs/E001/   # RUN.yaml, fixed code, inputs, outputs
       pairs/
       src/
         main.tex
@@ -361,6 +383,8 @@ They are not sufficient identifiers for fixed historical evidence.
 An ordinary new round accepts only user requirements, `CURRENT.yaml`, the current fact graph, and the latest `final/` summary.
 Use the entry check in section 1. User requirements include this round's project rules and subagent settings.
 For ordinary startup, skip previous pair directories, submissions, verifier reviews, drafts, and checkpoints.
+
+For a standalone proof check, also use the specified earlier text and the evidence permitted under section 4.
 After a redo, use section 8 to select the next ordinary round's target and frontier.
 For a redo, select historical inputs as specified below before you assign work.
 
@@ -416,6 +440,30 @@ Use `null` when no input handoff applies, including a redo from the first round'
 Use a reference that still identifies the handoff after replacement, such as its round and unique ending record.
 Match this reference to the handoff or its archived copy in `audit/handoffs/HNNN/`.
 The round number or the current `final/` path alone cannot identify a handoff version.
+
+### Start a round for a standalone proof check
+
+A standalone request to check a specific proof or step authorizes one new round.
+Even if other evidence settles the claim, do the check.
+If you cannot identify the intended proof version, ask the user which version to check.
+Complete any necessary confirmation under section 9 before you start the round.
+
+1. Add one to the highest round number in the project.
+2. Use the latest handoff and the current fact graph as for an ordinary new round.
+3. Apply the current project rules, permissions for materials, and user instructions.
+4. In `ROUND.yaml`, identify the proof or step as part of the user requirements. Omit `redo_of`.
+5. In `PROBLEM.md`, record the mathematical claim, hypotheses, scope of the check, and location of the fixed evidence.
+6. Assign new pairs as necessary under section 4. Use the budget of the new round.
+7. Record the permitted inputs in each `TASK.md` as specified in section 4.
+
+The default limits are four pairs and four formal submissions per pair, including the first submission.
+Apply each limit that the user specifies within its stated scope.
+In a sequence, also apply its round limit and cumulative limits.
+Keep the original submissions, reviews, handoff, and budget usage unchanged.
+
+For example, the latest round is `R041`. The user requests a check of the last step of Lemma 4 in `R037P03/v02`.
+Start `R042` with `R041` as the preceding round. Pair `R042P01` starts at `v01`, even if `R037P03` used all four submissions.
+For the report, use section 5. For the result and handoff, use section 8.
 
 ### Run a sequence of rounds
 
@@ -506,10 +554,9 @@ Specify each role's reading limits in the task records. Supply only permitted hi
 Researchers can search sources independently. Pairs can develop new proofs through the usual admission channels.
 Record the actual source or deduction even if it gives the same result again.
 
-If a note identifies an old proof step, assign the check to a fixed pair in the new round.
-The worker reads only the necessary passage and context in the fixed original.
-The worker records its location and submits a fixed report to the assigned verifier.
-Charge the pair and its formal deliveries to the new round. The old decision cannot establish the step.
+If a note identifies an old proof step, assign a targeted check to a fixed pair in the redo.
+Use section 4 for access to the earlier text and section 5 for the report.
+Charge the pair and its formal submissions to the redo budget.
 
 Keep the old text and comparison findings from pairs that still work independently.
 This includes passages from human notes that disclose the excluded work.
@@ -573,6 +620,21 @@ For each resource, calculate the amount used and the amount left under each appl
 Check both the budget for the current round and any cumulative limit for that resource.
 Include usage from the active or paused round. Count each charge once.
 
+If pairs share a limit on formal submissions, arrange one delivery at a time.
+
+1. Check the formal records for the remaining allowances of the pair and the sequence.
+2. If all limits permit delivery, authorize one pair to send the specified version.
+3. When the assigned verifier receives the fixed version and the request for a formal decision, record the submission.
+4. Check the next request against the updated counts. You do not need to wait for the decision.
+
+If delivery fails, the count stays the same.
+If an interruption leaves delivery in doubt, check the formal records before you allocate the remaining allowance.
+Workers can prepare drafts in parallel. Verifiers can review submissions in parallel.
+
+For example, the pairs have used five of six submissions. Two pairs have drafts ready.
+Authorize only one delivery. The verifier reviews the sixth submission.
+The other pair keeps its draft. Record the limit that prevented delivery in the handoff.
+
 At the cumulative pair limit, start no more pairs. An active pair can finish authorized work within its other limits.
 Authorized literature work can also continue within its own limits.
 
@@ -595,7 +657,7 @@ Distinguish definitions, local hypotheses, admitted theorems, conjectures, and e
 
 For a proved claim, record its proof location or the proof source cited by the text.
 Definitions alone need no proof location. Claims of existence, uniqueness, or equivalence attached to a definition need evidence.
-Admission of a faithful extract requires neither a new proof nor a second verifier.
+The researcher can admit a faithful extract through `LITERATURE` without a new proof or a verifier review.
 
 Each source record contains its identifier, title, authors, year, link or document identifier, version, retrieval time, and access limits.
 If available, include the actual PDF path or a different location for source text.
@@ -644,29 +706,44 @@ Repairs to the same method stay in the existing pair.
 Include the input graph, permitted facts, expected output, constraints, and stop conditions.
 For a redo, also identify the permitted support versions or fixed evidence for each assigned premise.
 For research routes, add the route identifier, core method, distinguishing features, and proof gaps.
-Do not invent proof routes for inventory, originality, manuscript, or presentation work.
+Do not invent proof routes for proof checks, inventory, originality, manuscript, or presentation work.
 Keep a record of material changes to the task.
 
 Within their permitted inputs, pairs can share admitted facts, source requests, candidate claims, method outlines, and administrative progress.
-Keep unaccepted proof text within its pair and the controller's administrative scope.
+Except for the checks below, keep unaccepted proof text within its pair and the controller's administrative scope.
 A different pair can take a candidate claim as a target. It needs admission before use as a premise.
 
 Assign connecting arguments to the original pair within its scope and budget or to another available pair.
 In a sequence, check the budgets under section 2 before either assignment.
-Changes to paper structure or language stay within the assigned paper task.
+The paper pair assigned to this work revises the structure or wording of the manuscript.
+
+### Access to an earlier proof for a check
+
+The exception applies only to these pairs.
+
+- A pair that the controller assigns to a standalone proof check at the user's request.
+- A pair that the controller specifically assigns to a targeted check in a redo.
+
+In `TASK.md`, specify the permitted submission version, passages, context, and dependencies for each check.
+Within the permissions for the material, these pairs can read the specified parts of the fixed earlier draft.
+This includes an unaccepted version. Limit access to the listed passages and the context and evidence necessary for the check.
+
+The earlier text is the object of the check. Its claims keep their admission status.
+Keep this text and the findings outside the inputs for independent work under section 2.
 
 ## 5. Submit and review — worker and verifier
 
 ### Worker procedure
 
 1. Read your `TASK.md`, the permitted facts, and your pair's previous review.
-2. Complete your assigned route or paper work within its recorded scope and hypotheses.
+2. Complete your assigned research or paper work within its recorded scope and hypotheses.
 3. Save useful drafts and specific failed steps in your own `drafts/` directory.
 4. Request missing external facts from the researcher through the controller.
 5. If a research route's core method must change, report the change to the controller.
 6. Prepare the next formal submission in the remaining budget.
-7. Save the submission in `submissions/vNN/`. Do not change this version.
-8. Send this version to your assigned verifier for review.
+7. If pairs share a submission limit, get the controller's authorization for this version under section 2.
+8. Save the submission in `submissions/vNN/`. Do not change this version.
+9. Send this version to your assigned verifier for a formal decision.
 
 Use `v01` for the first submission. Increase the version for each formal repair within the task's actual limit.
 Put the proof in `SUBMISSION.md` or in a clearly identified `proof.tex`.
@@ -680,13 +757,28 @@ For a specific proof or method, identify the exact support version or fixed proo
 For repairs, record the response to each review defect and the effect of the change.
 Do not edit a fixed submission during review.
 
+For a standalone or targeted check, cite the exact location of each specified step in the fixed proof.
+Use the original definitions, hypotheses, and conventions to interpret the argument.
+Identify the premises of each specified step. Explain whether the conclusion follows.
+If the rules differ, distinguish what the proof establishes from what the current task permits.
+
+An earlier decision or another proof of the claim cannot justify the specified step.
+Exclude support that depends directly or indirectly on that step.
+Distinguish the original argument from any repair that you propose.
+Include these findings in the fixed report for your verifier. New deductions require `DERIVED` admission.
+
 For existing premises, use permitted, available graph facts with applicable support.
 Record basic logic and project conventions without a separate fact for each arithmetic step.
 Model memory, route plans, and unaccepted drafts cannot supply established premises.
 
 A worker can prove a local claim inside its argument. Other tasks need its admission before use.
 A summary cannot supply the proof.
-To establish `T` from `L ⇒ T`, supply accepted support for `L`.
+To establish `T` from `L ⇒ T`, supply admitted, available support for `L` that meets the task restrictions.
+
+For support under review in section 6, apply the restriction throughout the actual dependency chain.
+Within the affected scope, do not use that support alone to establish a premise for a new result.
+You can use independent valid support. Record the exact version and the argument that uses it.
+Alternatively, state the disputed claim as an explicit hypothesis. Submit the conditional conclusion for review.
 
 Identify the conclusion, proof, or method that each restriction covers.
 Check whether the restriction includes indirect dependencies. Check whether it permits an independent proof.
@@ -696,7 +788,8 @@ If the conclusion itself is forbidden, no proof of it permits its use within tha
 
 ### Verifier procedure
 
-Examine only your fixed worker's submission. For paper reports, examine the assigned report and its evidence.
+Give a decision only on the fixed submission from your assigned worker.
+For a paper report, examine the report and its evidence within the assigned scope.
 
 1. Read the fixed submission of your assigned worker and its exact dependencies.
 2. Examine the claim against the target and all hypotheses.
@@ -707,6 +800,12 @@ Examine only your fixed worker's submission. For paper reports, examine the assi
 7. For a counterexample, examine the original hypotheses and the failure of the original conclusion.
 8. Examine `PROOF_IDEA.md` against section 12.
 9. Write `reviews/vNN/REVIEW.md` for that exact submission.
+
+For a proof check, review the fixed report from your worker against the permitted evidence.
+State the scope of the check, the reasons for your decision, and any doubts that remain.
+Record the decision on the report separately from any gap in the specified proof and the status of the check.
+If the worker uses alternative support, check its version and the argument that uses it.
+Apply section 6 to direct and indirect dependencies.
 
 For restrictions on proofs, methods, or indirect dependencies, examine the selected support version and the dependency chain in scope.
 For indirect dependencies in scope, check the selected support's fixed proof and its source when necessary.
@@ -741,8 +840,9 @@ For correction of a completed review, keep the previous report. Add a clear corr
 ### Count formal submissions
 
 Use the same counting rules for rounds and paper tasks, with their respective limits.
-Count one submission when a fixed version reaches the fixed verifier for a formal decision.
-Count at delivery, regardless of the decision. Use each pair's formal records as its only count.
+Count one submission when the assigned verifier receives the fixed version and the request for a formal decision.
+The count is independent of the decision. Use only the formal records of each pair.
+For a shared limit, the controller arranges deliveries in sequence under section 2.
 One delivery counts once even if it covers several claims or defects.
 
 Draft exchanges, source searches, language edits, formatting, and compilation alone do not increase counts.
@@ -790,14 +890,43 @@ A new proof of an existing fact needs new support admitted through `DERIVED`.
 Other valid support for the fact does not establish that proof.
 Task restrictions govern use of evidence. Preserve the fact's admission and its historical support records.
 
-Send a suspected proof gap or a conflict between accepted sources under the same conditions for formal examination.
-If the examination confirms a defect or conflict, stop using the affected support.
-Follow reverse dependencies to check all affected results. Keep other valid support for the exact statement available.
-Stop using a result if it loses all applicable valid support.
-A defective proof does not by itself refute the claim.
+### Check a specific doubt about a proof
 
-Send new mathematical judgments to the researcher or fixed pair. Do not decide them as controller.
+In a research round or paper task, record the support, step, or premise in question.
+Give the evidence location. Identify the conclusions that the doubt can affect.
+For example, a step needs a uniform bound, but the cited lemma gives only a pointwise bound.
+A request for a check or failure to reproduce a result does not establish a defect.
+
+Send a possible gap or a conflict between accepted sources under the same conditions for formal examination.
+Ask the researcher to check the original text and corrections.
+Assign any new mathematical argument to a fixed pair within the task scope and budget.
+As controller, use the formal records. Do not make a mathematical decision.
+
+If the doubt can change a conclusion, identify the support under review in the graph manifest.
+Give the affected scope and the reason. Apply the restriction along actual direct and indirect dependencies.
+Until the check resolves the doubt, do not use this support alone for any of these purposes within that scope.
+
+- Establish a premise for a new result.
+- Report that the evidence settles the target.
+- End a sequence early on the basis of that result.
+- Complete delivery of a paper.
+
+For example, the only support for `A` is under review.
+The verifier can admit `A ⇒ B` through `DERIVED` if the argument establishes that implication.
+To establish `B`, supply available, permitted support for `A` or an independent proof of `B`.
 Circular dependencies cannot establish a proof. Joint induction needs an admitted complete argument.
+
+| Finding | Action |
+| --- | --- |
+| The check shows that the suspected defect is absent | Cite the decision. Remove only the restriction for this doubt. |
+| The check confirms a defect or conflict | Stop use of the affected support. Follow reverse dependencies to check all affected results. Keep the original decision and historical graphs. |
+| Independent valid support establishes the exact claim | Use that support if the task permits it. Complete any requested check of the specified proof. |
+| A result loses all applicable valid support | Stop use of the result. A defective proof alone does not refute the claim. |
+
+Each time availability changes, publish a new manifest with the reasons.
+If the check uses its full allowance, record each open doubt and the next check in `final/FRONTIER.md` or `PAPER.md`.
+While the doubt remains open, keep the restriction in the current graph for subsequent tasks.
+Keep the graph read-only for progress summaries and route reviews.
 
 ### Compare admitted results before publication
 
@@ -952,9 +1081,11 @@ Use the fixed graph to reconstruct this delivery. For new use or delivery to ano
 
 ### Events
 
-Record important events in `audit/EVENTS.jsonl`.
+In each round or paper task, record important events in `audit/EVENTS.jsonl`.
+Include formal deliveries, completed reviews, and graph publications.
 Each event contains its identifier, time, responsible role, action, object identifiers, evidence paths, and necessary explanation.
 Refer to the original review. Do not copy a second decision into the event record.
+
 For a research round, update its checkpoint after formal delivery, completed review, graph publication, or planned interruption.
 Do not save every edit, tool log, or conversation step.
 
@@ -987,7 +1118,8 @@ Use the default `amsart` form and mathematical language rules in that section fo
    Complete the other checks that apply to this paper. Record the decision for this exact manuscript.
 3. After acceptance, build the final PDF from the reviewed fixed sources. Check that the PDF matches those sources.
 
-In a `PAPER` task, the main worker includes `src/CLAIMS.yaml` in the same fixed submission as the complete TeX sources.
+When a `PAPER` task requires a complete paper, the main worker submits `src/CLAIMS.yaml` with all TeX sources.
+Keep them in the same fixed submission.
 Include all source files, the bibliography, and the macros, notation, and conventions that affect meaning.
 For each part, record the hypotheses, selected facts and support, and the basis for the mapping.
 You can cite fixed records for these details.
@@ -1034,7 +1166,7 @@ Stop only the affected work. Keep unresolved target information explicit.
 
 ## 8. Complete a round — controller
 
-### Determine the mathematical result
+### Determine the mathematical result from admission records
 
 In `final/RESULT.yaml`, `result_status` applies only to the round's fixed target within its `result_scope`.
 For an ordinary round, assess cumulative progress for the exact target version by default.
@@ -1055,13 +1187,26 @@ If the result status is unknown, omit `result_status`. Record the missing eviden
 Proof failure, budget exhaustion, and an unsuccessful search do not establish proof or refutation.
 Report progress on extra requests separately, including a new proof under method restrictions or a stronger result.
 
+For a standalone proof check, specify the scope of the check in `result_scope`.
+Use the mathematical claim in `PROBLEM.md` and the evidence permitted in this round to set `result_status`.
+The verifier records these findings separately in `REVIEW.md`. Report each finding separately in the handoff.
+
+- Whether the verifier accepted the report.
+- Whether the specified proof has a gap.
+- Whether the pair completed the check.
+
+In `final/START_HERE.md`, also give the current evidence for the claim and the effect on the main project target.
+For example, the verifier can accept a report that identifies a gap. `ACCEPT` applies to the report.
+The gap alone does not establish `DISPROVED`.
+If a permitted independent proof establishes the target, `result_status` can be `PROVED`.
+
 For a redo, apply the same four criteria within the scope of independent work.
 Use only permitted historical evidence and evidence independently admitted from permitted inputs in this round.
 In `RESULT.yaml`, record the following information.
 
 - In `result_scope`, identify the original round, actual historical inputs, and applicable restrictions.
 - In `basis_fact_ids` and the evidence locations, identify the facts and exact support or fixed evidence used within this scope.
-- In `scope_note` and the handoff, distinguish the independent result from findings of directed checks or comparisons.
+- In `scope_note` and the handoff, distinguish the independent result from findings of targeted checks or comparisons.
   Give the current status of the original decision separately.
 - In `new_results_this_round`, use the publication decisions from section 6. Record a reproduction separately and a new proof as new support.
 
@@ -1083,8 +1228,10 @@ Record any open step in `final/FRONTIER.md`.
 
 ### Prepare the handoff
 
-Complete the round when you settle the target, finish the tasks, or reach an agreed boundary.
-Also complete the round if its remaining budget cannot cover any remaining task.
+For a standalone proof check, complete the round when the pair finishes the check.
+A proof of the claim alone does not complete that check.
+For other rounds, complete the round when you settle the target or finish the tasks.
+Also complete any round at the agreed boundary or when the budget cannot cover any remaining task.
 
 Pair or formal submission budget exhaustion is not an interruption.
 If an external platform usage limit interrupts execution, use section 9.
@@ -1135,7 +1282,7 @@ Use the full current graph and ordinary rules for project requirements, models, 
 If the user selects an earlier target, read only that target and its necessary frontier from the earlier records.
 Use the current graph unless the user explicitly limits the inputs.
 
-During research, read cited evidence beyond `final/` only for a specific source check.
+During research, limit access to cited evidence outside `final/` to specific source checks and proof checks under section 4.
 Before future use of a historical fact, examine its current availability through `CURRENT.yaml`.
 
 Keep failed proofs, rejected submissions, reviews, graph versions, and drafts necessary for recovery.
@@ -1147,7 +1294,13 @@ Start another round only if the user's instruction or an existing agreement perm
 
 Complete the required reviews before the handoff.
 The handoff includes publication under section 6 and a normal `ROUND_END` in `final/RESULT.yaml`.
-Before you open the next round, update `latest_handoff` in `CURRENT.yaml`.
+Use section 9 to check the round number and the latest applicable record.
+Check `handoff_complete`, the five handoff files, and the fixed graph references.
+If an item is missing, list it. Complete the handoff before you start another round.
+
+Count each round in scope once after normal completion and a complete handoff.
+Update `latest_handoff` in `CURRENT.yaml` before the next round.
+If the user requested only a proof check, stop after its handoff.
 
 Stop at the latest applicable round limit or stopping point.
 Apply the `PROVED` and `DISPROVED` criteria above with the original claim as the target. Use only the permitted evidence.
@@ -1160,6 +1313,7 @@ Mark that requirement complete only if the proof meets the stated restrictions.
 A round can end normally with no new facts, an obstacle on one route, or no budget left.
 If work remains on the original claim or an additional requirement, select a specific next task.
 Use the latest handoff and the current fact graph to select it.
+
 Before you open another round, check that the latest agreement permits it and that a round remains.
 Check the task against the next round's budget and each remaining cumulative allowance under section 2.
 If the task fits, start the round without a new request.
@@ -1190,6 +1344,19 @@ For a request to resume research, first complete the entry check in section 1.
 `PAUSE` is the only `run_status` value. Omit `run_status` during ordinary work and completion without interruption.
 Keep established mathematical results when a pause occurs.
 
+### Identify the current round and its status
+
+Use `CURRENT.yaml.current_round` to locate the current round.
+If `latest_handoff` points to an earlier round, that handoff gives no decision for the current round.
+Check the round identifier in the latest applicable record in `final/RESULT.yaml`.
+
+- If `run_status: PAUSE` applies, the round remains paused, even if the record includes `PROVED`.
+  Do not count the round as complete. Both recovery conditions below still apply.
+- If the round identifier matches and no pause applies, `record_type: ROUND_END` establishes normal completion.
+  A missing `result_status` alone is no reason to add a pause.
+  Check handoff completeness separately under section 8 before you count the round.
+- Use `result_status`, `result_scope`, and the fixed admission evidence to report the mathematical result under section 8.
+
 ### Immediate stop
 
 Use these steps for an immediate stop request or a subagent model configuration error.
@@ -1216,16 +1383,14 @@ If the user reports a usage limit, record `pause_reason: USAGE_LIMIT`.
 Do not make a search necessary for this entry.
 The user's interruption report permits a pause entry when previous files are inaccessible.
 
-An actual search without an ending declaration also permits a subsequent pause entry.
-Use `pause_basis: ENDING_KEYWORD_NOT_FOUND` and record `search_scope`.
-At new-round startup, search only user-provided ending messages and the previous round's accessible handoff records.
-Use `CURRENT.yaml` to locate that handoff.
-An actual ending declaration must identify the round and announce its result or pause.
-Accept the four mathematical result keywords or an actual `PAUSE` declaration in that context.
-
+At new-round startup, limit the search to the user's ending messages and the accessible handoff records for the round.
+Only if there is no structured ending declaration, check the context of the result and pause keywords.
+For this check, the message must identify the round. It must announce one of the four mathematical results or a pause.
 Ignore templates, rule definitions, hypothetical statements, local lemma decisions, other rounds, and intermediate progress.
-Use the latest applicable record to determine whether that round remains interrupted.
-An access failure is not a search without a match.
+
+If an actual search finds no valid ending declaration, you can add a pause entry.
+Only in this case, use `pause_basis: ENDING_KEYWORD_NOT_FOUND`. Record `search_scope`.
+An access failure alone cannot establish that the search found no declaration.
 If no records are accessible, do not claim a search without a match.
 
 Record `pause_basis`, the known `pause_reason`, `recorded_at`, and the round or session that makes the entry.
@@ -1251,7 +1416,9 @@ Recover execution records only when both conditions hold.
 
 After any necessary confirmation, use section 2 for a requested new round with new pairs and budgets.
 If the intended round is unclear, ask the user before you read execution records.
-During recovery, read only the interrupted round's execution records.
+During recovery, read only the interrupted round's execution records, with the exception below for a sequence.
+For an interrupted proof check, resume the check round with its own pairs and remaining budget.
+For a sequence, also check the agreement, handoffs, and cumulative usage as specified below.
 Apply the fixed rules and any explicit changes under section 1 before resuming the work.
 
 Use the round's saved `subagent_models` for new launches. Keep each single-launch exception within its recorded scope.
@@ -1309,7 +1476,8 @@ Stop after that round's handoff. If work stops again before the handoff, use the
 ## 10. Integrate a paper — controller and fixed pairs
 
 For a paper inventory, topic selection, or manuscript, start with the entry check in section 1.
-If the user requests only an inventory or topic proposals for a paper, stop after that work.
+If the user requests only an inventory or topic proposals, deliver the requested results and stop.
+The main submission, complete manuscript review, and subgraph delivery apply when the task requires a complete paper.
 Examine all results in scope before selecting a coherent paper topic and its contents.
 
 The original problem can remain open. Substantial partial results can support a separate paper.
@@ -1347,7 +1515,7 @@ Get admission for omitted mathematical results before use as established facts.
 | `fact_subgraph/MANIFEST.yaml` | Entry point for the read-only subgraph. Cite the fixed sources, reviewed claim list, and permitted source graph records. List selected branches, evidence locations, and gaps. |
 | `out/` | `paper.pdf` and `BUILD.yaml`, with fixed sources, graph version, command, build time, and tools. |
 
-Use 6 pairs by default, with a cumulative maximum of 8 for the task.
+Use at most 8 pairs in total for a paper task. For a complete paper, use 6 pairs by default.
 Schedule pairs according to their work dependencies. They can run at different times.
 Each limit in the table includes the first formal submission.
 
@@ -1378,7 +1546,8 @@ The presentation decision does not replace the main manuscript decision.
 The controller can arrange records and compile sources. It cannot supply mathematical connections or manuscript decisions.
 
 Use candidate statements and method outlines for simultaneous initial originality work.
-Do not send another pair's unaccepted proof text between pairs.
+Do not share any part of unaccepted proof text with another pair.
+The only exception permits access to specified earlier text for a proof check under section 4.
 Final method-originality checks must refer to exact proofs that passed mathematical review.
 The presentation pair reads admitted mathematics and its evidence. Send new deductions to their own pair first.
 
@@ -1707,6 +1876,7 @@ Usually use 1 to 3 paragraphs, with a simple example or special case if useful.
 Explain which concrete clues suggest this route and why the method fits the problem.
 Describe the obstacle the method is meant to overcome.
 Explain the least obvious construction or transformation.
+
 Identify documented sources of ideas and what the proof retains or changes.
 If a source cannot be confirmed, say so.
 

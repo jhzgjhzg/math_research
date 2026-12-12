@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.2.0** · [简体中文](README_zh_cn.md)
+Version **1.3.0** · [简体中文](README_zh_cn.md)
 
 Math Research provides a workflow for studying mathematical conjectures with Codex.
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
@@ -65,7 +65,8 @@ You can write preferences like these in ordinary language.
 - In a progress summary, give the scope first. Explain how much of the original claim the evidence settles. Identify the main remaining gap.
 - In a paper, explain why a key substitution removes an obstacle in the proof.
 
-The controller checks the file with each new message from you.
+Only the controller reads `TASTE.md`. It checks for changes with each new message from you.
+Each subagent receives only the writing instructions that its role and input limits permit.
 If you edit it between messages, the new preferences apply from the next relevant reply, draft, or writing assignment.
 For a fixed submission under review, the worker uses the new preferences at the next revision.
 Your explicit instructions for the task take priority.
@@ -103,15 +104,32 @@ You can also name a particular note or section in your request. Editing the file
 | --- | --- |
 | Start the next research round. | The round uses your requirements, `CURRENT.yaml`, the current fact graph, and the latest handoff. It starts with new pairs and budgets. The default limits are four pairs and four formal submissions per pair, including the first submission. |
 | Run three rounds on this conjecture. | The controller runs up to three rounds in sequence. Each handoff is complete before the next round starts. |
+| Check the proof of Lemma 4 from R008. | The controller starts one new round with new pairs and a new budget. The assigned pair checks the specified proof, even if another proof establishes the lemma. |
+| What did the verifier conclude about Lemma 4 in R008? | The controller reads the decision and replies without a new round. |
 | Resume interrupted round R008. | The controller confirms the interruption and continues the same round with its existing pairs and remaining budget. |
 | Resume R008. Count R008 as the first of three rounds. | The sequence includes R008, R009, and R010 if the conjecture remains open. |
 | Finish R008, then start three new rounds. | The three new rounds are R009, R010, and R011 if the conjecture remains open. |
-| Redo completed round R008. | The controller starts the next numbered round with the original target, fixed input graph, handoff, and project rules. The redo has its own pairs and budget. |
+| Redo completed round R008 independently. | A new round uses the original target, fixed input graph, handoff, and project rules. Independent pairs start without the original proof or results. The redo has its own pairs and budget. |
 | Redo R003, then run two more rounds. | If the latest round is R010, R011 is an independent redo of R003. If the conjecture remains open, R012 and R013 are ordinary rounds. Each uses the latest handoff and the current fact graph. |
 | Summarize progress through R008. How likely is each existing route to prove the lemma? | The controller works alone and replies in the conversation. It identifies accepted results, remaining obstacles, and the next check. It estimates a probability range when the evidence permits. The default budget for each estimate is two rounds at the current project limits. |
 | Review rounds R003 through R008. Look for routes beyond the examples tried so far. | Two researchers independently propose ways to prove or disprove the original claim. A third researcher can help if needed. The controller compares the proposals with earlier work. The proposals still need verification. |
 | List the results that could form a paper and suggest a topic. | A paper inventory identifies the results in scope and possible topics. The task ends after the requested inventory and topic proposals. |
 | Integrate the results into a paper. | A separate paper task selects a topic, checks originality, and reviews the complete manuscript. It can use substantial partial results while the original conjecture remains open. |
+
+For example, if the latest round is `R041`, a standalone check of `R037P03/v02` starts `R042`.
+The check uses the latest handoff and current graph. The new pair starts at `v01`.
+The default limits are four new pairs and four formal submissions per pair, including the first submission.
+In a sequence, the round limit and cumulative limits still apply.
+
+The pair can read the specified earlier version and necessary context within the permissions for that material.
+This access also applies to a version with a `REWORK` decision. It does not change the admission status of any claim.
+After an interruption, ask to resume the check in `R042` with its remaining budget.
+
+The check report can identify a gap in the specified proof even if another proof establishes the claim.
+If a specific doubt can change a result, the graph identifies the affected support and its limits.
+Until resolution, that support alone cannot establish a new premise or settle the target within the affected scope.
+The same restriction applies to indirect dependencies, early completion of a sequence, and paper delivery.
+An independent valid proof remains available within its permitted scope.
 
 For example, you can request up to three rounds with at most six pairs in total.
 If the first two rounds use all six pairs, a seventh pair cannot start.
@@ -129,8 +147,16 @@ Each completed round has one line for its own target and result or obstacle.
 For example, a counterexample to an auxiliary lemma can leave the original claim open.
 If a cumulative limit applies, the report gives the amount used and any work it blocked.
 
-If a search finds no valid ending declaration, the controller can add a `PAUSE` record.
-If you did not request continuation of that round, it asks whether to resume or start a new round.
+The controller checks `current_round` in `CURRENT.yaml`. The latest handoff can belong to an earlier round.
+A `PAUSE` record can include a mathematical result such as `PROVED`.
+If no pause applies, a matching `ROUND_END` establishes normal completion even without `result_status`.
+The round counts once its handoff is complete.
+
+If there is no structured declaration, the controller checks the context of result and pause messages.
+If an actual search finds no valid ending declaration, the controller can add a `PAUSE` record.
+An access failure alone is insufficient.
+After this entry, the controller asks whether to resume or start a new round unless you already requested continuation.
+
 Paper integration uses one request and permits internal revisions. After an interruption, a new request starts a new paper task.
 
 ## Find the results
