@@ -1,18 +1,21 @@
 # Math Research
 
-Version **1.3.0** · [简体中文](README_zh_cn.md)
+Version **1.4.0** · [简体中文](README_zh_cn.md)
 
-Math Research provides a workflow for studying mathematical conjectures with Codex.
+Math Research helps you select research problems and study mathematical conjectures with Codex.
+You can start with a field and a few requirements or give a specific claim.
+
 In each round, the controller states the claim and its hypotheses, then assigns groups to investigate possible proofs or counterexamples.
 For results drawn from the literature, the researcher checks each statement and its hypotheses against the original source.
 A worker who proposes a new result submits the argument to its assigned verifier for review.
 
-The project fact graph links accepted results from all rounds to their proofs or sources and records the dependencies of each argument.
+The project fact graph links accepted results from all rounds to their proofs or sources.
+It records the dependencies of each argument.
 At the end of a round, the handoff lists the questions that remain open.
 
 ## Set up a research project
 
-For a research round, use a Codex session that can start subagents.
+For problem selection or a research round, use a Codex session that can start subagents.
 
 | Edition | Project instructions | Research skill | Optional rules template |
 | --- | --- | --- | --- |
@@ -23,7 +26,7 @@ For a research round, use a Codex session that can start subagents.
 2. Copy its `AGENTS.md` to the root of your research project.
 3. Use the matching `SKILL.md` in Codex. If the skill is already available, use that copy. For a project-specific copy, place it at `.agents/skills/math-research/SKILL.md` under the project root. [Codex skill locations](https://developers.openai.com/codex/skills/)
 4. Open your research project in Codex.
-5. Ask for a round. Give the claim, its hypotheses, and any limits on the work.
+5. Ask for research problems or start a round. For a round, give the claim, its hypotheses, and any limits.
 
 > Use the math-research skill. Start a research round. Prove or disprove the following claim. Every finite connected simple graph with at least two vertices has a bridge.
 
@@ -52,8 +55,9 @@ If neither supplies a value, the controller uses the Codex default. For a single
 If you use native Codex agent settings, check them for conflicts with the project settings.
 A resumed round uses its recorded model settings unless you request a change.
 
-A configuration error pauses the affected round or stops the affected paper task or route review.
+A configuration error pauses the affected round or stops problem selection, paper integration, or a route review.
 To resume a round, ask the controller to continue it with the corrected settings. For a paper or route review, request a new task.
+For problem selection, ask to complete the missing work under the same selection number.
 
 ### Set preferences for replies and writing
 
@@ -89,7 +93,7 @@ You can request registration and research in the same message. The controller co
 
 ### Add notes to a completed task
 
-After a research round, route review, or paper task ends normally, the controller creates or keeps `human.md` in that task's directory.
+After a round, route review, or paper task ends normally, the controller creates or keeps `human.md` in the task directory.
 For example, the notes for `R008` are in `rounds/yyyy_mm_dd_round008/human.md`.
 A review and a paper use paths such as `route_reviews/REVIEW001/human.md` and `out_papers/PAPER001/human.md`.
 
@@ -102,6 +106,10 @@ You can also name a particular note or section in your request. Editing the file
 
 | Example request | What to expect |
 | --- | --- |
+| Find research problems in representation theory. I prefer constructive methods. | Two researchers independently propose problems and check each other's proposals. The controller compares them and recommends problems. |
+| What new problems follow from the theorems we proved here? | The researchers use the specified results to suggest new questions. No research round starts. |
+| What other approaches could prove our conjecture? | A route review compares ways to reach the same target. |
+| Which current approach looks most promising? | The controller assesses the existing routes in a progress summary. |
 | Start the next research round. | The round uses your requirements, `CURRENT.yaml`, the current fact graph, and the latest handoff. It starts with new pairs and budgets. The default limits are four pairs and four formal submissions per pair, including the first submission. |
 | Run three rounds on this conjecture. | The controller runs up to three rounds in sequence. Each handoff is complete before the next round starts. |
 | Check the proof of Lemma 4 from R008. | The controller starts one new round with new pairs and a new budget. The assigned pair checks the specified proof, even if another proof establishes the lemma. |
@@ -115,6 +123,27 @@ You can also name a particular note or section in your request. Editing the file
 | Review rounds R003 through R008. Look for routes beyond the examples tried so far. | Two researchers independently propose ways to prove or disprove the original claim. A third researcher can help if needed. The controller compares the proposals with earlier work. The proposals still need verification. |
 | List the results that could form a paper and suggest a topic. | A paper inventory identifies the results in scope and possible topics. The task ends after the requested inventory and topic proposals. |
 | Integrate the results into a paper. | A separate paper task selects a topic, checks originality, and reviews the complete manuscript. It can use substantial partial results while the original conjecture remains open. |
+
+### From a field to a research round
+
+1. "Review the past three years of work in representation theory. Suggest problems for constructive proofs."
+
+   For each problem, the controller gives sources, known limits, possible overlap, and a first check.
+   The usual recommendation is three to five problems. The search can also yield fewer or none.
+2. "I choose problems 2 and 4. Give problem 4 priority."
+
+   The controller records your choices in `pre/target.md`. This does not start research.
+3. "Start two rounds on problem 4 now."
+
+   The controller uses the confirmed version and keeps the inputs for those rounds.
+   You can also select a problem and request research in one message.
+
+In a new project, the first report is `pre/PRE001/PRE001.md`.
+Further checks keep the report number. A new selection task gets a new number.
+A later edit to the list does not change a round's fixed target.
+The researcher checks the original source before admission through `LITERATURE`. A report citation alone cannot establish the claim.
+
+### Proof checks and evidence
 
 For example, if the latest round is `R041`, a standalone check of `R037P03/v02` starts `R042`.
 The check uses the latest handoff and current graph. The new pair starts at `v01`.
@@ -131,18 +160,29 @@ Until resolution, that support alone cannot establish a new premise or settle th
 The same restriction applies to indirect dependencies, early completion of a sequence, and paper delivery.
 An independent valid proof remains available within its permitted scope.
 
+### Limits for one or more problems
+
 For example, you can request up to three rounds with at most six pairs in total.
 If the first two rounds use all six pairs, a seventh pair cannot start.
 Authorized literature research can continue within the other limits. If no specific task fits, the sequence ends.
 
+To cover two problems, say "Try A and then B. Use at most three rounds, five pairs, and eight formal submissions in total."
+
+If B needs a pair and one submission for its first check, the controller reserves both and one round.
+The plan uses no budget. If A uses two rounds, three pairs, and five submissions, B has one round left.
+B can use up to two pairs and three submissions within that round's limits.
+
+If you request only A, the controller does not start B.
+
 To shorten a sequence, you can say, "Finish only the current round."
 The controller records the new stopping point before it resumes. The change also applies after another interruption.
-A sequence can end early when admitted evidence settles the original claim and the results meet your additional requirements.
+For one problem, the sequence can end early when admitted evidence settles the claim and meets your additional requirements.
 A completed independent redo counts as one attempt even if the round ends as `UNRESOLVED`.
 If you request an independent proof or specify a proof method, the admitted proof must meet those restrictions.
 
 You get one final report with the latest round limit or stopping point and the number of completed rounds.
-It gives the reason for stopping, the original claim's result, and the status of each additional requirement.
+It gives the reason for stopping and the result for each main target and additional requirement.
+It distinguishes a problem that never started from one that existing evidence settled without a round.
 Each completed round has one line for its own target and result or obstacle.
 For example, a counterexample to an auxiliary lemma can leave the original claim open.
 If a cumulative limit applies, the report gives the amount used and any work it blocked.
@@ -163,6 +203,7 @@ Paper integration uses one request and permits internal revisions. After an inte
 
 | What you want to read | Where to look |
 | --- | --- |
+| Candidate problems and your choices | Read the numbered entries in `pre/PRE001/PRE001.md` and your confirmed targets in `pre/target.md`. |
 | The latest handoff | Follow `latest_handoff` in `CURRENT.yaml` to the round's `final/` directory. Read `START_HERE.md` first. `RESULT.yaml` gives the decision. `FRONTIER.md` lists the open proof obligations. |
 | An accepted result or a proof idea | `fact_graph/HEAD.yaml` points to the current graph. A pair keeps its explanation in `submissions/v01/PROOF_IDEA.md` beside that submission. Its verifier records the decision in `reviews/v01/REVIEW.md`. |
 | Alternative routes | Read the review summary, for example `route_reviews/REVIEW001/REVIEW001.md`. To try a route, cite the review and route number in a new round. |

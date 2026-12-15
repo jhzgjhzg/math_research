@@ -1,9 +1,9 @@
 # Mathematical research rules
 
-Version: 1.3.0
+Version: 1.4.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
-They also apply to progress summaries, paper integration, route reviews, and updates to the register of contributed material.
+They also apply to problem selection, progress summaries, paper integration, route reviews, and updates to the register of contributed material.
 A standalone check of a proof or proof step requires a new round with new pairs and a new budget.
 Use section 2 of the skill for that round and section 4 for access to the specified proof.
 
@@ -25,7 +25,9 @@ This check precedes the next reply, draft, or assignment of text for readers.
 The controller gives each subagent only the writing instructions that its role and input limits permit.
 Subagents must not read `TASTE.md`.
 
-For a sequence of research rounds, follow section 2 of the skill for the round order, agreement changes, and limits.
+For a sequence of rounds, use section 2 of the skill for the order, agreement changes, and limits.
+If the user requires an attempt at every problem, reserve enough rounds, pairs, and submissions for later checks.
+Count only actual use.
 If pairs share a submission limit, the controller arranges one delivery at a time under sections 2 and 5.
 Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.
 
@@ -52,8 +54,15 @@ Follow section 6 for graph export, section 7 for manuscript review, and section 
 For a progress summary, the controller works alone under section 15 of the skill.
 Read the research records and reply in the conversation. Save the summary only on an explicit request.
 
+For research problems that meet the user's requirements, use section 16 of the skill.
+Researchers propose problems independently and check each other's proposals.
+The controller compares the proposals and records the user's confirmed targets in `pre/target.md`.
+Use section 2 for target identifiers and revisions across the project.
+Start research only if the user requests it.
+
 During a route review, researchers propose routes and report literature leads. The controller compares their proposals and writes the summary.
-Make no `LITERATURE` or `DERIVED` admissions during a route review.
+Do not start workers or verifiers for problem selection or route reviews.
+Make no `LITERATURE` or `DERIVED` admissions during either task.
 
 For a material update, the controller works alone. Use section 14 of the skill to maintain `human/STATUS.md`.
 During research, the controller also records each use of a registered item as specified in section 2.
@@ -64,9 +73,11 @@ Apply these limits to inherited conversations, messages, and file access.
 If the parent conversation contains excluded material, start the role in a fresh context.
 Use `fork_turns: "none"` or its equivalent. Give a replacement only the permitted records it needs.
 
-Use fresh contexts for independent drafts in route reviews and for independent research and review in a redo.
+Use fresh contexts for independent drafts in problem selection and route reviews.
+Do the same for independent research and review in a redo.
 If a redo includes a targeted proof check, assign it to a fixed pair in that round.
 Keep the earlier text and the findings outside the inputs for independent work.
+
 If capacity limits parallel work, run the roles in sequence.
 If a required role cannot run, the controller tells the user which role is unavailable.
 The controller must not do that role's work or assign it to a different role.
@@ -77,7 +88,7 @@ Subagents can search, develop proofs, and review submissions in parallel.
 
 ## Subagent model settings — controller
 
-After the release check, use the skill to set up the new round, paper task, or route review.
+After the release check, use the skill to start problem selection, a round, a paper task, or a route review.
 Before the first subagent starts, look for `SUBAGENT_MODELS.json` in the research project root.
 If the file exists, read the entire file once. Check its contents.
 For same-round recovery, use section 9 of the skill.
@@ -108,6 +119,8 @@ If a configuration error occurs, follow the procedure for the current task.
 - For a research round, pause the entire round. Follow section 9 of the skill to record the pause.
 - For a paper task, stop the entire task. Follow section 10 of the skill to record that delivery is incomplete.
 - For a route review, stop the task. Send stop requests to its active researchers. Keep completed work as specified in section 13 of the skill.
+- For problem selection, stop the task. Send stop requests to its active researchers.
+  Keep the available material under section 16. Do not change any round's pause record.
 
 Do not automatically select a different model or effort level.
 Report the task, configuration source, and cause to the user. Include the path, role, field, and requested value when known.
