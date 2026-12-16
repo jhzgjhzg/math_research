@@ -2,7 +2,7 @@
 name: math-research
 description: Select research problems from the user's interests and requirements. Record the problems the user chooses. Start a mathematical research round or run a sequence of rounds. Start a new round for a standalone check of a proof or proof step. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Mathematical research procedure
@@ -375,7 +375,7 @@ During recovery within the same round, keep its pair identifiers.
 Inherited facts keep their original identifiers, revisions, and source references.
 
 At each launch or replacement, specify the role's task, applicable rules, permitted inputs, and output paths.
-At each launch or replacement, specify the role's task, applicable rules, permitted inputs, and output paths.
+Apply the input limits to inherited conversations, messages, and files that the role reads.
 For a pair, give the location of its `TASK.md`.
 If your conversation contains excluded material, start the agent with `fork_turns: "none"` or its equivalent.
 Give the agent only permitted inputs. This also applies when you have read another pair's pending proof.

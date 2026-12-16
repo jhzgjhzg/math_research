@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 1.5.0
+Version: 1.5.1
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to problem selection, progress summaries, paper integration, route reviews, and updates to the register of contributed material.
