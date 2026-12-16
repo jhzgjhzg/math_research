@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.4.0** · [简体中文](README_zh_cn.md)
+Version **1.5.0** · [简体中文](README_zh_cn.md)
 
 Math Research helps you select research problems and study mathematical conjectures with Codex.
 You can start with a field and a few requirements or give a specific claim.
@@ -204,15 +204,20 @@ Paper integration uses one request and permits internal revisions. After an inte
 | What you want to read | Where to look |
 | --- | --- |
 | Candidate problems and your choices | Read the numbered entries in `pre/PRE001/PRE001.md` and your confirmed targets in `pre/target.md`. |
-| The latest handoff | Follow `latest_handoff` in `CURRENT.yaml` to the round's `final/` directory. Read `START_HERE.md` first. `RESULT.yaml` gives the decision. `FRONTIER.md` lists the open proof obligations. |
+| The latest handoff | Follow `latest_handoff` in `CURRENT.yaml` to the round's `final/` directory. Read `START_HERE.md` for the summary, `RESULT.yaml` for the round result, and `FRONTIER.md` for open work. |
+| The target and graph at round completion | In `final/RESULT.yaml`, follow `problem_ref` to the fixed problem and `source_graph_ref` to the graph manifest. Both paths start at the project root. |
+| A check from an earlier review | Start with the decision for the version in question, such as `reviews/v02/REVIEW.md`. Follow its reference to the exact review version and passage that contains the original check. |
 | An accepted result or a proof idea | `fact_graph/HEAD.yaml` points to the current graph. A pair keeps its explanation in `submissions/v01/PROOF_IDEA.md` beside that submission. Its verifier records the decision in `reviews/v01/REVIEW.md`. |
 | Alternative routes | Read the review summary, for example `route_reviews/REVIEW001/REVIEW001.md`. To try a route, cite the review and route number in a new round. |
 | A saved progress summary | Ask to save it. The first default path is `progress_summaries/PROGRESS001.md`. You can specify a different file or directory. |
 | An integrated paper | Open `out_papers/PAPER001/INVENTORY.md` for the selection of results. The main source is `src/main.tex` inside that paper directory. The completed PDF is `out/paper.pdf`. |
 | The evidence for a paper | Open `out_papers/PAPER001/fact_subgraph/MANIFEST.yaml`. It refers to the reviewed claim list in `src/CLAIMS.yaml` and the fixed graph for that manuscript. |
 
-For example, find part (ii) of a theorem in the claim list. Follow its branch to the proof and its premises.
-That branch shows which support the paper used, which support the export selected, and any gap that affects this part.
+Earlier five-file handoffs remain valid. If both reference fields are absent, check `PROBLEM.md` and `FACTS.ref.yaml` in that same handoff.
+If either field occurs, both must point to the correct fixed records. Keep those records with any archive of the handoff.
+
+For a paper, find part (ii) of a theorem in the claim list. Follow its branch to the proof and premises.
+Check the manifest for any support selected at export and any access gap for that use.
 
 The controller maintains the fact graph and the handoff records.
 If your target changes, give the controller the revised statement. It saves a new target version in the round directory.

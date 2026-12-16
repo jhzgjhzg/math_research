@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 1.4.0
+Version: 1.5.0
 
 Use these rules to start a research round, redo a completed round, or resume an interrupted round.
 They also apply to problem selection, progress summaries, paper integration, route reviews, and updates to the register of contributed material.
@@ -28,7 +28,7 @@ Subagents must not read `TASTE.md`.
 For a sequence of rounds, use section 2 of the skill for the order, agreement changes, and limits.
 If the user requires an attempt at every problem, reserve enough rounds, pairs, and submissions for later checks.
 Count only actual use.
-If pairs share a submission limit, the controller arranges one delivery at a time under sections 2 and 5.
+If pairs share a submission limit, the controller authorizes one delivery at a time under sections 2 and 5.
 Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.
 
 Use the entry procedure in the skill for the optional `PROJECT_RULES.md` in the project root.
@@ -46,9 +46,18 @@ Treat requests to review or edit these instructions as document work.
 
 Use only these two admission channels. Each pair has one fixed worker and one fixed verifier.
 
+Use section 1 of the skill for messages and the records that the controller must read.
+Use section 3 for researcher reports and section 5 for worker and verifier reports.
+For scheduling alone, the controller can use a message that gives sufficient information.
+Check the formal records for budgets, events, publication, round completion, and delivery.
+
+For repairs, the worker reads the assigned verifier's review directly under section 5.
+The controller manages authorization, counts, and work between pairs.
+
 When a `PAPER` task requires a complete paper, the main worker submits the claim list and fixed complete manuscript together.
 The main verifier checks which claims, proofs, and constructions the evidence covers in that submission.
-The controller assembles the subgraph from the reviewed records and delivers it with the paper. Its entry point is `fact_subgraph/MANIFEST.yaml`.
+The controller assembles the subgraph from the reviewed records and delivers it with the paper.
+Its manifest, `fact_subgraph/MANIFEST.yaml`, refers to the reviewed `src/CLAIMS.yaml`.
 Follow section 6 for graph export, section 7 for manuscript review, and section 10 for subgraph delivery.
 
 For a progress summary, the controller works alone under section 15 of the skill.

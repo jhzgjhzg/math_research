@@ -1,6 +1,6 @@
 # Math Research
 
-版本 **1.4.0** · [English](README.md)
+版本 **1.5.0** · [English](README.md)
 
 Math Research 帮助你用 Codex 选择研究问题、研究数学猜想。
 你可以从一个领域和具体要求开始，也可以直接给出命题。
@@ -204,15 +204,20 @@ controller 核对 `CURRENT.yaml` 中的 `current_round`。最新交接可能来�
 | 想读的内容 | 去哪里找 |
 | --- | --- |
 | 候选问题和你的选择 | 在 `pre/PRE001/PRE001.md` 中按编号查看候选问题，在 `pre/target.md` 中查看已确认的目标。 |
-| 最近一次交接 | 按 `CURRENT.yaml` 中的 `latest_handoff` 找到该轮的 `final/` 目录。先读 `START_HERE.md`。`RESULT.yaml` 给出判定结果，`FRONTIER.md` 列出待证事项。 |
+| 最近一次交接 | 按 `CURRENT.yaml` 中的 `latest_handoff` 找到该轮的 `final/` 目录。读 `START_HERE.md` 了解摘要，读 `RESULT.yaml` 查结轮结果，读 `FRONTIER.md` 查待办事项。 |
+| 结轮时的目标和事实图 | 在 `final/RESULT.yaml` 中，沿 `problem_ref` 查固定问题全文，沿 `source_graph_ref` 查图清单。两条路径均以项目根目录为基准。 |
+| 复审沿用的旧检查 | 先读所查版本的判决，例如 `reviews/v02/REVIEW.md`。按其中的引用找到实际完成原检查的审核版本和具体段落。 |
 | 已接纳的结果或证明思路 | `fact_graph/HEAD.yaml` 指向当前事实图。在配对目录内，`submissions/v01/PROOF_IDEA.md` 与该次提交放在一起。verifier 将判决记在 `reviews/v01/REVIEW.md`。 |
 | 其他可能的路线 | 阅读审阅总结，例如 `route_reviews/REVIEW001/REVIEW001.md`。要在新轮尝试其中的路线，在请求中注明审阅编号和路线编号。 |
 | 已保存的阶段性总结 | 需要留档时，明确要求保存。首次默认保存为 `progress_summaries/PROGRESS001.md`。也可以指定其他文件或目录。 |
 | 整合完成的论文 | 打开 `out_papers/PAPER001/INVENTORY.md` 查看成果取舍。论文主源文件是该任务目录下的 `src/main.tex`。完成的 PDF 位于 `out/paper.pdf`。 |
 | 论文的数学依据 | 打开 `out_papers/PAPER001/fact_subgraph/MANIFEST.yaml`。它引用已审核的声明清单 `src/CLAIMS.yaml` 和该稿固定的事实图。 |
 
-例如，在声明清单中找到某个定理的第 (ii) 项。沿该分项的分支找到证明及其前提。
-从该分支可以查到定稿采用的支持、导出时选用的支持，以及影响本分项的缺口。
+已有的五文件交接仍可使用。两项引用字段均无时，查同一次交接内的 `PROBLEM.md` 和 `FACTS.ref.yaml`。
+只要有其中一个字段，两项都须指向正确的固定记录。归档交接时，保留这些记录。
+
+查阅论文时，可在声明清单中找到某个定理的第 (ii) 项。沿该分项的分支找到证明及其前提。
+从子图清单查阅导出时补选的支持和本次使用的取证限制。
 
 controller 维护事实图和交接记录。
 目标有变时，向 controller 提供新的命题表述。controller 在轮次目录保存新版本。
