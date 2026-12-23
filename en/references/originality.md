@@ -1,6 +1,6 @@
 # Originality and priority
 
-Version: 2.0.2
+Version: 2.0.3
 
 Assign originality checks to a fixed worker and verifier. For separate paper tasks, use their pairs and limits. For manuscripts within rounds, use authorized round pairs and remaining capacity. Apply sequence limits and reserves.
 

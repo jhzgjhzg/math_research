@@ -1,6 +1,6 @@
 # Research round setup
 
-Version: 2.0.2
+Version: 2.0.3
 
 The controller initializes each authorized new round once. After interrupted setup, check and complete missing items only with permission to continue that round. Status checks, progress queries, recovery, and handoff repairs do not start new rounds.
 

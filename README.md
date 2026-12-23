@@ -1,6 +1,6 @@
 # Math Research
 
-Version **2.0.2** · [简体中文](README_zh_cn.md)
+Version **2.0.3** · [简体中文](README_zh_cn.md)
 
 Math Research helps you select research problems and study mathematical conjectures with Codex.
 You can start with a field and a few requirements or give a specific claim.

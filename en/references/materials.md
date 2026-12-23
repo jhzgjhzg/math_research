@@ -1,6 +1,6 @@
 # Contributed material
 
-Version: 2.0.2
+Version: 2.0.3
 
 The controller works alone. Distinguish project originals in `human/`, task comments in `human.md`, and literature in `additional_papers/`.
 

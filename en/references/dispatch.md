@@ -1,6 +1,6 @@
 # Subagent assignments
 
-Version: 2.0.2
+Version: 2.0.3
 
 The controller prepares assignments and starts or replaces subagents. Each task specifies duties, staffing, budget, and order.
 Start parameters, assignment messages, and permitted records define the work. A message cannot extend access.
@@ -66,7 +66,7 @@ Do not reuse old sessions from other tasks, roles, or pairs. Do not transfer ent
 | Case | Permitted inputs and isolation |
 | --- | --- |
 | Ordinary research and paper pairs | Give the worker and verifier separate fresh contexts. The verifier independently checks the fixed submission, exact dependencies, and permitted evidence. Exclude the worker's exploratory conversation. Do not give other pairs unaccepted proofs or fragments. The only exception is an explicitly authorized check of an earlier submission. |
-| Rework or another review | An active subagent can continue its assignment in the same isolated context. The worker reads the formal review. The verifier checks the complete revision. A restart requires a fresh context. |
+| Rework or another review | By default, keep each subagent in its original session if the entry rules permit continued use. The worker reads the pair's formal review. For a revision, the verifier compares the previous and current fixed submissions in full. For continued review of the same version, the verifier determines how much of the review is complete. Each restart requires a fresh context. |
 | Problem selection | Give the same requirements and permitted starting material for each assignment. Isolate proposals, notes, and assessments until all independent drafts are on file. Then release the comparison material under `selection.md`. |
 | Route review | Withhold earlier routes, assessments, other opinions, and user doubts about earlier routes during independent work. Release specified material for comparison under `route-review.md`. A later independent researcher must also save a draft first. |
 | Redo and targeted checks | Independent roles receive only permitted historical inputs and evidence independently obtained in this redo. Only the designated pair receives the earlier submission. Withhold it, check results, and revealing comments from roles still at work independently. |
@@ -76,9 +76,23 @@ A fresh context does not change admission status. Permission to read an earlier 
 After restart, reuse a review verdict only for the fixed version, original checks, and applicable conditions.
 
 If the environment cannot supply a fresh context, do not start with inherited history. Treat the required role as unavailable.
-On a report or discovery of exposure, immediately apply the entry rules for isolation and stops. Reassess the scope and usable evidence even after work starts.
 
-Before reassignment, remove the source of exposure. Start the replacement in a fresh context. Keep the logical identity, pair, records, and actual usage.
+If the controller receives a report or identifies a concern, it applies the entry rules.
+Distinguish ordinary questions from suspected exposure and cases that require a stop.
+To determine whether exposure occurred, compare the actual inputs with the permissions the role had at the time.
+Later permission or context compaction cannot undo unauthorized access. This holds even if the subagent never cites the material.
+
+Trace how far the information spread. Identify the affected recipients, drafts, and reviews.
+Determine which evidence remains usable. Continue unaffected work.
+
+When isolation requires a replacement, first make sure that the original subagent stopped work.
+Remove the source of exposure. If you cannot do this reliably, pause the affected step. Report the cause of the pause.
+Do not repeatedly start fresh contexts to retry the same operation.
+
+Reassign only the work that still requires independence. Give the appropriate role a fresh context.
+Do not pass on affected derivations or review comments.
+Keep the logical role, pair, pending version, receipt records, and actual usage.
+Do not give a replacement an isolated submission.
 
 ## Parallel work and replacements
 

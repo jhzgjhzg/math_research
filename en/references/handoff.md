@@ -1,6 +1,6 @@
 # Results and handoffs
 
-Version: 2.0.2
+Version: 2.0.3
 
 At round end, the controller checks results, completes the handoff, and publishes it. For startup, historical summaries, or handoff checks, use only the applicable read and verification rules. A closure record query does not trigger a new handoff.
 

@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 2.0.2
+Version: 2.0.3
 
 ## Scope and release
 
@@ -32,19 +32,61 @@ The controller must not do that work or give it to a different role.
 ## Input permissions and replacements
 
 Each time the controller starts a researcher, worker, or verifier, it must give each subagent a fresh context.
-Do not inherit the parent conversation or the history of another role or predecessor. This restriction applies even if the subagent can use all the parent material.
-It applies to all tasks, including additional checks, restarts, new starts in a resumed round, and replacements.
+This includes restarts, replacements, and new starts for additional checks or in a resumed round.
+Do not inherit the parent conversation or the session history of another role or predecessor.
+This restriction applies even if you have permission to read the entire parent conversation.
 
-Input limits apply to assignments, later messages, file access, and tool output.
-Supply only material that the role can use in this phase. Do not forward an entire conversation to bypass these limits.
+By default, keep the original session if all these conditions apply.
 
-If you inherit a conversation or receive restricted content, stop the affected independent work immediately. Do not use that context for proofs, checks, new ideas, or reviews.
-Tell the controller how you received the material and which assignments and versions it affects. Do not forward the content. If you detect a permission conflict before access, check permissions first.
+- The task, role, assignment, and pair (if any) are the same.
+- The original subagent did not terminate.
+- The session remains usable and meets the applicable requirements.
 
-The controller isolates the affected work and material and checks the extent of exposure. Assign work that still requires independence to the correct role in a fresh context. Do not tell the original subagent to ignore the information and continue. Keep the original records and actual usage.
+A subagent can wait for material or confirmation, report interim results, or remain idle without a new start.
+Additional checks, rework, review of revisions, and continued review of the same version do not automatically require a new start.
 
-A replacement keeps the logical role, pair, and usage. Give it only the records that it needs and has permission to read.
-Keep the verifier for rework. Do not change verifiers to change a verdict.
+Input limits apply to assignments, later messages, files, and tool output.
+Send only material that the recipient has permission to read in this phase.
+Do not use conversations or summaries to bypass isolation.
+
+Broader search results, extra fields, or different conditions within one passage do not by themselves establish unauthorized access.
+If the original permissions cover the material and isolation remains intact, continue in the same session.
+Before you use the material as a premise, make sure that the admission covers the claim.
+Make sure that the claim applies under the current conditions.
+If you misapply a premise, do not continue to use it for that purpose. Examine the affected steps.
+
+If read permission is unclear, clarify it before you read the disputed material.
+Pause only the steps that depend on that material. Continue other permitted work.
+
+Exposure occurs when your context receives information that your role has no permission to read at that time.
+If specific signs indicate possible exposure, immediately pause the affected independent work. Report the possible exposure to the controller.
+If possible, keep the session open. Do not start a replacement solely to resolve the doubt.
+This pause alone does not pause the round.
+
+Before the affected independent work continues, the controller must confirm that isolation remains intact.
+The controller must also establish at least one of these facts.
+
+- The information in question did not enter the context.
+- At the time of receipt, the role had permission to read all the material it received.
+
+After confirmation, the original subagent continues in the same session if that session remains usable.
+
+If you inherit a prohibited conversation or confirm exposure, stop independent work immediately. Report it to the controller.
+Do the same if the controller examines specific signs of exposure and still cannot rule it out.
+Do not use that context again for proofs, checks, new ideas, or reviews.
+
+For suspected or confirmed exposure, tell the controller the possible or actual source of the information.
+Identify the affected assignments and versions. Do not forward restricted content.
+When work must stop, the controller isolates the affected material and work according to how far the information spread.
+Keep the original records and actual usage. Do not tell the original subagent to ignore what it read and continue.
+
+Do not read isolated drafts or comments during an independent proof or review.
+If isolation prevents a required check, pause the blocked step. Report the missing material.
+
+Keep the original verifier for rework unless these rules require a replacement.
+Do not replace a verifier to change a verdict.
+A replacement keeps the logical role and pair. All previous usage still counts.
+Give the replacement only the records it needs and has permission to read.
 
 ## Shared records and fixed evidence
 

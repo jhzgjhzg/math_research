@@ -1,6 +1,6 @@
 # Sequences of rounds
 
-Version: 2.0.2
+Version: 2.0.3
 
 The controller uses these rules to start, change, recover, or continue a research sequence. Determine only the next authorized work and applicable budget. Send the next round to normal setup only after transition conditions hold. For same round recovery, use original records. Do not restart the same task.
 
