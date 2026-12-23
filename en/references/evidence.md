@@ -1,6 +1,6 @@
 # Mathematical evidence
 
-Version: 2.0.1
+Version: 2.0.2
 
 These rules apply to researchers in rounds and paper tasks and to all workers and verifiers. Stay within permitted access.
 For selection and route reviews, researchers use these rules only to read, check, or cite facts. The controller applies them to evidence and graph management.

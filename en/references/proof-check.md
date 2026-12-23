@@ -1,6 +1,6 @@
 # Checks of specified proofs or steps
 
-Version: 2.0.1
+Version: 2.0.2
 
 First distinguish a verdict query, a check of an original proof, and a new proof. For a verdict query alone, check the original verdict and effective corrections without a new round.
 

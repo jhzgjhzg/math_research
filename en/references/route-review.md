@@ -1,6 +1,6 @@
 # Independent route review
 
-Version: 2.0.1
+Version: 2.0.2
 
 The controller organizes independent proposals. Each researcher completes assigned work in a separate fresh context. Accept requests about a project, a specified round, a research route, or alternative proofs and disproofs. For new problems alone, use problem selection.
 

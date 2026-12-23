@@ -1,6 +1,6 @@
 # Publication of the project fact graph
 
-Version: 2.0.1
+Version: 2.0.2
 
 Only the controller can manage the shared fact graph. Before publication or a change of availability, check the evidence under `evidence.md`.
 Check for duplicates individually or in batches in every round and paper task. You can start checks and publication as soon as the evidence and admission records are fixed. You need not wait for other work to end.

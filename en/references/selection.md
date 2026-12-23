@@ -1,6 +1,6 @@
 # Problem selection
 
-Version: 2.0.1
+Version: 2.0.2
 
 The controller and researcher use these rules within their assignments. The user can give only a field, interests, and limits. Alternative routes for a definite claim belong to route review. A paper topic from existing results belongs to paper work.
 

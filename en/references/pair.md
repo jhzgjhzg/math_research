@@ -1,6 +1,6 @@
 # Rules for fixed pairs
 
-Version: 2.0.1
+Version: 2.0.2
 
 The worker and verifier start in separate fresh contexts. Each checks the entry files and role. Both use the same pair agreement and evidence requirements.
 The controller assigns or changes pair work, authorizes submissions, and checks delivery and usage.

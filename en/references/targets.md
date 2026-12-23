@@ -1,6 +1,6 @@
 # Targets and problem selection records
 
-Version: 2.0.1
+Version: 2.0.2
 
 The controller uses these rules to confirm topics, assign target identifiers, or determine the default first topic. They also cover selection inputs and revisions of selected targets. Separate candidate follow-up from target confirmation.
 
