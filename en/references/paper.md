@@ -1,6 +1,6 @@
 # Paper integration
 
-Version: 2.0.0
+Version: 2.0.1
 
 The controller checks task scope and entry conditions for each stage. Each pair takes only common restrictions, actual duties, and current delivery requirements. A researcher with source follow-up alone follows the literature procedure with authorized assignment materials.
 
@@ -38,7 +38,7 @@ Use the current project rules for each new paper task, including a new request a
 | Stage | What to read and record |
 | --- | --- |
 | Inventory | Check every catalog entry in scope. Read its ID, version, name, topic, main conditions, admission status, and restrictions. Check coverage and omissions against round handoffs and paper records. |
-| Problem selection | Read the complete candidate statements, definitions, and hypotheses. Check connections, scope, and main obstacles. Record the reasons for inclusion and exclusion in `INVENTORY.md`. |
+| Paper topic selection | Read the complete candidate statements, definitions, and hypotheses. Check connections, scope, and main obstacles. Record the reasons for inclusion and exclusion in `INVENTORY.md`. |
 | Mathematical integration | Read each selected statement, fixed proof or original source, actual support, and necessary dependencies. Check the conditions and permission for each use. |
 
 Record progress for each batch under `evidence.md`. Identify restricted results and proofs.

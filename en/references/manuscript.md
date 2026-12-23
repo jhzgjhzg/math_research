@@ -1,6 +1,6 @@
 # Manuscript review and compilation
 
-Version: 2.0.0
+Version: 2.0.1
 
 These rules cover full manuscripts in research rounds and separate paper tasks. The manuscript worker is responsible for the text and mathematical correspondence. The pair's verifier gives a verdict on that complete version. The controller compiles and delivers according to the verdict.
 In separate paper tasks, presentation and delivery pairs use only language, revision effects, fixed versions, and consistency within scope. Manuscript review in a round gives no automatic separate paper task, paper budget, or subgraph delivery.

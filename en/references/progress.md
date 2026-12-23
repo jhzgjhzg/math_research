@@ -1,12 +1,12 @@
 # Progress summaries and estimates
 
-Version: 2.0.0
+Version: 2.0.1
 
 The controller prepares progress summaries alone. Select scope, evidence, progress assessment, forecasts, retrospective checks, or archives as the question requires. To save an earlier answer alone, do not estimate again.
 
 ## Scope and read access
 
-Give a progress summary only for requests about results, progress, obstacles, or the next check on an existing route.
+Give a progress summary only for requests about results, progress, obstacles, an existing route’s chances of success, or the next check on that route.
 If the user asks to check an earlier forecast, use the forecast procedure below.
 Reply in the conversation without subagents.
 
@@ -124,7 +124,7 @@ For example, compare two ways to prove the same boundary lemma within two rounds
 Routes can succeed together or depend on the same lemma. Their probabilities need not add up to 100%.
 Use admission records for mathematical conclusions. Keep new deductions open until admission. Estimates cannot establish a mathematical claim.
 
-Present the important results, overall progress, and route estimates in that order. End with the next useful check.
+When the user asks for results, overall progress, and route estimates together, present them in that order. For route estimates alone, apply the steps above directly. End with the next useful check.
 
 ## Check earlier forecasts
 

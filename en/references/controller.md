@@ -1,6 +1,6 @@
 # Task selection and project control
 
-Version: 2.0.0
+Version: 2.0.1
 
 After the entry check, the controller selects the task.
 Identify the required result, subject, and permitted inputs. Then assign roles, read records, and check delivery conditions.
@@ -60,7 +60,7 @@ Recovery of execution records requires both confirmation of interruption and a r
 If the round or count origin is unclear, ask all necessary questions together. A new conversation gives no additional budget.
 
 For a sequence, check each problem limit and the total limits. If each problem requires an attempt, reserve rounds, pairs, and submissions for subsequent problems.
-Within the agreed range, count a round only after a normal end and complete handoff. Complete the handoff before the next assignment. A pause stops the sequence.
+Within the agreed range, count a round only after a normal end and complete handoff. Complete the current round’s handoff before setting up the next round or assigning work for it. A pause stops the sequence.
 
 For interruptions between rounds or before the final report, check completed handoffs and the effective agreement under `recovery.md`. Do not start a round twice.
 
@@ -199,11 +199,11 @@ If the previous scope is uncertain, consult the fixed records. Apply input limit
 | Prepare or resume a redo, check an earlier proof, or process a check report | Before a redo, also check the original round under "Current round and applicable record" in `recovery.md`. For redos, use the historical inputs, isolation, comparison, and publication limits in `redo.md`. For specified checks, use the type, permissions, and reports in `proof-check.md`. Targeted checks require both sets of rules within one round. Keep original limits for continuation or replacement. |
 | Use selections, route reviews, or progress summaries | For selection reports and corrections, use `selection.md`. For selected inputs, use `targets.md`. For review citations in research, use "Specified reviews, summaries, and contributed material" in `round.md`. For summary citations, use "Save or cite a summary" in `progress.md`. A citation does not restart a task. |
 | Assign or change pair work, authorize submission, check delivery or usage, or arrange another review | Use the applicable steps in `pair.md`. For research, add routes and limits from `round.md`. For sequences, add cumulative limits and reserves from `sequence.md`. For separate paper tasks, use assignments and limits from `paper.md`. |
-| Cite an original, check permissions or usage, or find a contributed item in a route during authorized recovery | Use registration, permissions, and "Usage records and missing entries" in `materials.md` as applicable. For task notes in `human.md` alone, use the notes rules in this file. |
+| Cite a project original in `human/`, check permissions or usage records for contributed material, or find a contributed item in a route during authorized recovery | Use registration, permissions, and "Usage records and missing entries" in `materials.md` as applicable. For task notes in `human.md` alone, use the notes rules in this file. |
 | Search, reuse specified papers, check originals, or combine selection sources | Use the applicable parts of `sources.md`. For consolidation alone, use the selection requirements in "Record and reuse source versions" and "Source records by task". Do not repeat the search. |
 | Check literature admission, identifiers, target correspondence, source conflicts, or missing target information in a round or paper | Use `literature.md`. For authorized maintenance of earlier paper identifiers, add interruption rules from `publication.md` and completion limits from `paper.md`. For open issues in a round, also use the issue requirements in `handoff.md`. |
 | Read or use facts, check supports and dependencies, or investigate doubts | Use `evidence.md` first. For a specified proof check, include `proof-check.md`. Keep the original scope and cutoff for read-only tasks. |
-| Graph setup, duplicate checks, publication, availability changes, or sharing with other pairs. Interrupted publication, missing events, index rebuild, migration, or full graph and history export. | Use `evidence.md` first, then the applicable steps in `publication.md`. For sharing, check input limits in `pair.md`. Write only with authority to manage the graph. Subgraph delivery does not trigger a full export. |
+| Graph setup, duplicate checks, publication, availability changes, or sharing with other pairs. Interrupted graph publication, missing graph publication events, index rebuild, migration, or full graph and history export. | Use `evidence.md` first, then the applicable steps in `publication.md`. For sharing, check input limits in `pair.md`. Write only with authority to manage the graph. Subgraph delivery does not trigger a full export. |
 | Stop a round, record or confirm an interruption, or resume | Use the applicable steps in `recovery.md`. For an immediate stop, stop first. Do not wait for a complete handoff. For other tasks, use the request table. |
 | Read or write handoffs, assess results, check counts, or correct pointers | For a normal handoff, first check status in `recovery.md`. In `handoff.md`, use "Handoff inputs and subsequent use" for inputs and "Format and completeness checks" for checks and counts. Include fixed references as necessary. For results, apply the mathematical and special criteria. For closure, use the normal sequence and handoff rules. Before replacement, always include "Archive the previous handoff before replacement". |
 | Organize a paper, check contributions, prepare, revise, review, or compile a manuscript | For a separate paper task, use `paper.md`. For manuscript, presentation, revisions, or compilation, use `manuscript.md` for the assignment. For contribution or priority claims, use `originality.md`. For searches or source methods, include `sources.md`. In a round, use its pairs and budget. |

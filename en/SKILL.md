@@ -2,7 +2,7 @@
 name: math-research
 description: Select research problems from the user's interests and requirements. Record the problems the user chooses. Start a mathematical research round or run a sequence of rounds. Start a new round for a standalone check of a proof or proof step. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Mathematical research procedure
@@ -72,7 +72,7 @@ This table applies to subagents. The controller uses the task and action tables 
 2. Check the assignment list. Add missing requirements. Omit unrelated items. Combine ranges by active skill, release, and relative path. A full file includes its sections. For partial reads, include common rules and the parts for your duties.
 3. Reuse only the applicable material that you read in full yourself. If you need the full file later, read only the remaining parts. If you cannot confirm the previous scope, read the necessary range again.
 4. Treat references in other files as descriptions of duties, prerequisites, handoffs, or sources. Do not follow chains of filenames, links, directory trees, project records, or messages. Check that your selection covers the action. Do not restart at the entry files, run another role's procedure, or repeat completed actions.
-5. For a new action, select only the additions from the tables you already read. Examples include a new review, a source conflict, or an export. If rules are missing or inconsistent, or authority is unclear, suspend the affected step. Report the problem. Do not read the same references in a loop.
+5. For a new action, select only the additions from the tables you already read. Examples include a review of a revised submission, a source conflict, or an export. If rules are missing or inconsistent, or authority is unclear, suspend the affected step. Report the problem. Do not read the same references in a loop.
 
 Use only the branches that apply to the role, task, phase, and permissions. Include newly necessary sections even if you read other parts of the file.
 
@@ -89,7 +89,7 @@ Reuse only project records that you read yourself. Each pair member must initial
 
 Keep references to the originals and the checked range. After changes, new doubts, or uncertainty about the effects, check the affected parts again. Read the full permitted original if necessary. Check current pointers, usage, delivery, permissions, and availability for each action.
 
-For a new review, compare both complete versions. For a continued review, check actual progress. Each new subagent or replacement reads the entry files, required rules, and permitted records itself.
+When reviewing a revision, compare the previous and current fixed submissions in full. When continuing a review of the same version, check the actual review progress. Each new subagent or replacement reads the entry files, required rules, and permitted records itself.
 Do not create a reading register across tasks or scan all references at startup.
 
 Check the release of each reference when you use it. If the file is absent, unreadable, or of uncertain or different release, stop work that depends on it.

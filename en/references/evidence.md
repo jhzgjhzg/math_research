@@ -1,6 +1,6 @@
 # Mathematical evidence
 
-Version: 2.0.0
+Version: 2.0.1
 
 These rules apply to researchers in rounds and paper tasks and to all workers and verifiers. Stay within permitted access.
 For selection and route reviews, researchers use these rules only to read, check, or cite facts. The controller applies them to evidence and graph management.
@@ -101,4 +101,4 @@ Each new subagent or replacement checks permitted records in a fresh context. Do
 In a redo, specify permitted support or fixed evidence for each item. Researchers use their authorized scope. Pair members use their `TASK.md`. A common fact identifier never permits access to an isolated proof.
 The graph is read-only during problem selection, route review, progress summaries, and separate register updates.
 
-For doubts, report the location, effect, and pending checks in permitted records or replies. Do not start mathematical reviews, change graph records, or rebuild indexes.
+If doubts arise in these four contexts, report the location, impact, and pending checks in permitted records or replies. Do not initiate mathematical reviews, change graph records, or rebuild indexes in response.

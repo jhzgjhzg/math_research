@@ -1,6 +1,6 @@
 # Subagent assignments
 
-Version: 2.0.0
+Version: 2.0.1
 
 The controller prepares assignments and starts or replaces subagents. Each task specifies duties, staffing, budget, and order.
 Start parameters, assignment messages, and permitted records define the work. A message cannot extend access.

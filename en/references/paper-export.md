@@ -1,6 +1,6 @@
 # Paper subgraph for delivery
 
-Version: 2.0.0
+Version: 2.0.1
 
 The controller assembles only authorized material under the manuscript verdict. Responsible pairs decide mathematical correspondence, proof coverage, and contributions. For a subgraph or package check alone, use the specified delivery version. Report only differences, omissions, and evidence access limits. Do not supply files, change status, request review, publish graphs, or restart paper work.
 

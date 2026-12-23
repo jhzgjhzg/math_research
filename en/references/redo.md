@@ -1,6 +1,6 @@
 # Independent redo of a completed round
 
-Version: 2.0.0
+Version: 2.0.1
 
 Use only for an explicit redo of a normally closed round. The controller selects historical inputs and the time for comparison. Independent roles take only isolation rules and authorized inputs. The targeted check pair takes only its check and isolation rules.
 

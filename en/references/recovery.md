@@ -1,6 +1,6 @@
 # Round status, pauses, and recovery
 
-Version: 2.0.0
+Version: 2.0.1
 
 The controller resumes execution only in research rounds. For progress queries, stay within read-only limits. For handoff checks, use status criteria without old execution records. On an immediate stop request, stop new work first. Do not continue execution to read additional rules.
 

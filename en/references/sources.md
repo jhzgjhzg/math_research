@@ -1,8 +1,8 @@
 # Literature sources
 
-Version: 2.0.0
+Version: 2.0.1
 
-These rules apply to researchers in research rounds, paper tasks, and problem selection. They also apply to researchers who search the literature in a route review.
+These rules apply to researchers in research rounds, paper tasks, and problem selection. They also apply to researchers who search the literature or verify original sources during a route review.
 Paper originality pairs use these source rules. `originality.md` specifies the depth and criteria for contribution checks. The controller uses these rules to find and verify original sources.
 
 For existing facts, ordinary pairs check necessary evidence under `evidence.md`. For missing external facts, ask the researcher through the controller.
