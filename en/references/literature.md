@@ -1,6 +1,6 @@
 # Admission of results from the literature
 
-Version: 2.0.3
+Version: 2.0.4
 
 Only a researcher in a research round or paper task can admit facts through `LITERATURE` under these rules.
 The controller uses these rules to check admission records, target correspondence, and conflicts. Problem selection, route review, and originality searches alone give no mathematical admission.

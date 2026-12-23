@@ -1,6 +1,6 @@
 # Progress summaries and estimates
 
-Version: 2.0.3
+Version: 2.0.4
 
 The controller prepares progress summaries alone. Select scope, evidence, progress assessment, forecasts, retrospective checks, or archives as the question requires. To save an earlier answer alone, do not estimate again.
 

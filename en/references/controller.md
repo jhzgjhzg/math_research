@@ -1,6 +1,6 @@
 # Task selection and project control
 
-Version: 2.0.3
+Version: 2.0.4
 
 After the entry check, the controller selects the task.
 Identify the required result, subject, and permitted inputs. Then assign roles, read records, and check delivery conditions.

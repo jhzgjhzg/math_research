@@ -1,6 +1,6 @@
 # Worker assignments and revisions
 
-Version: 2.0.3
+Version: 2.0.4
 
 ## Check the assignment and inputs
 

@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 2.0.3
+Version: 2.0.4
 
 ## Scope and release
 
@@ -75,7 +75,7 @@ If you inherit a prohibited conversation or confirm exposure, stop independent w
 Do the same if the controller examines specific signs of exposure and still cannot rule it out.
 Do not use that context again for proofs, checks, new ideas, or reviews.
 
-For suspected or confirmed exposure, tell the controller the possible or actual source of the information.
+For prohibited conversation inheritance or suspected or confirmed exposure, tell the controller the possible or actual source of the information.
 Identify the affected assignments and versions. Do not forward restricted content.
 When work must stop, the controller isolates the affected material and work according to how far the information spread.
 Keep the original records and actual usage. Do not tell the original subagent to ignore what it read and continue.

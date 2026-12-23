@@ -1,6 +1,6 @@
 # Math Research
 
-版本 **2.0.3** · [English](README.md)
+版本 **2.0.4** · [English](README.md)
 
 Math Research 帮助你用 Codex 选择研究问题、研究数学猜想。
 你可以从一个领域和具体要求开始，也可以直接给出命题。
