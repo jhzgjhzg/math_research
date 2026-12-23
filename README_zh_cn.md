@@ -1,6 +1,6 @@
 # Math Research
 
-版本 **1.5.1** · [English](README.md)
+版本 **2.0.0** · [English](README.md)
 
 Math Research 帮助你用 Codex 选择研究问题、研究数学猜想。
 你可以从一个领域和具体要求开始，也可以直接给出命题。
@@ -15,24 +15,37 @@ worker 提出新结论时，须将论证交给与其配对的 verifier 审核。
 
 ## 设置研究项目
 
-研究选题或开轮研究时，选用能启动子 agent 的 Codex 会话。
+选择能为每名子 agent 单独创建全新上下文的 Codex 会话。每名子 agent 都须自己读完两份入口，再按职责读取参考文件。
 
-| 版本 | 项目指令 | 研究 skill | 可选的项目约定模板 |
+| 版本 | 项目指令 | 研究 skill 和参考文件 | 可选的项目约定模板 |
 | --- | --- | --- | --- |
-| 英文 | [AGENTS.md](en/AGENTS.md) | [SKILL.md](en/SKILL.md) | [PROJECT_RULES.md](en/PROJECT_RULES.md) |
-| 简体中文 | [AGENTS.md](zh-CN/AGENTS.md) | [SKILL.md](zh-CN/SKILL.md) | [PROJECT_RULES.md](zh-CN/PROJECT_RULES.md) |
+| 英文 | [AGENTS.md](en/AGENTS.md) | [SKILL.md](en/SKILL.md)、[references/](en/references/) | [PROJECT_RULES.md](en/PROJECT_RULES.md) |
+| 简体中文 | [AGENTS.md](zh-CN/AGENTS.md) | [SKILL.md](zh-CN/SKILL.md)、[references/](zh-CN/references/) | [PROJECT_RULES.md](zh-CN/PROJECT_RULES.md) |
 
 1. 从表中选择一个语言版本。
 2. 将该版本的 `AGENTS.md` 复制到研究项目根目录。
-3. 在 Codex 中使用配套的 `SKILL.md`。如果 Codex 已能读取这份 skill，就用现有副本。如需项目专用副本，将文件放在项目根目录下的 `.agents/skills/math-research/SKILL.md`。[Codex 的 skill 目录说明](https://developers.openai.com/codex/skills/)
+3. 将配套的 `SKILL.md` 和完整的 `references/` 安装在同一目录。
+   - 项目安装示例为 `.agents/skills/math-research/SKILL.md` 和 `.agents/skills/math-research/references/`。
+   - [共享安装](https://developers.openai.com/codex/skills/)示例为 `~/.agents/skills/math-research/`。将文件和目录放入实际启用的 skill 目录。
 4. 在 Codex 中打开研究项目。
 5. 要求推荐研究问题或开始一轮研究。开轮时，写明命题、假设和本轮的限制。
 
 > 使用 math-research skill 开始一轮研究。证明或证伪以下命题。每个至少有两个顶点的有限连通简单图都含有一条桥。
 
-两份必需文件的版本号必须一致，包括补丁版本号。
-如果 controller 无法确认版本一致，就会停止任务并报告文件路径。
-升级共享 skill 时，一并更新各个使用它的项目中的 `AGENTS.md`。再次请求任务前，从同一版本复制配套文件。
+### 升级和排错
+
+例如，从 1.5.1 升级到 2.0.0 时，先暂停使用这套规则的任务。
+
+1. 选定同一发布版本和语言。将 24 份参考文件装入启用目录下的 `references/`。
+2. 更新使用该安装的每个项目根目录中的 `AGENTS.md`。
+3. 最后替换启用的 `SKILL.md`。核对两个入口和参考文件的完整版本号，包括补丁号。
+
+保留项目约定、写作偏好和研究成果。历史交接无须迁移。共享参考文件只安装一套。
+
+任一入口缺失、无法读取或版本不符时，整个任务停止。参考文件有问题时，只停止依赖它的工作。
+
+按报告的路径核对启用目录、版本和缺项。从同一套发布文件恢复后复查。同步中断后先预览剩余差异，再完成同步。
+禁止从其他安装、其他语言或工作目录拼接文件。禁止只改版本号。
 
 ## 可自行提供的文件
 

@@ -1,6 +1,6 @@
 # Math Research
 
-Version **1.5.1** · [简体中文](README_zh_cn.md)
+Version **2.0.0** · [简体中文](README_zh_cn.md)
 
 Math Research helps you select research problems and study mathematical conjectures with Codex.
 You can start with a field and a few requirements or give a specific claim.
@@ -15,24 +15,36 @@ At the end of a round, the handoff lists the questions that remain open.
 
 ## Set up a research project
 
-For problem selection or a research round, use a Codex session that can start subagents.
+Use a Codex session that can start each subagent in a separate fresh context. Each subagent reads both entry files in full. It then reads the references for its assignment.
 
-| Edition | Project instructions | Research skill | Optional rules template |
+| Edition | Project instructions | Research skill and references | Optional rules template |
 | --- | --- | --- | --- |
-| English | [AGENTS.md](en/AGENTS.md) | [SKILL.md](en/SKILL.md) | [PROJECT_RULES.md](en/PROJECT_RULES.md) |
-| Simplified Chinese | [AGENTS.md](zh-CN/AGENTS.md) | [SKILL.md](zh-CN/SKILL.md) | [PROJECT_RULES.md](zh-CN/PROJECT_RULES.md) |
+| English | [AGENTS.md](en/AGENTS.md) | [SKILL.md](en/SKILL.md) and [references/](en/references/) | [PROJECT_RULES.md](en/PROJECT_RULES.md) |
+| Simplified Chinese | [AGENTS.md](zh-CN/AGENTS.md) | [SKILL.md](zh-CN/SKILL.md) and [references/](zh-CN/references/) | [PROJECT_RULES.md](zh-CN/PROJECT_RULES.md) |
 
 1. Choose one edition from the table.
 2. Copy its `AGENTS.md` to the root of your research project.
-3. Use the matching `SKILL.md` in Codex. If the skill is already available, use that copy. For a project-specific copy, place it at `.agents/skills/math-research/SKILL.md` under the project root. [Codex skill locations](https://developers.openai.com/codex/skills/)
+3. Install the matching `SKILL.md` and the complete `references/` directory together.
+   - For one project, use `.agents/skills/math-research/SKILL.md` and `.agents/skills/math-research/references/` under the project root.
+   - For a [shared installation](https://developers.openai.com/codex/skills/), put both in the active skill directory, for example `~/.agents/skills/math-research/`.
 4. Open your research project in Codex.
 5. Ask for research problems or start a round. For a round, give the claim, its hypotheses, and any limits.
 
 > Use the math-research skill. Start a research round. Prove or disprove the following claim. Every finite connected simple graph with at least two vertices has a bridge.
 
-Both required files must have the same version, including the patch number.
-If the controller cannot confirm a match, it stops and reports the paths.
-When you update a shared skill, update `AGENTS.md` in each project that uses it. Copy the files from the same release before you retry.
+### Upgrade and troubleshoot
+
+For example, before an upgrade from 1.5.1 to 2.0.0, suspend work that uses this installation.
+
+1. Select one release and language. Install its 24 files in `references/` under the active skill directory.
+2. Update `AGENTS.md` at the root of each project that uses this installation.
+3. Replace the active `SKILL.md` last. Check the complete version numbers of both entry files and the references, including the patch number.
+
+Keep project rules, writing preferences, and research results. Older handoffs need no migration. Install shared references only once.
+
+If either entry is missing, unreadable, or of a different release, the entire task stops. A reference failure stops only dependent work.
+Check the reported paths, active directory, versions, and missing items. Restore files from the same release and check again. After an interrupted sync, preview the remaining differences before you finish the update.
+Do not mix installations, languages, or files from the working directory. Do not change version labels alone.
 
 ## Files you can supply
 

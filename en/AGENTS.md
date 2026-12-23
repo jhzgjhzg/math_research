@@ -1,135 +1,82 @@
 # Mathematical research rules
 
-Version: 1.5.1
+Version: 2.0.0
 
-Use these rules to start a research round, redo a completed round, or resume an interrupted round.
-They also apply to problem selection, progress summaries, paper integration, route reviews, and updates to the register of contributed material.
-A standalone check of a proof or proof step requires a new round with new pairs and a new budget.
-Use section 2 of the skill for that round and section 4 for access to the specified proof.
+## Scope and release
 
-Before you start one of these tasks, read this file and the active research `SKILL.md`.
-Check that their full version numbers match.
-If you cannot confirm the match, stop. Report the paths, available versions, and reason to the user.
+Use these rules for problem selection, new rounds, sequences, redos, and work that resumes in the same round.
+They also apply to standalone proof checks, progress summaries, paper integration, route reviews, and contributed material.
 
-Answer ordinary project questions directly with the applicable project preferences.
+At research task entry, the controller and each subagent must personally read this file and the active `SKILL.md` in full. If you already read one for this task, read the other.
+The controller checks the release numbers as specified in `SKILL.md`. If you cannot confirm a match, stop the task.
 
-Only the controller reads `TASTE.md` and checks for changes under section 1 of the skill.
-Before the controller prepares the first substantive reply, it checks the project root for this file.
-If the controller writes or assigns text for readers first, it checks before that work.
-If the file exists, the controller reads it.
-When the project changes, the controller checks the new project root.
-If a new or restored context lacks the current preferences, the controller reads the file if available.
+Answer ordinary project questions directly. Apply the project preferences. If the user asks only for the last handoff location, the controller uses `CURRENT.yaml.latest_handoff`. Do not start research or change the pointer. Treat a review or edit of these instructions as document work.
 
-After each new user message, the controller checks for a new, changed, or missing file.
-This check precedes the next reply, draft, or assignment of text for readers.
-The controller gives each subagent only the writing instructions that its role and input limits permit.
-Subagents must not read `TASTE.md`.
+## Roles and admission of mathematical results
 
-For a sequence of rounds, use section 2 of the skill for the order, agreement changes, and limits.
-If the user requires an attempt at every problem, reserve enough rounds, pairs, and submissions for later checks.
-Count only actual use.
-If pairs share a submission limit, the controller authorizes one delivery at a time under sections 2 and 5.
-Use section 8 for each handoff and the final report. After an interruption, use section 9 to find the agreement in effect.
-
-Use the entry procedure in the skill for the optional `PROJECT_RULES.md` in the project root.
-For a redo, use the original round's fixed inputs and project rules as specified in section 2 of the skill.
-Treat requests to review or edit these instructions as document work.
-
-## Roles and mathematical admission
-
-| Role | Authority |
+| Role | Duties and authority |
 | --- | --- |
-| controller | Read sources, plan routes, assign pairs, and manage budgets. Maintain shared records, publish admitted facts, and compile papers. Do not prove, repair, or judge mathematical claims. |
-| researcher | Find original sources. Admit faithful extracts through `LITERATURE` with their exact source locations and full conditions. Send new deductions to a pair. |
-| worker | Develop the assigned proof, counterexample, or report. Submit fixed versions and repairs to the assigned verifier. Never approve your own work. |
-| verifier | Give a decision only on the fixed submission from the assigned worker. Admit supported claims through `DERIVED`. Return defects and new deductions to the worker. |
+| controller | Check sources, plan routes, assign pairs, and control the budget. Maintain shared records, publish admitted results, and compile the paper. Do not prove, repair, or decide mathematical claims for another role. |
+| researcher | Read original sources. Where the task permits admission, use `LITERATURE` for faithful extracts. Give the exact source location and all conditions. A fixed pair must review each new derivation before admission. |
+| worker | Prepare the assigned proof, counterexample, or report. Submit each fixed version and revision to your verifier. Do not approve your own work. |
+| verifier | Review only fixed submissions from your worker. Use `DERIVED` to admit claims with sufficient evidence. Return defects and new derivations to the worker. Do not supply a missing proof. |
 
-Use only these two admission channels. Each pair has one fixed worker and one fixed verifier.
+Use only these two procedures for admission. During problem selection and route reviews, do not admit results or start workers or verifiers.
+Each pair has one fixed worker and one fixed verifier.
 
-Use section 1 of the skill for messages and the records that the controller must read.
-Use section 3 for researcher reports and section 5 for worker and verifier reports.
-For scheduling alone, the controller can use a message that gives sufficient information.
-Check the formal records for budgets, events, publication, round completion, and delivery.
-
-For repairs, the worker reads the assigned verifier's review directly under section 5.
-The controller manages authorization, counts, and work between pairs.
-
-When a `PAPER` task requires a complete paper, the main worker submits the claim list and fixed complete manuscript together.
-The main verifier checks which claims, proofs, and constructions the evidence covers in that submission.
-The controller assembles the subgraph from the reviewed records and delivers it with the paper.
-Its manifest, `fact_subgraph/MANIFEST.yaml`, refers to the reviewed `src/CLAIMS.yaml`.
-Follow section 6 for graph export, section 7 for manuscript review, and section 10 for subgraph delivery.
-
-For a progress summary, the controller works alone under section 15 of the skill.
-Read the research records and reply in the conversation. Save the summary only on an explicit request.
-
-For research problems that meet the user's requirements, use section 16 of the skill.
-Researchers propose problems independently and check each other's proposals.
-The controller compares the proposals and records the user's confirmed targets in `pre/target.md`.
-Use section 2 for target identifiers and revisions across the project.
-Start research only if the user requests it.
-
-During a route review, researchers propose routes and report literature leads. The controller compares their proposals and writes the summary.
-Do not start workers or verifiers for problem selection or route reviews.
-Make no `LITERATURE` or `DERIVED` admissions during either task.
-
-For a material update, the controller works alone. Use section 14 of the skill to maintain `human/STATUS.md`.
-During research, the controller also records each use of a registered item as specified in section 2.
-
-Use Codex subagents for the researcher, worker, and verifier roles.
-For each launch or replacement, specify the task, applicable rules, permitted inputs, and output paths.
-Apply these limits to inherited conversations, messages, and file access.
-If the parent conversation contains excluded material, start the role in a fresh context.
-Use `fork_turns: "none"` or its equivalent. Give a replacement only the permitted records it needs.
-
-Use fresh contexts for independent drafts in problem selection and route reviews.
-Do the same for independent research and review in a redo.
-If a redo includes a targeted proof check, assign it to a fixed pair in that round.
-Keep the earlier text and the findings outside the inputs for independent work.
-
-If capacity limits parallel work, run the roles in sequence.
+Use Codex subagents for all researcher, worker, and verifier assignments.
+If capacity limits parallel work, the controller schedules the assignments in sequence.
 If a required role cannot run, the controller tells the user which role is unavailable.
-The controller must not do that role's work or assign it to a different role.
+The controller must not do that work or give it to a different role.
 
-Only one controller at a time may write shared project records.
-Assign identifiers, change shared control files, and publish graph versions in sequence.
-Subagents can search, develop proofs, and review submissions in parallel.
+## Input permissions and replacements
 
-## Subagent model settings — controller
+Each time the controller starts a researcher, worker, or verifier, it must give each subagent a fresh context.
+Do not inherit the parent conversation or the history of another role or predecessor. This restriction applies even if the subagent can use all the parent material.
+It applies to all tasks, including additional checks, restarts, new starts in a resumed round, and replacements.
 
-After the release check, use the skill to start problem selection, a round, a paper task, or a route review.
-Before the first subagent starts, look for `SUBAGENT_MODELS.json` in the research project root.
-If the file exists, read the entire file once. Check its contents.
-For same-round recovery, use section 9 of the skill.
+Input limits apply to assignments, later messages, file access, and tool output.
+Supply only material that the role can use in this phase. Do not forward an entire conversation to bypass these limits.
 
-The file is a JSON object. Its only role keys are `researcher`, `worker`, and `verifier`.
-Each role entry is an object with optional `model` and `reasoning_effort` fields.
-Each supplied value must be a nonempty string. Use the exact model ID and an effort level that it supports.
+If you inherit a conversation or receive restricted content, stop the affected independent work immediately. Do not use that context for proofs, checks, new ideas, or reviews.
+Tell the controller how you received the material and which assignments and versions it affects. Do not forward the content. If you detect a permission conflict before access, check permissions first.
 
-For each field, first use the user's explicit instruction within its stated scope. Otherwise, use the project value for that role.
-If neither supplies a value, use the Codex default. An absent file or role supplies no values.
+The controller isolates the affected work and material and checks the extent of exposure. Assign work that still requires independence to the correct role in a fresh context. Do not tell the original subagent to ignore the information and continue. Keep the original records and actual usage.
 
-For a round or paper task, save the validated requests under `subagent_models` in `ROUND.yaml` or `PAPER.md`.
-Use `{}` when all roles use Codex defaults.
-For a single-launch exception in these tasks, record the role and the specific assignment or subagent ID.
+A replacement keeps the logical role, pair, and usage. Give it only the records that it needs and has permission to read.
+Keep the verifier for rework. Do not change verifiers to change a verdict.
 
-For each task, pass the selected values as launch arguments. Apply a single-launch exception only to that launch.
-If explicit settings require a fresh context, use one (`fork_turns: "none"`).
-For research rounds and paper tasks, keep the requested settings separate from the actual settings.
-For each field, record the actual value only if the runtime reports it.
-Leave each unreported actual value unknown.
+## Shared records and fixed evidence
 
-Treat an unreadable file, invalid JSON, unknown keys, or invalid settings as a configuration error.
-If Codex cannot apply a setting or reports a different value for it, treat this as a configuration error.
-A known conflict with a native Codex agent setting is also an error.
+Only one controller at a time can write shared records in a project.
+Only the controller can publish the shared fact graph. Subagents must not extend their scope or increase their budgets.
+Keep the original fixed submissions, reviews, and historical evidence. Record corrections separately.
 
-If a configuration error occurs, follow the procedure for the current task.
+Resolve project management paths from the project root. Use the specified base directories for pair records, paper claims, subgraphs, and delivery packages.
 
-- For a research round, pause the entire round. Follow section 9 of the skill to record the pause.
-- For a paper task, stop the entire task. Follow section 10 of the skill to record that delivery is incomplete.
-- For a route review, stop the task. Send stop requests to its active researchers. Keep completed work as specified in section 13 of the skill.
-- For problem selection, stop the task. Send stop requests to its active researchers.
-  Keep the available material under section 16. Do not change any round's pause record.
+Use the user's time zone. The project default is `Asia/Shanghai`. Keep identifiers stable. Create files only as necessary. Do not create empty proofs, reviews, PDFs, or future submissions in advance.
 
-Do not automatically select a different model or effort level.
-Report the task, configuration source, and cause to the user. Include the path, role, field, and requested value when known.
+Each subagent reports the task status, output locations, obstacles, effects, and pending decisions to the controller. Include the information necessary for your role and phase. In an independent phase, disclose only permitted information.
+Messages have no prescribed format or length. No separate return file is necessary. Apply the same input limits to versions, paths, entries, and extracts.
+
+If a message is sufficient for scheduling, the controller can use it for that purpose.
+The controller must check formal records for usage, events, publication, round closure, and delivery.
+Do not use a message summary in place of necessary mathematical evidence.
+
+## Project writing preferences
+
+Only the controller can read `TASTE.md` at the project root and check for changes. This rule also applies to ordinary project questions.
+
+| When | Controller action |
+| --- | --- |
+| Before the first substantive reply | Look for `TASTE.md`. If you draft or assign text for readers first, check before that action. Read the full file if it exists. |
+| Change of project | Look in the new project root. Read the full file if it exists. |
+| New or restored context | If the context lacks current preferences, read the file when available. |
+| Each new user message | Before the next reply, draft, or assignment of text for readers, check for additions, changes, or removal. |
+
+Also check when the user reports a change or the controller detects one.
+Read new or changed files in full. If the file disappears, stop applying its preferences.
+In the same project and valid context, reuse unchanged preferences across replies and rounds. If the file is absent, keep applicable user requirements. Use the general defaults for other items.
+
+Give each subagent only the writing instructions that its duties and permissions allow.
+Subagents must not read `TASTE.md`. Apply this limit to assignments, replacements, and notices of changes.
