@@ -1,8 +1,54 @@
-# Round status, pauses, and recovery
+# Task continuation and research round status
 
-Version: 2.0.4
+Version: 2.1.0
 
-The controller resumes execution only in research rounds. For progress queries, stay within read-only limits. For handoff checks, use status criteria without old execution records. On an immediate stop request, stop new work first. Do not continue execution to read additional rules.
+For progress queries, stay within read-only limits. For handoff checks, use status criteria without old execution records. On an immediate stop request, stop new work first. Do not continue execution to read additional rules.
+
+## Locate the next step after authorization
+
+The controller uses this section only after the entry checks and authorization for the task. This section gives no permission to resume.
+For a route review, progress summary, or separate paper task, no decision about past completion is necessary.
+For a summary, check only the original question, scope, and answer here. Use `progress.md` for evidence and saving.
+
+For a round, also do all mandatory round checks below. For a sequence, check the agreement, handoffs, and cumulative usage.
+
+Check only the records and permitted inputs necessary for the requested step. Use shared records as necessary.
+If fixed evidence is sufficient, do not read more history.
+
+1. Identify the original task, request, and delivery requirements.
+2. Check fixed inputs, cutoff, agreements, exceptions, and changes in effect.
+3. Distinguish an action that did not occur from a missing record of an action.
+4. Verify completed assignments, fixed versions, usage, and open items.
+5. Identify the decisions that changes in restrictions or evidence affect.
+6. Do only the requested steps that meet their conditions in the original task.
+
+For interrupted review or paper setup, check missing items in the original order. Keep the assigned identifier.
+Assign the first number under the original request only if you can confirm that no number was assigned.
+If identity is uncertain, resolve it before setup. A conversation summary needs no number. Use the round rules below for round setup.
+
+Use drafts and checkpoints to locate work. A missing checkpoint does not prevent continuation. Use messages for coordination only.
+Check formal evidence for limits, permissions, verdicts, publication, delivery, and specific doubts. Verify disputed steps first.
+
+Other authorized work can continue independently. Keep earlier tasks separate. Never combine their personnel, verdicts, or allowances.
+Do not fill gaps in old records with current values. Group questions that only the user can resolve.
+
+Keep the original delivery. Apply the task rules for requested corrections or revisions.
+If the requested result already exists, give the result or its location. Explain applicable limits from earlier verdicts or remaining capacity.
+Do not repeat assignments, deliveries, charges, or publication.
+
+## Check pairs, usage, and publication
+
+For a round or separate paper task, use the applicable rows. Use `pair.md` for receipt criteria and `publication.md` for publication order.
+
+| Evidence | Next action |
+| --- | --- |
+| Fixed submission without formal delivery | Check authorization and remaining capacity. Arrange only the missing delivery. |
+| Uncertain receipt of the fixed version and request for a formal verdict | Check the receipt or equivalent platform evidence. If necessary, ask that pair's verifier. Withhold disputed capacity. Never send the submission again as a test. |
+| Receipt with review still in progress | Finish the same fixed version, even at the submission limit. Count the original receipt once. |
+| Formal verdict with a missing event or usage entry | Check the verdict and receipt. Supply only missing records. Never enter `INCOMPLETE` for an absent verdict. |
+| Admission with uncertain publication status | Compare fixed admissions, the graph pointer, manifests, index, and events. Verify which results await publication and which were published or reused. |
+
+The sections from "Current round and applicable record" to the end apply only to research rounds.
 
 ## Current round and applicable record
 

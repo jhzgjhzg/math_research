@@ -1,8 +1,8 @@
 ---
 name: math-research
-description: Select research problems from the user's interests and requirements. Record the problems the user chooses. Start a mathematical research round or run a sequence of rounds. Start a new round for a standalone check of a proof or proof step. Redo a completed round or resume an interrupted round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Update the register of contributed material. Use the project AGENTS.md from the same release.
+description: Select research problems from the user's interests and requirements. Record the problems the user chooses. Start a mathematical research round or run a sequence of rounds. Start a new round for a standalone check of a proof or proof step. Redo a completed round. Before you resume a round, check its status, evidence of interruption, and the request to continue that round. Summarize progress and estimate the chances of success for existing routes. Review a research project or its rounds to find other ways to prove or disprove the original claim. Integrate results into a paper. Resume a route review, progress summary, or separate paper task only on explicit instructions in the current prompt. Update the register of contributed material. Use the project AGENTS.md from the same release.
 metadata:
-  version: "2.0.4"
+  version: "2.1.0"
 ---
 
 # Mathematical research procedure
@@ -47,6 +47,8 @@ Resolve project records from the project root or the base directory that the fie
 | verifier | `pair.md`, `evidence.md`, `verifier.md` |
 
 The controller uses `controller.md` to identify the request and select the rules for the next action.
+Only the controller uses `recovery.md`.
+
 Subagents check the required files for their role and assignment. Read any required file that the assignment list omits.
 If the assignment conflicts with the permissions in `TASK.md`, ask the controller for clarification before access.
 

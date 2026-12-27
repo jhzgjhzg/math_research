@@ -1,6 +1,6 @@
 # Math Research
 
-Version **2.0.4** · [简体中文](README_zh_cn.md)
+Version **2.1.0** · [简体中文](README_zh_cn.md)
 
 Math Research helps you select research problems and study mathematical conjectures with Codex.
 You can start with a field and a few requirements or give a specific claim.
@@ -52,7 +52,7 @@ Paths in this section start at the root of your research project. All these inpu
 
 | File or directory | What to put there | How the workflow uses it |
 | --- | --- | --- |
-| `PROJECT_RULES.md` | Definitions, notation, permitted results or methods, and delivery requirements. Give each rule a scope. | A redo or continuation normally uses the original round's fixed rules. Other tasks use the current rules. Put a one-task exception in your request. |
+| `PROJECT_RULES.md` | Definitions, notation, permitted results or methods, and delivery requirements. Give each rule a scope. | New tasks use current rules. Redos and continued rounds, route reviews, and paper tasks keep the original rules and effective changes. Continued summaries keep the original assessment conditions. Put a one-task exception in your request. |
 | `SUBAGENT_MODELS.json` | Model settings for `researcher`, `worker`, and `verifier`. Copy the [shared template](SUBAGENT_MODELS.json) and keep the fields you want to set. | Set `model` to a model ID. Set `reasoning_effort` to a level that model supports. The main agent uses its session settings. |
 | `TASTE.md` | Preferences for project replies, progress summaries, explanations, and papers. | The controller uses the applicable preferences in its replies. It gives each writer and reviewer the preferences for their assignment. |
 | `additional_papers/` | Supplementary papers with their original filenames. | Name the material to consult. For example, ask the researcher to check Theorem 2 in `additional_papers/bounds.pdf`. Routine round startup and recovery skip this directory. |
@@ -65,10 +65,14 @@ State whether the task may use an independent proof after admission.
 For each model field, an explicit setting in your request takes priority over the project setting.
 If neither supplies a value, the controller uses the Codex default. For a single launch, name the assignment and its settings.
 If you use native Codex agent settings, check them for conflicts with the project settings.
-A resumed round uses its recorded model settings unless you request a change.
+Continued rounds, route reviews, and paper tasks keep the recorded model settings unless you request a change.
+A single-start exception does not apply to later starts.
 
 A configuration error pauses the affected round or stops problem selection, paper integration, or a route review.
-To resume a round, ask the controller to continue it with the corrected settings. For a paper or route review, request a new task.
+After a correction, explicitly request continuation of the same round, route review, or paper task.
+To use the corrected file, specify it in your request. The controller checks the settings again.
+If the error remains, work stays stopped. Editing the file alone does not resume work.
+
 For problem selection, ask to complete the missing work under the same selection number.
 
 ### Set preferences for replies and writing
@@ -135,6 +139,25 @@ You can also name a particular note or section in your request. Editing the file
 | Review rounds R003 through R008. Look for routes beyond the examples tried so far. | Two researchers independently propose ways to prove or disprove the original claim. A third researcher can help if needed. The controller compares the proposals with earlier work. The proposals still need verification. |
 | List the results that could form a paper and suggest a topic. | A paper inventory identifies the results in scope and possible topics. The task ends after the requested inventory and topic proposals. |
 | Integrate the results into a paper. | A separate paper task selects a topic, checks originality, and reviews the complete manuscript. It can use substantial partial results while the original conjecture remains open. |
+
+### Start a task, continue it, or cite a result
+
+| Task | New request | Explicit continuation | Use earlier work only |
+| --- | --- | --- | --- |
+| Route review | Review R011 through R014. | Finish the comparison in `REVIEW002`. | Research route 2 from `REVIEW002`. |
+| Progress summary | Summarize progress through R010. | Continue my earlier summary with its R008 cutoff. Add a comparison of the routes. | Save my last summary as a file. |
+| Separate paper | Write a paper on these results. | Continue `PAPER003` and revise the introduction. | Check the delivered package for `PAPER003`. |
+
+For these three tasks, ask explicitly in the current prompt to continue the original work.
+You can identify it by number or description. The controller does not check whether the task ended or stopped.
+An ordinary request starts new work, even with the same wording. A citation alone does not restart the earlier task.
+For "Continue based on `REVIEW002`", the controller asks whether to continue the review or start research from its proposals.
+
+A continued review keeps its cutoff, drafts, and route numbers. A continued summary keeps the original cutoff and estimates.
+The controller answers alone and saves only with explicit permission. A new cutoff gives a separate assessment.
+
+Paper revisions keep the original pairs and remaining budget. The controller preserves the previous delivery. It updates the current reference only after the new version passes all required checks.
+If you ask only for an existing file location, the controller checks the version and gives the path.
 
 ### From a field to a research round
 
@@ -209,7 +232,9 @@ If an actual search finds no valid ending declaration, the controller can add a 
 An access failure alone is insufficient.
 After this entry, the controller asks whether to resume or start a new round unless you already requested continuation.
 
-Paper integration uses one request and permits internal revisions. After an interruption, a new request starts a new paper task.
+To resume a research round, the controller must verify the interruption and your request to continue that round.
+This also applies to manuscript work in the round. The original pairs and remaining limits still apply.
+A progress query leaves the round unchanged.
 
 ## Find the results
 

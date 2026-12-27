@@ -1,6 +1,6 @@
 # Research round setup
 
-Version: 2.0.4
+Version: 2.1.0
 
 The controller initializes each authorized new round once. After interrupted setup, check and complete missing items only with permission to continue that round. Status checks, progress queries, recovery, and handoff repairs do not start new rounds.
 
@@ -78,13 +78,21 @@ Keep `README.md` and `CURRENT.yaml` at the project root. Create `pairs/`, `resea
 
 During ordinary startup, skip `route_reviews/` unless the user cites material there.
 If the user refers only to a task's `human.md`, read only the specified comments under `controller.md`.
-If the user requests the review itself or one of its routes, read the summary.
+For research based on a review or one of its routes, read the permitted parts of the summary.
 For example, route 2 of `REVIEW001` refers to `route_reviews/REVIEW001/REVIEW001.md`.
-Read the completion note and any corrections for the original route number.
-Read an individual researcher record only if the user explicitly requests that record.
+
+Read the completion note and applicable corrections to check scope, sources, and limits only.
+Use identifiable, permitted routes even from an incomplete summary. A citation does not resume the review.
+Read specified parts of a personal record only if the user names it and the review phase permits access.
+
+If an item is absent, unidentifiable, or restricted, explain the gap and its effect. Ask for an available source only if necessary.
+Hold the dependent research step. Do not complete the report, guess a number, or substitute a personal draft.
+
+If the user requires the completed review first, deliver it before dependent research.
+Check round status and authorization separately before research. Review completion does not authorize resumption of a round.
 
 Select routes that fit the target, project restrictions, and permitted graph evidence for this round.
-For each route you select, record the review identifier and route number in this round's `ROUTES.md`.
+For each route used, record the review identifier, existing route number, verifiable source, and limits in this round's `ROUTES.md`.
 Treat proposed routes as leads. An unadmitted claim cannot serve as an established premise.
 
 Admit eligible literature extracts under `literature.md` through `LITERATURE`.

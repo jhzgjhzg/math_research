@@ -1,33 +1,60 @@
 # Independent route review
 
-Version: 2.0.4
+Version: 2.1.0
 
 The controller organizes independent proposals. Each researcher completes assigned work in a separate fresh context. Accept requests about a project, a specified round, a research route, or alternative proofs and disproofs. For new problems alone, use problem selection.
 
 ## Task setup
 
-After entry checks, apply current project rules.
+After entry checks, use current project rules for a new review. For continuation, use the original agreement under `controller.md`.
 Propose routes only. Leave proofs, counterexample verification, and mathematical admission to formal research.
 A route review uses no research round number, pair slot, or formal submission.
 
-Use the next review number in the project, even if two reviews follow the same round.
+For each new review, take the next project review number, even for the same scope.
+For explicit continuation, keep the original number, directory, participant identifiers, and assigned route numbers.
+If setup stopped, check whether a number was assigned under `recovery.md`.
 Write the review files in their own directory, such as `route_reviews/REVIEW001/`.
+
 You can read `CURRENT.yaml`, earlier route records, `final/` handoffs, and the project fact graph to organize the review.
 Treat all these inputs as read-only.
 
-Name the summary by review identifier, for example `REVIEW001.md`. First record the date, original claim and revision, applicable limits, and fact graph version.
-Before first startup, verify model settings under `dispatch.md`. Determine researcher startup parameters field by field.
+Name the summary by review identifier, for example `REVIEW001.md`. Record the date, original claim and revision, limits, and `project_rules_ref`.
+Record the cutoff round, fixed graph version, and permitted starting material. Keep the original cutoff, even for "the latest round".
+
+Before the first start, check model settings under `dispatch.md`. Select each researcher parameter separately.
+Save `subagent_models` and applicable exceptions in the same report after the check passes.
+
+For each participant, list the assignment, independent draft location, comparison material disclosed, and work still due.
+Record only actual steps. Never send an independent researcher a full report with user concerns or earlier assessments.
 
 In the summary, identify each participant record as received, unfinished, or missing. State whether the summary is complete.
 If work stops or a participant cannot finish, keep the available material. Record what is missing and why, where known.
-Complete the summary only after you receive the finished records from all participants.
+Complete the summary only after you receive and read all required records from all participants.
 
-For a new route review request, create a new task. Address specified scope and user concerns during comparison. Do not reveal concerns to independent researchers in advance.
+Address the specified scope and user concerns during comparison. Do not reveal concerns to independent researchers in advance.
+Do not start proof pairs, admit facts, or publish a graph. Recommendations alone do not start research.
+
+## Continue a review by assignment
+
+The controller checks each assignment separately. Keep a compliant original session if available. Check uncertain access under `AGENTS.md` first.
+
+For a replacement, use a fresh context, the same participant identifier, and the original starting material.
+Supply only fixed records permitted for that phase. Record the actual participants and replacements. Count the assignment as one opinion.
+
+| Verified progress | Next action |
+| --- | --- |
+| One of the first two drafts saved | Preserve it. Continue the other assignment. Withhold history and both opinions until both drafts are saved. |
+| Both drafts saved before access to earlier work | Check both originals and their inputs. Open only the authorized comparison material. Do not request new drafts. |
+| One comparison complete | Keep it. The other researcher uses its draft and permitted history. Append the comparison to that draft. |
+| Independent third researcher | Require a separate saved draft before comparison, even if the first two researchers finished comparison. |
+| Targeted third assignment | Continue the specified search or obstacle analysis. Do not count it as an independent draft. |
+| Draft missing after access to comparison material | First look for a verifiable original. If a new independent draft is necessary, start a replacement in a fresh context without comparison material. |
+| All personal work complete | Check the records. Finish the comparison, summary, and account of disagreements. Do not restart those researchers. |
 
 ## Independent proposals and access to earlier work
 
 Use two researchers by default and no more than three.
-Each person uses a separate fresh context.
+Use a separate fresh context for each new start.
 Give both the same starting material. Specify what they may read for the first draft.
 
 - Include the original claim and its version, the definitions, and the user's requirements for independent work.
@@ -111,6 +138,7 @@ Give each candidate route a stable number within the summary and a short title. 
 If a comparison needs a new deduction or an unadmitted claim, leave the judgment open for verification.
 This includes any claim of equivalence, implication, or impossibility that still needs admission.
 Do not prove or decide a new claim to combine routes or settle a disagreement.
+Give the actual comparison scope, unresolved differences, and gaps. If no useful new route remains, give the reasons.
 If all proposals repeat earlier routes, report the overlap and the remaining obstacle.
 
 After delivery, append corrections to the summary. Give the date, reason, and affected route numbers for each correction.

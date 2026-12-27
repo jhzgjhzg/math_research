@@ -1,6 +1,6 @@
 # Manuscript review and compilation
 
-Version: 2.0.4
+Version: 2.1.0
 
 These rules cover full manuscripts in research rounds and separate paper tasks. The manuscript worker is responsible for the text and mathematical correspondence. The pair's verifier gives a verdict on that complete version. The controller compiles and delivers according to the verdict.
 In separate paper tasks, presentation and delivery pairs use only language, revision effects, fixed versions, and consistency within scope. Manuscript review in a round gives no automatic separate paper task, paper budget, or subgraph delivery.
@@ -207,6 +207,7 @@ Repair paths to the same fixed evidence only in delivery references. Do not revi
 
 ## Compile and publish the PDF
 
+For a separate paper revision, preserve the previous delivery under `paper.md` before you replace files with the same names.
 For PDF publication, save `out/paper.pdf` and `out/BUILD.yaml`.
 Record the build time, fixed source location, graph version, command, and necessary tools.
 Keep separate source records for separate published versions.

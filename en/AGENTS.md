@@ -1,6 +1,6 @@
 # Mathematical research rules
 
-Version: 2.0.4
+Version: 2.1.0
 
 ## Scope and release
 
@@ -11,6 +11,15 @@ At research task entry, the controller and each subagent must personally read th
 The controller checks the release numbers as specified in `SKILL.md`. If you cannot confirm a match, stop the task.
 
 Answer ordinary project questions directly. Apply the project preferences. If the user asks only for the last handoff location, the controller uses `CURRENT.yaml.latest_handoff`. Do not start research or change the pointer. Treat a review or edit of these instructions as document work.
+
+## Permission to resume
+
+For research rounds, check the round records. Confirm the interruption and the request to continue that round.
+The same conditions apply to manuscript work in a round.
+
+Resume a route review, progress summary, or separate paper task only on explicit instructions in the current prompt.
+The request must identify the original task. Do not use completion or interruption status to decide whether to resume it.
+The controller prepares progress summaries without subagents.
 
 ## Roles and admission of mathematical results
 
@@ -32,7 +41,7 @@ The controller must not do that work or give it to a different role.
 ## Input permissions and replacements
 
 Each time the controller starts a researcher, worker, or verifier, it must give each subagent a fresh context.
-This includes restarts, replacements, and new starts for additional checks or in a resumed round.
+This includes restarts, replacements, and new starts for additional checks or for work you resume.
 Do not inherit the parent conversation or the session history of another role or predecessor.
 This restriction applies even if you have permission to read the entire parent conversation.
 
@@ -61,7 +70,7 @@ Pause only the steps that depend on that material. Continue other permitted work
 Exposure occurs when your context receives information that your role has no permission to read at that time.
 If specific signs indicate possible exposure, immediately pause the affected independent work. Report the possible exposure to the controller.
 If possible, keep the session open. Do not start a replacement solely to resolve the doubt.
-This pause alone does not pause the round.
+This local pause alone does not stop the entire task or round.
 
 Before the affected independent work continues, the controller must confirm that isolation remains intact.
 The controller must also establish at least one of these facts.

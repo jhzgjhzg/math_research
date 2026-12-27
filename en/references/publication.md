@@ -1,6 +1,6 @@
 # Publication of the project fact graph
 
-Version: 2.0.4
+Version: 2.1.0
 
 Only the controller can manage the shared fact graph. Before publication or a change of availability, check the evidence under `evidence.md`.
 Check for duplicates individually or in batches in every round and paper task. You can start checks and publication as soon as the evidence and admission records are fixed. You need not wait for other work to end.
@@ -92,14 +92,25 @@ A redo also outputs the complete current graph. List independent results and act
 A paper task publishes its admitted results directly without another research round. Keep admission and paper delivery status separate.
 
 An interruption record cites the last complete publication. Do not use unpublished fragments as a new graph.
-For authorized maintenance, check the pointer, full manifest, actual source task, fixed admissions, index, and event separately. Neither the index nor the event alone proves publication.
 
-- Before the pointer changes, provisional records and manifests do not count as published. With permission to continue, check the current parent, duplicates, and registered versions again. Reuse verified records. Complete only missing steps.
-- If the pointer identifies a complete new graph, rebuild only a missing or obsolete index. Check the event even with a correct index. Use actual publication evidence to add a missing event once. If both are missing, repair the index first. Do not create another graph version or rewrite the pointer.
-- If the graph has advanced, verify earlier publication from fixed manifests and formal records. Add only the missing historical event if evidence permits. Do not move the pointer back or overwrite the current index.
-- If only source mappings or literature identifiers are missing, the responsible role supplies them within its authority. Complete reuse without publication requires no event. For stopped papers, apply the limits below.
+For read-only checks, report differences only. Identifier maintenance alone gives no authority to publish or resume integration.
+For continuation of a round, check both conditions under `recovery.md`.
+For a separate paper, require an explicit request to continue that task under `controller.md` and `paper.md`.
 
-Checks of published records do not resume execution. Check recovery conditions under `recovery.md` for a round. Never resume an interrupted paper. For another integration request, start a new task under `paper.md`.
+Check each result from the original batch before any authorized repair or publication.
+Compare `HEAD.yaml`, fixed manifests, parent graphs, source tasks, formal admission records, index, and events.
+An advanced pointer alone does not establish what happened to the batch.
+Staged manifests, an index, or the presence or absence of an event cannot establish publication alone.
+
+| Verified status | Action within maintenance or publication authority |
+| --- | --- |
+| Published graph still current | Repair a missing or obsolete index first. Check the event separately. Use publication evidence to add a missing event once. Do not rewrite the pointer or create another version. |
+| Published graph with a later current graph | Keep the current pointer and index. Add only a missing historical event, once, from verified evidence. |
+| Reused | Complete only missing mappings. If all results were reused without publication, create no publication event. |
+| Unpublished, including staged work when another task changed the pointer | Use the current graph at publication as the parent. Check affected entries, mappings, versions, and duplicates again. Reuse verified records. Publish only missing results. Never switch directly to an old staged manifest. |
+| Uncertain | Defer disputed writes until you verify the status. Do not move the pointer back, test by publication, republish a version, or register it twice. |
+
+Only the responsible role can add missing source mappings or literature identifiers within its authority. For stopped papers, apply the limits below.
 
 For a stopped paper, maintenance authority must explicitly cover missing literature identifiers. Include only published or reused fact identifiers and revisions. The controller verifies the original admission, fixed version, confirmed mapping, and omissions. If complete, assign no work.
 

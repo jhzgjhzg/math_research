@@ -1,6 +1,6 @@
 # Rules for fixed pairs
 
-Version: 2.0.4
+Version: 2.1.0
 
 The worker and verifier start in separate fresh contexts. Each checks the entry files and role. Both use the same pair agreement and evidence requirements.
 The controller assigns or changes pair work, authorizes submissions, and checks delivery and usage.
@@ -8,7 +8,9 @@ The controller assigns or changes pair work, authorizes submissions, and checks 
 ## Pair identity and scope
 
 Each pair belongs to one round or paper task. The controller assigns one independent verifier to one worker. Start them separately.
-Use new pair identifiers for new rounds and paper tasks, for example `R003P01` and `PAPER001P02`. Keep identifiers on continuation.
+Use new pair identifiers for new rounds and separate paper tasks, for example `R003P01` and `PAPER001P02`.
+In either task, keep the pair and its usage for continuation, rework, replacement, and review of the same version.
+Use a new pair only for a distinct independent assignment within the remaining pair limit.
 
 For each restart or replacement, use a fresh context. Isolate inputs by permission. Keep logical roles, pair, reviews, and usage.
 

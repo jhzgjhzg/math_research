@@ -1,6 +1,6 @@
 # Paper subgraph for delivery
 
-Version: 2.0.4
+Version: 2.1.0
 
 The controller assembles only authorized material under the manuscript verdict. Responsible pairs decide mathematical correspondence, proof coverage, and contributions. For a subgraph or package check alone, use the specified delivery version. Report only differences, omissions, and evidence access limits. Do not supply files, change status, request review, publish graphs, or restart paper work.
 
@@ -110,8 +110,10 @@ Submit the affected mathematical content to the main pair again.
 
 If the evidence covers only part of a claim that the manuscript calls proved, record the missing argument.
 You can deliver branches with their actual coverage. For a complete paper, supply the proof, narrow the claim, or mark it open.
-The main pair reviews the change within its remaining budget. Without the required verdict, record incomplete paper delivery in `PAPER.md`.
+The main pair reviews the change within its remaining budget. Without the required verdict, mark only the proposed version incomplete in `PAPER.md`.
 
-Record the paper delivery status in `PAPER.md` with the verdict on the complete manuscript.
+In `PAPER.md`, record each version's delivery status with its complete manuscript verdict.
+Preserve the previous package before you update files with the same names.
+Change the current delivery reference only after all required reviews and delivery checks pass.
 The manifest reports coverage and gaps for this recipient. The downstream Lean project records its own verification results.
 It manages declaration names, mathlib matches, modules, work assignments, auxiliary lemmas, and build repairs.

@@ -1,6 +1,6 @@
 # Paper integration
 
-Version: 2.0.4
+Version: 2.1.0
 
 The controller checks task scope and entry conditions for each stage. Each pair takes only common restrictions, actual duties, and current delivery requirements. A researcher with source follow-up alone follows the literature procedure with authorized assignment materials.
 
@@ -15,23 +15,59 @@ Examine all results in scope before selecting a coherent paper topic and its con
 The original problem can remain open. Substantial partial results can support a separate paper.
 Do not put every result in the paper. Record the disposition of omitted results.
 
-Create `out_papers/PAPER001/` at the project root, beside `rounds/` and `additional_papers/`.
-Use a new paper task identifier, pairs, and budget. Do not increase the round number.
+First identify the task that owns the results and manuscript. Manuscript, presentation, and originality reviews in a round stay in that round.
+Check the round markers and authorization under `recovery.md` before resumption.
+
+For a new task, create a directory such as `out_papers/PAPER001/`. Keep `out_papers/` beside `rounds/` and `additional_papers/` at the project root.
+Use a new paper task identifier, pairs, and budget. For explicit continuation, keep the original task and directory.
+
+If setup stopped, check missing steps in order. Check whether a number was assigned under `recovery.md`. Do not increase the round number.
 Do not change `CURRENT.yaml.current_round` or the research `latest_handoff`.
 Before first subagent startup, apply model settings under `dispatch.md`.
 For new paper integration with specified comments from an earlier task, read the requested content under `controller.md`.
 
-Fix the input graph and scope. Unless the user limits the scope, include all results available at task start.
-Use the current project rules for each new paper task, including a new request after an interruption.
+For a new task, use current project rules. Fix the input graph and scope.
+Unless the user limits the scope, include all results available at task start.
+
+For continuation, keep the original graph, scope, and agreements with effective changes. Do not automatically include later results.
+Use the original request and effective changes to determine where to stop.
+A new integration or a complete paper after a topic-only task starts a new task.
+Reuse only permitted results. Leave pending reviews, pairs, and balances with the earlier task.
 
 | Record | Contents |
 | --- | --- |
-| `PAPER.md` | User request, scope, topic, fixed input and output graphs. Original target version and mathematical result. Record `project_rules_ref`, `subagent_models`, task exceptions, delivery progress, budget summary, and open items. |
+| `PAPER.md` | User request, scope, topic, fixed input and output graphs. Original target version and mathematical result. Record `project_rules_ref`, `subagent_models`, task exceptions, delivery progress, budget summary, and open items. Identify the last successful delivery and fixed package location. Record the proposed revision's version and progress separately. |
 | `INVENTORY.md` | Result identifiers, sources, admission states, topic groups, inclusion decisions, and reasons. Contribution claims and references to originality verdicts. |
 | `pairs/` | Tasks, drafts, fixed submissions with `PROOF_IDEA.md`, and fixed reviews. |
 | `src/` | `main.tex`, `references.bib`, and the reviewed `CLAIMS.yaml`. The claim list maps each target to its source location, proof branches, and exact evidence. |
 | `fact_subgraph/MANIFEST.yaml` | Entry point for the read-only subgraph. Cite fixed sources, the reviewed `src/CLAIMS.yaml`, and permitted source graph records. Identify selected targets and branches, evidence locations, coverage, access limits, and gaps. |
 | `out/` | `paper.pdf` and `BUILD.yaml`, with fixed sources, graph version, command, build time, and tools. |
+
+## Continue a separate paper task
+
+After authorization, the controller starts with `PAPER.md`. Identify the requested step, scope, and fixed records.
+Check independent work separately. One file cannot establish completion of a phase.
+Read only what the action requires. Expand the check only to resolve a version question or conflicting evidence.
+
+| Next step | Records and action |
+| --- | --- |
+| Inventory or topic selection | Check the original input graph, scope, and applicable batches in `INVENTORY.md`. Complete missing entries. Verify coverage and reasons for inclusion or exclusion. |
+| Pair work, verdict, or submission | Check the pair's `TASK.md`, fixed submissions, receipts, formal verdicts, and `audit/EVENTS.jsonl`. Include every record that affects a shared balance. Correct the budget summary from formal evidence. |
+| Mathematical integration or literature work | Keep individual admissions, supports, and versions. Check current availability, credit, and disclosure permission. Assign missing connections to the responsible pair. |
+| Originality checks | Distinguish initial searches from final verdicts. Check the exact accepted proof versions. Recheck items that new sources or contribution changes affect. |
+| Manuscript or presentation review | Check each pair's assignment and verdict separately. The main verifier reviews the complete fixed manuscript and claim list. |
+| Rework after a formal verdict | The worker submits a new version. The verifier compares both complete versions. Count the new version once on formal receipt. |
+| Compilation after approval for delivery | Use the source and `src/CLAIMS.yaml` from the same approved submission. Compilation of unchanged fixed source uses no submission. |
+| Package after compilation | Check delivery authority, `out/BUILD.yaml`, source, and final PDF. Use the fixed output graph. Check `fact_subgraph/MANIFEST.yaml` and evidence from the recipient's location. |
+| Only the delivery location is missing from the reply | Verify the delivered version and location. Give that location without another delivery. |
+
+For pair work or publication, use "Check pairs, usage, and publication" in `recovery.md`.
+Keep pair identifiers and usage for rework, replacement, and review of the same version.
+Continuation does not reset limits or usage. If no pair slots remain, do not add a pair.
+
+For a missing file or path to the same fixed evidence, the controller checks the repaired package references.
+Keep the fixed submission intact. The main pair must review changes to mathematical mappings, support selection, or proof coverage, even with unchanged `TeX`.
+Changes to reviewed language or layout require a new verdict before delivery. Layout alone does not reopen originality checks.
 
 ## Reading requirements by phase
 
@@ -142,13 +178,14 @@ Recheck the manuscript and contributions within their respective change scopes. 
 
 ## Limits, interruptions, and completion
 
-Complete the task from one user request, with internal repairs as necessary.
+Work through the authorized stages in one request. Make necessary repairs within the task.
 Do not end at a topic proposal or draft when the request is for a paper.
-Do not create a paper `PAUSE`, continuation entry point, or execution-recovery procedure.
+Do not set `PAUSE` for a paper task or use round interruption procedures to authorize its continuation.
 If a core argument needs extended research, change the topic or selected results.
 
 For a subagent model configuration error, stop the entire paper task. The controller notifies all active subagents and checks stop coverage.
-In `PAPER.md`, record incomplete delivery and the reason. The controller reports the configuration error to the user.
+In `PAPER.md`, record the affected delivery or revision as incomplete and give the reason. Report the error to the user.
+Check settings again under `dispatch.md` only after an explicit request to continue.
 
 Near a submission limit, reduce the scope to a coherent paper with sufficient evidence.
 Review changed content within the remaining budget. Scope reduction does not remove review requirements.
@@ -158,13 +195,23 @@ If the last review fails, stop further submissions by that pair.
 Other pairs can continue work that does not depend on the failed item.
 If you omit a nonessential failed result, the changed manuscript still needs review within budget.
 
-If a core defect or required check remains open, record delivery as incomplete with the specific reason.
+For unresolved core defects or required checks, mark the proposed delivery incomplete in `PAPER.md`. Give the specific reason.
 Retain admitted mathematics, existing files, used counts, and review outcomes.
 Do not increase submission limits automatically.
 
-After an external interruption, record incompleteness when possible. Do not resume the paper task.
-For a new user request to start integration again, create a new task, pairs, and budget.
-Previous files can serve as input material, not restored execution state.
+After an interruption, record the stop under `controller.md` when possible. Resume only on explicit request.
+For an authorized revision of a delivered paper, keep the task, pairs, and remaining limits. Check only requested changes and their effects.
+
+1. Before you update files with the same names, verify access to the previous package at a fixed location.
+   Keep its source, claim list, review evidence, build record, PDF, fact subgraph, and mappings.
+2. Revise a working copy. Never overwrite a fixed submission.
+3. If the revision stops or fails, record only its progress and limits. This includes configuration errors and insufficient capacity.
+   Keep the previous delivery on record.
+4. Update the current delivery reference only after all mandatory reviews and delivery checks pass for the new version.
+
+Handle mathematical errors, invalid evidence, or changed disclosure permissions under the applicable correction, evidence, and permission rules.
+A historical delivery does not establish current permission to use or deliver that version again.
+For a package check or verdict query alone, report only the requested information. Leave integration, verdicts, and delivery status unchanged.
 
 With permission to maintain published records, complete formal identifiers and revisions in original literature entries from verified correspondences. The original responsible researcher or a qualified replacement adds them. The controller verifies them. Do not restart integration, change original verdicts, or change delivery status.
 

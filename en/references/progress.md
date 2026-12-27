@@ -1,12 +1,12 @@
 # Progress summaries and estimates
 
-Version: 2.0.4
+Version: 2.1.0
 
 The controller prepares progress summaries alone. Select scope, evidence, progress assessment, forecasts, retrospective checks, or archives as the question requires. To save an earlier answer alone, do not estimate again.
 
 ## Scope and read access
 
-Give a progress summary only for requests about results, progress, obstacles, an existing route’s chances of success, or the next check on that route.
+Limit progress summaries to results, progress, obstacles, and the chances of success or next checks for existing routes.
 If the user asks to check an earlier forecast, use the forecast procedure below.
 Reply in the conversation without subagents.
 
@@ -19,6 +19,25 @@ For candidate or selected topic queries alone, answer from the selection report,
 For progress, identify the main target from the fixed records for the requested period.
 An edit to the selection list does not change earlier mathematical results.
 
+## Continue an earlier answer
+
+In the original conversation or a new one, require an explicit request to continue that summary.
+An earlier reply alone gives no permission. Without permission to save, create no directory, number, checkpoint, or pause file.
+
+Keep the original question, target version, cutoff round, and fixed graph. Check only necessary permitted evidence.
+If the cutoff fell within a round, check the fixed submissions, admissions, and publications available then.
+Exclude later results from that round. Do not infer the earlier status from the current graph pointer.
+
+For an earlier question about "now", check the original scope if the cutoff is uncertain.
+Ask which cutoff to use only if the remaining uncertainty affects the answer.
+For a new cutoff, make a separate assessment. Keep earlier assessments and forecasts.
+
+- For a partial reply, check the existing answer and supply the missing parts. Combine them into a complete answer on request.
+- If the original answer is unavailable but the question and cutoff are clear, check fixed evidence again.
+  Complete the answer. Identify what you checked again. Do not claim to reproduce the original text.
+- For estimates and forecast checks, keep the original target, success criteria, starting evidence, and assumed budget.
+  Distinguish documented forecasts from new estimates. Do not use new defaults to change the original conditions.
+
 ## Cutoff, main target, and evidence
 
 Use the claim and version the user names. Otherwise, select the target from the scope of the question.
@@ -26,7 +45,7 @@ State the scope, target version, last round covered, and fixed graph version at 
 
 | Scope | Target and evidence |
 | --- | --- |
-| Project progress now | Use the main project target and version most recently specified by the user. Check the fixed problem text and recorded user requirements. Use the original conjecture if it is still the main target. |
+| New assessment of project progress now | Use the main project target and version most recently specified by the user. Check the fixed problem text and recorded user requirements. Use the original conjecture if it is still the main target. |
 | Project progress at the end of `R008` | Use the main target at that time. Under `handoff.md`, assess cumulative results from the fixed handoff and handoff graph. Locate the manifest through `RESULT.yaml` and its `source_graph_ref` or through `FACTS.ref.yaml` in a legacy handoff. |
 | Work of `R008` | Use the fixed target version in its `ROUND.yaml`. For a completed round, report the ending status within the scope in `RESULT.yaml`. Use the round's admission records to identify its own contribution. |
 
@@ -37,7 +56,7 @@ If the connection still needs proof, state the gap. A round may have proved its 
 For an active or paused round, use its existing fixed records.
 Distinguish admitted results already published, admitted results awaiting publication, and work awaiting review.
 
-For current progress, read the three pointers in `CURRENT.yaml` separately.
+For a new assessment of current progress, read the three pointers in `CURRENT.yaml` separately.
 
 1. Follow `current_round` to the round's `ROUND.yaml` for its fixed target and existing records.
 2. Follow `latest_handoff` to the latest handoff. If it comes from a different round, report its status separately from current work.
@@ -104,7 +123,7 @@ The lower estimate allows for the need to find a new construction.
 1. Define success. A request to prove a claim needs an admitted proof. A request to settle it also permits an admitted refutation.
    For routes to a lemma, use that lemma as the common target. Relate any intermediate target to the original claim.
 2. Use the user's round limits, pair allowances, and restrictions for the estimate.
-   Without a specified count, assume two research rounds per route. For unspecified round limits, use current project rules. Use round defaults for any remaining limits. Do not carry expired exceptions forward. Estimates start no research and use no actual budget.
+   Without a specified count, assume two research rounds per route. For a new estimate with unspecified round limits, use current project rules. Use round defaults for any remaining limits. Do not carry expired exceptions forward. Estimates start no research and use no actual budget.
    Include necessary subtasks in each route's budget. Compare routes with the same starting evidence, success conditions, and budget.
    List estimates under different conditions separately. Before ranking those routes, estimate each one under common conditions.
 3. For each route, identify its strongest support, likely point of failure, and a check that could change your judgment.
@@ -149,6 +168,14 @@ Explain what evidence changes your probability range. For a change in target, re
 ## Save or cite a summary
 
 Save a Markdown file only when the user explicitly requests it. Use the project root for relative paths.
+For explicit continuation, keep any original save permission and location within the current request.
+Continuation alone gives no new permission to write. Apply a new save request within its scope.
+
+- Assign a name under the table below only if none was assigned.
+- If you verify a partial file from this save, keep its contents and complete it in place.
+- If only notification remains, verify the saved version and report its path. Do not assign another `PROGRESS` number.
+- Resolve path conflicts, uncertain ownership, and external changes first. Never overwrite fixed evidence or another person's changes.
+  For a file with another purpose, require explicit permission to update or replace it.
 
 | Save request | Destination |
 | --- | --- |
