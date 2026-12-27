@@ -1,6 +1,6 @@
 # Paper integration
 
-Version: 2.1.0
+Version: 2.1.1
 
 The controller checks task scope and entry conditions for each stage. Each pair takes only common restrictions, actual duties, and current delivery requirements. A researcher with source follow-up alone follows the literature procedure with authorized assignment materials.
 

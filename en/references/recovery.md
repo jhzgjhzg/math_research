@@ -1,6 +1,6 @@
 # Task continuation and research round status
 
-Version: 2.1.0
+Version: 2.1.1
 
 For progress queries, stay within read-only limits. For handoff checks, use status criteria without old execution records. On an immediate stop request, stop new work first. Do not continue execution to read additional rules.
 
